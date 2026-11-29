@@ -83,7 +83,8 @@ roots = [
   "ZaremskySmithDescent",
   "ZaremskySmithInvolution",
   "ZaremskySmithBasis",
-  "ZaremskyDirectRealizationEquiv",
+  "ZaremskySimplicialComplex",
+  "ZaremskyHomologyEquiv",
   "ZaremskySimplicialBoundary",
   "ZaremskyFlagSmith",
   "ZaremskyOrbitSmith",
@@ -285,7 +286,7 @@ roots = [
 
 [[lean_lib]]
 name = "Zaremsky"
-roots = ["ZaremskySimplicialComplex", "ZaremskyDirectRealization", "Zaremsky"]
+roots = ["ZaremskyHomology", "Zaremsky"]
 
 # Optional checks of the statement and its live definitions.
 [[lean_lib]]

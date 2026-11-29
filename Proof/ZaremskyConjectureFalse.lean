@@ -77,6 +77,11 @@ theorem manhattanRips_15943_18462_not_contractible :
   exact contractible_of_topological_retract (affine forward) (affine backward)
     (affine_retract forward backward leftInv) hc
 
+/-- The concrete counterexample has a mod-two cycle that is not a boundary. -/
+theorem manhattanRips_15943_18462_nonacyclic :
+    ¬ Acyclic (manhattanRips 15943 18462) := fun h =>
+  LastObstruction.original_manhattan_lattice_nonacyclic (retract_acyclic forward backward leftInv h)
+
 /-- The counterexample with its vertex type, distance, and radius written out. -/
 theorem zaremsky_explicit_counterexample :
     ¬ ContractibleSpace

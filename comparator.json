@@ -1,6 +1,12 @@
 {
   "challenge_module": "ZaremskyChallenge",
   "solution_module": "Zaremsky",
-  "theorem_names": ["Zaremsky.VRComplex_counterexample"],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "theorem_names": [
+    "Zaremsky.VRComplex_nonzero_reduced_homology"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }
