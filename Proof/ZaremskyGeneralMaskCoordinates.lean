@@ -16,11 +16,11 @@ theorem maximal_complement_small (r : Nat) (hr : 4≤r) (f : T → Bit) (hf : de
   classical
   obtain ⟨b,H,hH,hMax⟩ := exists_max_zero f hz
   let V : Submodule Bit T := linearize H
-  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
+  let : Fact (Nat.Prime 2) := ⟨by decide⟩
   obtain ⟨J,hJ⟩ := Submodule.exists_isCompl (K := Bit) (V := T) V
   let e := V.prodEquivOfIsCompl J hJ
-  letI : Fintype V := Fintype.ofFinite _
-  letI : Fintype J := Fintype.ofFinite _
+  let : Fintype V := Fintype.ofFinite _
+  let : Fintype J := Fintype.ofFinite _
   let F (p : V × J) := f (b+e p)
   have hD : degree (r+1) F := degree_affine_pull (r+1) hf e.toAddEquiv.toAddMonoidHom b
   have hZ (x : V) : F (x,0) = 0 := by

@@ -49,7 +49,7 @@ theorem lists_equal {n : Nat} {I : Type*} [Fintype I]
   obtain ⟨o,H,i,e,hH,he,hh⟩ := short_trade (P-N) hm hd hv
   let S : Finset (Cube n) := Finset.univ.filter (fun x => x-o∈H)
   have hS (x : Cube n) : x∈S ↔ x-o∈H := by simp [S]
-  letI : Fintype H := Fintype.ofFinite _
+  let : Fintype H := Fintype.ofFinite _
   have hcardH : Fintype.card H=8 := (Nat.card_eq_fintype_card.trans rfl).symm.trans hH
   have hCard : S.card=8 := by
     let eq : H ≃ {x // x∈S} :=
@@ -57,13 +57,13 @@ theorem lists_equal {n : Nat} {I : Type*} [Fintype I]
           rw [add_comm,add_sub_cancel_right]
           exact z.property)⟩,
        fun x => ⟨x.val-o,(hS _).mp x.property⟩,
-       fun z => Subtype.ext (by simp [add_comm]),fun x => Subtype.ext (by simp [add_comm])⟩
+       fun z => Subtype.ext (by simp),fun x => Subtype.ext (by simp)⟩
     have h := Fintype.card_congr eq
     rw [Fintype.card_coe,hcardH] at h
     exact h.symm
   have hPos (x : Cube n) (hx : x∈S) : 1≤P x+N x := by
     have hp := hh x
-    rw [if_pos ((hS x).mp hx)] at hp
+    rw [ite_eq_left ((hS x).mp hx)] at hp
     have hz := habs x
     change P x-N x=_ at hp
     obtain ⟨v,hv⟩ : ∃ v : Trip, P x-N x=e*topPhase v := ⟨_,hp⟩
@@ -85,9 +85,9 @@ theorem lists_equal {n : Nat} {I : Type*} [Fintype I]
       have hnn : 0≤P x+N x := add_nonneg (hP _) (hN _)
       by_cases hx : x∈S
       · have hpos := hPos x hx
-        rw [if_pos hx,hconst x hx]
+        rw [ite_eq_left hx,hconst x hx]
         rcases phase_sign (z+t o) with h|h <;> dsimp [a₀] <;> rw [h] <;> linarith
-      · rw [if_neg hx]
+      · rw [ite_eq_right hx]
         rcases phase_sign (z+t o) with h|h <;> rcases phase_sign (z+t x) with hk|hk <;>
           dsimp [a₀] <;> rw [h,hk] <;> linarith
     have hz := Finset.sum_le_sum (s:=Finset.univ) (fun x _ => hpoint x)
@@ -102,9 +102,9 @@ theorem lists_equal {n : Nat} {I : Type*} [Fintype I]
     have hw := hb _ hcontra
     rcases phase_sign (z+t o) with h|h <;> dsimp [a₀] at hz <;> rw [h] at hz <;> omega
   let T := H →ₗ[Bit] Bit
-  letI : Finite T := Finite.of_injective
+  let : Finite T := Finite.of_injective
     (fun f : T => (f : H → Bit)) (fun _ _ e => LinearMap.ext (congrFun e))
-  letI : Fintype T := Fintype.ofFinite _
+  let : Fintype T := Fintype.ofFinite _
   have h8 : Fintype.card T = 8 := by
     rw [Module.card_eq_pow_finrank (K:=Bit) (V:=T)]
     change (Fintype.card Bit)^Module.finrank Bit (Module.Dual Bit H)=8

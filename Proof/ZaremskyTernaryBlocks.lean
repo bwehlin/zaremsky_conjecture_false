@@ -30,15 +30,15 @@ theorem gram_apply (M : Model G R) (i : Index) (hi : M.v i≠0) (l : Off i→T) 
     · subst k
       have hne : M.v j.val≠M.v j.val+M.v i := fun h=>hi
         (add_left_cancel (h.symm.trans (add_zero _).symm))
-      simp only [if_true,if_neg hne,add_zero,offW,offY,mul_assoc,M.ysq,mul_one,M.first,hi,if_false]
-    · rw [if_neg hk,zero_add]
+      simp only [ite_true,ite_eq_right hne,add_zero,offW,offY,mul_assoc,M.ysq,mul_one,M.first,hi,ite_false]
+    · rw [ite_eq_right hk,zero_add]
       change (∑ r,M.Y r i*M.Y r j.val*M.Y r k.val)=_
       rw [M.third i j.val k.val j.property.symm k.property.symm (fun h=>hk (Subtype.ext h)),
         add_comm (M.v i)]
   rw [gram_eval]
   simp only [h,add_mul,Finset.sum_add_distrib]
   congr 1
-  · simp [ite_mul,eq_comm]
+  · simp [ite_mul]
   · rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro k _
@@ -58,18 +58,18 @@ private theorem block_sum (M : Model G R) (i : Index) (hi : M.v i≠0) (a b : G)
   have hne : a≠a+M.v i := fun h=>hi (add_left_cancel (h.symm.trans (add_zero _).symm))
   by_cases ha : b=a
   · subst b
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have h (k : Off i) : (if M.v k.val=a then M.t k.val*block M i a k else 0)=
         if M.v k.val=a then 1 else 0 := by
       by_cases h : M.v k.val=a <;> simp [block,h,M.tsq]
     simp only [h,←Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one,size]
   by_cases hb : b=a+M.v i
-  · rw [if_neg ha,if_pos hb]
+  · rw [ite_eq_right ha,ite_eq_left hb]
     have h (k : Off i) : (if M.v k.val=b then M.t k.val*block M i a k else 0)=
         if M.v k.val=b then -M.t i*(size M i a:T) else 0 := by
       by_cases hc : M.v k.val=b
       · have hd : M.v k.val≠a := fun h=>ha (hc.symm.trans h)
-        rw [if_pos hc,if_pos hc,block,if_neg hd,if_pos (hc.trans hb)]
+        rw [ite_eq_left hc,ite_eq_left hc,block,ite_eq_right hd,ite_eq_left (hc.trans hb)]
         have hsq := M.tsq k.val
         linear_combination (-M.t i*(size M i a:T))*hsq
       · simp [hc]
@@ -77,12 +77,12 @@ private theorem block_sum (M : Model G R) (i : Index) (hi : M.v i≠0) (a b : G)
     change (size M i b:T)*(-M.t i*(size M i a:T))=
       -M.t i*(size M i a:T)*(size M i b:T)
     ring
-  · rw [if_neg ha,if_neg hb]
+  · rw [ite_eq_right ha,ite_eq_right hb]
     apply Finset.sum_eq_zero
     intro k _
     by_cases h : M.v k.val=b
-    · rw [if_pos h,block,h,if_neg ha,if_neg hb,mul_zero]
-    · rw [if_neg h]
+    · rw [ite_eq_left h,block,h,ite_eq_right ha,ite_eq_right hb,mul_zero]
+    · rw [ite_eq_right h]
 
 theorem singular_block (M : Model G R) (i : Index) (hi : M.v i≠0) (a : G)
     (hS : (size M i a:T)*(size M i (a+M.v i):T)=1) :
@@ -95,17 +95,17 @@ theorem singular_block (M : Model G R) (i : Index) (hi : M.v i≠0) (a : G)
   have h2 : M.v i+M.v i=0 := binary_add_self _
   have hne : a≠a+M.v i := fun h=>hi (add_left_cancel (h.symm.trans (add_zero _).symm))
   by_cases hA : M.v j.val=a
-  · rw [block,if_pos hA,hA,if_neg hne.symm,if_pos rfl]
+  · rw [block,ite_eq_left hA,hA,ite_eq_right hne.symm,ite_eq_left rfl]
     linear_combination -(M.t j.val)*(M.t i*M.t i)*hS - M.t j.val*M.tsq i
   by_cases hB : M.v j.val=a+M.v i
-  · rw [block,if_neg hA,if_pos hB,hB,add_assoc,h2,add_zero,if_pos rfl]
+  · rw [block,ite_eq_right hA,ite_eq_left hB,hB,add_assoc,h2,add_zero,ite_eq_left rfl]
     ring
   have hA' : M.v j.val+M.v i≠a := fun h=>hB (by
     have H := congrArg (·+M.v i) h
     change M.v j.val+M.v i+M.v i=a+M.v i at H
     rwa [add_assoc,h2,add_zero] at H)
   have hB' : M.v j.val+M.v i≠a+M.v i := fun h=>hA (add_right_cancel h)
-  rw [block,if_neg hA,if_neg hB,if_neg hA',if_neg hB',mul_zero,add_zero]
+  rw [block,ite_eq_right hA,ite_eq_right hB,ite_eq_right hA',ite_eq_right hB',mul_zero,add_zero]
 
 /-- A set of disjoint singular component witnesses supplies at least
 that many dimensions in the Gram kernel. -/
@@ -134,11 +134,11 @@ theorem blocks_nullity {K : Type*} [Fintype K]
     simp only [Pi.smul_apply,smul_eq_mul]
     change (∑ k,l k*block M i (a k) j)=_
     rw [Finset.sum_eq_single k]
-    · rw [block,if_pos hj]
+    · rw [block,ite_eq_left hj]
     · intro k' _ hk
       have hn : M.v j.val≠a k' := fun h=>hk (hInj (h.symm.trans hj))
       have hn' : M.v j.val≠a k'+M.v i := fun h=>hDis k k' (hj.symm.trans h)
-      rw [block,if_neg hn,if_neg hn',mul_zero]
+      rw [block,ite_eq_right hn,ite_eq_right hn',mul_zero]
     · simp
   have hI : Function.Injective B := by
     intro l l' he

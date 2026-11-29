@@ -68,7 +68,7 @@ private theorem diff_parity (F : Word → Int) (hpar : ∀ a ∈ labels, F a % 2
     congr 1
     unfold z
     omega
-  cases b <;> simp only [sgn,if_true,if_false,Bool.false_eq_true,one_mul,neg_one_mul] <;> omega
+  cases b <;> simp only [sgn,ite_true,ite_false,Bool.false_eq_true,one_mul,neg_one_mul] <;> omega
 
 theorem middle_bias_impossible (F : Word → Int) (Q : Quad 14)
     (h0 : F FlatRemoval.origin = 6)
@@ -115,12 +115,14 @@ theorem middle_bias_impossible (F : Word → Int) (Q : Quad 14)
     · have h' : P = fun x => L F Q x - L F Q (xorWord x t.val) := by funext x; simp [P,sgn]
       rw [h',walsh_translate_sub _ _ _ t.property hx]
       unfold χ
-      cases ht : dot x t.val <;> (simp [sgn,ht]; try omega)
+      cases ht : dot x t.val <;> simp [sgn]
+      omega
     · have h' : P = fun x => L F Q x + L F Q (xorWord x t.val) := by
         funext x; simp [P,sgn,sub_eq_add_neg]
       rw [h',walsh_translate_add _ _ _ t.property hx]
       unfold χ
-      cases ht : dot x t.val <;> (simp [sgn,ht]; try omega)
+      cases ht : dot x t.val <;> simp [sgn]
+      omega
   have hP0 : P FlatRemoval.origin = s := by
     have hz : xorWord FlatRemoval.origin t.val = t.val :=
       xor_zero_left _ 14 (mem_words_length t.property)

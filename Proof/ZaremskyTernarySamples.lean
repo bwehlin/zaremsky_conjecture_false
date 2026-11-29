@@ -79,8 +79,8 @@ theorem moments [DecidableEq (P→+Bit)] (F : Word→Int) (A : IndexedFlat P)
       _ = _ := by
         rw [hg,ht]
         by_cases h : typ A i=0
-        · rw [if_pos h,if_pos h]; ring
-        · rw [if_neg h,if_neg h]; ring
+        · rw [ite_eq_left h,ite_eq_left h]; ring
+        · rw [ite_eq_right h,ite_eq_right h]; ring
   · let x := triple generator i j k
     have hx : x∈labels := xor_mem _ _ (xor_mem _ _ (generator_mem i) (generator_mem j)) (generator_mem k)
     have hF : F x=0 := by
@@ -104,10 +104,10 @@ theorem moments [DecidableEq (P→+Bit)] (F : Word→Int) (A : IndexedFlat P)
         2*χ (generator i) A.center.val*χ (generator j) A.center.val*χ (generator k) A.center.val else 0 at h
     rw [h]
     by_cases hc : typ A k=typ A i+typ A j
-    · rw [if_pos hc,if_pos hc]
+    · rw [ite_eq_left hc,ite_eq_left hc]
       unfold sign
       ring
-    · rw [if_neg hc,if_neg hc]
+    · rw [ite_eq_right hc,ite_eq_right hc]
       ring
 
 #print axioms residue_props

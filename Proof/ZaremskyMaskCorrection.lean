@@ -114,12 +114,12 @@ theorem small_bias_impossible (F : Word → Int) (Q : Quad 14)
     have h := hB ⟨x,hx⟩
     change walsh (maskPhase Q) x ^ 2 = _ at h
     by_cases he : ∀ t ∈ QuadraticWalsh.radical B, probe TailContainer.full x t = 0
-    · simp only [if_pos he] at h
+    · simp only [ite_eq_left he] at h
       change _ = rawBias Q ^ 2 at h
       have hm : (walsh (maskPhase Q) x - rawBias Q) *
           (walsh (maskPhase Q) x + rawBias Q) = 0 := by linear_combination h
       rcases mul_eq_zero.mp hm with h | h <;> unfold J <;> omega
-    · simp only [if_neg he] at h
+    · simp only [ite_eq_right he] at h
       have hz : walsh (maskPhase Q) x = 0 := by
         exact eq_zero_of_pow_eq_zero h
       simp [J,hz,hbias.le]
@@ -143,9 +143,9 @@ theorem sq_or_zero (Q : Quad 14) (hp : 0 < rawBias Q) (a : Label) :
   have hh := hB a
   have hne : walsh (maskPhase Q) a.val ≠ 0 := (Finset.mem_filter.mp hs).2
   by_cases he : ∀ t ∈ QuadraticWalsh.radical B, probe TailContainer.full a.val t = 0
-  · rw [if_pos he] at hh
+  · rw [ite_eq_left he] at hh
     simpa [J,rawBias] using hh
-  · rw [if_neg he] at hh
+  · rw [ite_eq_right he] at hh
     exact False.elim (hne (eq_zero_of_pow_eq_zero hh))
 
 theorem J_bound (Q : Quad 14) (hp : 0 < rawBias Q) (a : Label) :
@@ -195,12 +195,12 @@ theorem middle_even_test (F : Word → Int) (Q : Quad 14)
     by_cases hb' : s = 4096
     · have hdom : -4 ≤ G F a.val ∧ G F a.val ≤ 4 := by omega
       have h' := mul_nonneg (show 0 ≤ 4-G F a.val by omega) (show 0 ≤ 4+G F a.val by omega)
-      simp only [D,hb',if_true]
+      simp only [D,hb',ite_true]
       nlinarith only [h']
     · have hs' : s ≤ 2048 := by change s = 1024 ∨ s = 2048 ∨ s = 4096 at hb; omega
       have hdom : -2 ≤ G F a.val ∧ G F a.val ≤ 2 := by omega
       have h' := mul_nonneg (show 0 ≤ 2-G F a.val by omega) (show 0 ≤ 2+G F a.val by omega)
-      simp only [D,hb',if_false]
+      simp only [D,hb',ite_false]
       nlinarith only [h']
   by_cases ht : ∃ t : Label, t ∉ support Q ∧ w t.val % 2 = 0 ∧ (G F t.val = 2 ∨ G F t.val = -2)
   · exact ht
@@ -240,9 +240,9 @@ theorem middle_even_test (F : Word → Int) (Q : Quad 14)
       have hD : 0 ≤ D := by dsimp [D]; split <;> decide
       rw [hq]
       by_cases he : a ∈ support Q
-      · rw [if_pos he]
+      · rw [ite_eq_left he]
         linarith only [h2,hD]
-      · rw [if_neg he]
+      · rw [ite_eq_right he]
         linarith only [h2]
   have hsum := Finset.sum_le_sum (s := (Finset.univ : Finset Label)) (fun a _ => hPoint a)
   simp only [Finset.sum_sub_distrib,← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul] at hsum

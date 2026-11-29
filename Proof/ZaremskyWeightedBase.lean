@@ -44,7 +44,7 @@ theorem triangle_free_edge_mass (nu : T → ℚ) (R : T → T → Prop)
     (fun y _ => show (if R x y then nu x*nu y*(d x+d y) else 0) ≤
         6*(if R x y then nu x*nu y else 0) from by
       by_cases h : R x y
-      · simp only [h,if_true]
+      · simp only [h,ite_true]
         exact (mul_le_mul_of_nonneg_left (hd x y h) (mul_nonneg (hn x) (hn y))).trans_eq (mul_comm _ _)
       · simp [h]))
   have hx (x y : T) :
@@ -52,7 +52,7 @@ theorem triangle_free_edge_mass (nu : T → ℚ) (R : T → T → Prop)
         nu x*d x*(if R x y then nu y else 0)+nu y*d y*(if R y x then nu x else 0) := by
     have h := hSym x y
     by_cases h' : R x y
-    · simp only [h',h.mp h',if_true]
+    · simp only [h',h.mp h',ite_true]
       ring
     · have h'' : ¬R y x := fun h2 => h' (h.mpr h2)
       simp [h',h'']
@@ -76,9 +76,9 @@ theorem triangle_free_edge_mass (nu : T → ℚ) (R : T → T → Prop)
   rw [hLeft,hRight] at hS
   have hC : s^2 ≤ 6*(∑ x, nu x*d x^2) := by
     have hc : (∑ x, nu x*d x)^2 ≤ (∑ x,nu x)*(∑ x,nu x*d x^2) :=
-      Finset.sum_sq_le_sum_mul_sum_of_sq_eq_mul Finset.univ
+      Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul Finset.univ
         (fun x _ => hn x) (fun x _ => mul_nonneg (hn x) (sq_nonneg (d x)))
-        (fun x _ => by ring)
+        (fun x _ => le_of_eq (by ring))
     simpa only [hMass,s] using hc
   rw [hEq]
   by_contra! H
@@ -128,7 +128,7 @@ theorem base_bound (nu : T → ℚ) (R : T → T → Prop) (test : P → T → �
       nu x*nu y*(6-(∑ i : P, (1-test i x*test i y))/4+(if R x y then 2 else 0)) =
       6*(nu x*nu y)-(nu x*nu y*(∑ i : P, (1-test i x*test i y)))/4+
         2*(if R x y then nu x*nu y else 0) := by
-    by_cases h : R x y <;> simp only [h,if_true,if_false,mul_zero] <;> ring
+    by_cases h : R x y <;> simp only [h,ite_true,ite_false,mul_zero] <;> ring
   simp only [H] at hLeft
   simp only [Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum,div_eq_mul_inv,← Finset.sum_mul] at hLeft
   simp only [Finset.sum_sub_distrib] at hT'

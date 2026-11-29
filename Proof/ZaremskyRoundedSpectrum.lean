@@ -26,7 +26,7 @@ theorem carry_transform (q : Label → Int) (x : Word) :
   have he (a : Label) : carryWord q a.val*χ x a.val =
       q a-2*(if χ x a.val= -1 then q a else 0) := by
     unfold carryWord
-    rw [dif_pos a.property]
+    rw [dite_eq_left a.property]
     rcases chi_cases x a.val with h|h
     · simp [h]
     · simp [h]; ring
@@ -50,7 +50,7 @@ theorem rounded_raw (q : Label → Int) (h : (∑ a,q a)%2=0) (F : Word → Int)
   have hh := congrArg (fun f : Word → Int => walsh f a.val) he
   rw [scale,walsh_sub _ _ _ a.property,scale,walsh_involution _ _ a.property] at hh
   unfold carryWord at hh
-  rw [dif_pos a.property] at hh
+  rw [dite_eq_left a.property] at hh
   have hc : (⟨a.val,a.property⟩ : Label)=a := Subtype.ext rfl
   rw [hc] at hh
   omega

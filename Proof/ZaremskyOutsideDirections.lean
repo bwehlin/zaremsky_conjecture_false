@@ -79,7 +79,7 @@ theorem small [DecidableEq G] (v : I→G) (hInj : Function.Injective v)
   let K := (charge (I:=I)).ker
   let F := (evaluate v).comp K.subtype
   let U := F.range
-  letI : Nonempty I := Fintype.card_pos_iff.mp (by omega)
+  let : Nonempty I := Fintype.card_pos_iff.mp (by omega)
   have hCharge : Function.Surjective (charge (I:=I)) := by
     intro b
     let i : I := Classical.arbitrary I
@@ -140,7 +140,7 @@ theorem small [DecidableEq G] (v : I→G) (hInj : Function.Injective v)
         · exact h
         exfalso
         obtain ⟨x,_,hx⟩ := hRel he hf h hh
-        letI : Fintype F.ker := Fintype.ofFinite _
+        let : Fintype F.ker := Fintype.ofFinite _
         rw [Nat.card_eq_fintype_card] at h1
         exact hx ((Fintype.card_le_one_iff.mp h1) x 0)
       have H := Finset.card_image_of_injOn hinj
@@ -172,7 +172,7 @@ theorem small [DecidableEq G] (v : I→G) (hInj : Function.Injective v)
               (Finset.mem_powersetCard.mp (hE hf)).2]
           · intro a ha b hb hab hEq
             obtain ⟨w,hw,hwz⟩ := hRel ha hb hab hEq
-            letI : Fintype F.ker := Fintype.ofFinite _
+            let : Fintype F.ker := Fintype.ofFinite _
             have hwU : w=u := by
               by_cases he : w=u
               · exact he

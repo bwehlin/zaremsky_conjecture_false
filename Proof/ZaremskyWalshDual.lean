@@ -65,9 +65,9 @@ theorem nondegenerate : Function.Injective linear := by
 def pairingEquiv : V ≃ₗ[Bit] Module.Dual Bit V :=
   LinearEquiv.ofBijective linear (by
     refine ⟨nondegenerate,?_⟩
-    letI : Finite (Module.Dual Bit V) := Finite.of_injective
+    let : Finite (Module.Dual Bit V) := Finite.of_injective
       (fun f : Module.Dual Bit V=>(f : V→Bit)) DFunLike.coe_injective
-    letI : Fintype (Module.Dual Bit V) := Fintype.ofFinite _
+    let : Fintype (Module.Dual Bit V) := Fintype.ofFinite _
     apply (Fintype.bijective_iff_injective_and_card _).mpr ?_ |>.2
     refine ⟨nondegenerate,?_⟩
     rw [Module.card_eq_pow_finrank (K:=Bit) (V:=V),

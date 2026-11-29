@@ -36,8 +36,7 @@ private theorem linear_factors (a b c d L : W →+ Bit) (h : Function.Surjective
     have Hv : M v = ((0,1),(0,0)) := hv
     have Hw : M w = ((0,0),(1,0)) := hw
     have Hz : M z = ((0,0),(0,1)) := hz
-    simp only [map_add,hM,Hu,Hv,Hw,Hz,Prod.fst,Prod.snd,
-      mul_one,mul_zero,Prod.mk_add_mk,zero_add,add_zero]
+    simp only [map_add,hM,Hu,Hv,Hw,Hz,mul_one,mul_zero,Prod.mk_add_mk,zero_add,add_zero]
     rfl
   have hker : x-y ∈ M.ker := by
     change M (x-y) = 0
@@ -68,7 +67,7 @@ private theorem sum_surj {U : Type*} [AddCommGroup U] [Fintype U]
           change p.1.val+lift p.2-lift (M (p.1.val+lift p.2)) = p.1.val
           rw [he,add_sub_cancel_right]
         · exact he }
-  letI : Fintype M.ker := Fintype.ofFinite _
+  let : Fintype M.ker := Fintype.ofFinite _
   rw [Fintype.sum_equiv E (fun x => f (M x)) (fun p => f p.2) (fun _ => rfl)]
   rw [Fintype.sum_prod_type,Nat.card_eq_fintype_card]
   simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_univ]
@@ -94,7 +93,7 @@ theorem completion_constant (a b c d : W →+ Bit) (h : Function.Surjective (coo
   have hF : (∑ v, F v) = 4*phase e := hh A B C D e
   rw [hF] at hp
   by_contra he
-  rw [show phase e = -1 from if_neg he] at hp
+  rw [show phase e = -1 from ite_eq_right he] at hp
   have hn : 0 ≤ (Nat.card M.ker : Int) := by exact_mod_cast (Nat.zero_le _)
   omega
 
@@ -165,13 +164,13 @@ theorem normal_form (n : Nat) (hn : Fintype.card W = 2^n)
     rw [hLin]
     dsimp only [K]
     ring_nf
-    simp only [show (2:Bit)=0 by decide,mul_zero,zero_add,add_zero]
+    simp only [show (2:Bit)=0 by decide,mul_zero,add_zero]
   let e := K+(l*m+r*u)
   have hComp (x : W) : q x = ((A+l)+a x)*((B+m)+b x)+((C+r)+c x)*((D+u)+d x)+e := by
     rw [hq,hKL]
     dsimp only [e]
     ring_nf
-    simp only [show (2:Bit)=0 by decide,mul_zero,zero_add,add_zero]
+    simp only [show (2:Bit)=0 by decide,mul_zero,add_zero]
   have hpos : 0 < transform q 0 := by
     have h := bias_eq q
     have h' : 2 * weight q < Fintype.card W := hhi

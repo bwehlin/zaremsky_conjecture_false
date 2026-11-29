@@ -19,7 +19,7 @@ theorem odd_mask_mass_lt_four (f : Word → Int) (rawCount : Label → Int)
   let a : ℚ := (k : ℚ) / 16384
   let ν (x : Label) : ℚ := (walsh f x.val : ℚ) / 16384
   let z (x : Label) : ℚ := ν x - (if r x then a else 0)
-  letI : DecidablePred r := fun _ => inferInstance
+  let : DecidablePred r := fun _ => inferInstance
   have hkQ : (0:ℚ) < k := by exact_mod_cast hk
   have ha : 0 ≤ a := by dsimp [a]; exact div_nonneg hkQ.le (by decide)
   have ha' : a ≤ 1 / 32 := by
@@ -37,10 +37,10 @@ theorem odd_mask_mass_lt_four (f : Word → Int) (rawCount : Label → Int)
     by_cases he : r x
     · have hp : rawCount x % 2 = 1 := he
       have hs : (1:ℚ) ≤ rawCount x := by exact_mod_cast (show 1 ≤ rawCount x by omega)
-      simp only [z,hν,if_pos he]
+      simp only [z,hν,ite_eq_left he]
       have hh := mul_le_mul_of_nonneg_left hs ha
       linarith
-    · simp only [z,hν,if_neg he,sub_zero]
+    · simp only [z,hν,ite_eq_right he,sub_zero]
       exact mul_nonneg ha hN
   have hE (x : Label) : (if r x then a else 0) + z x = ν x := by simp [z]
   have hMass : (∑ x : Label, ν x) = 6 := by

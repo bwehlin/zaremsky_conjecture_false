@@ -36,7 +36,7 @@ theorem axes {J : Type*} [AddCommGroup J] [Fintype J] (hJ : Fintype.card J = 4)
     simp [show (1:Bit) ≠ 0 by decide]
   have h3 : P (1,1) = c := by
     change (if (1:Bit)=0 then 0 else a) + (if (1:Bit)=0 then 0 else b) = c
-    rw [if_neg (show (1:Bit)≠0 by decide),if_neg (show (1:Bit)≠0 by decide)]
+    rw [ite_eq_right (show (1:Bit)≠0 by decide),ite_eq_right (show (1:Bit)≠0 by decide)]
     dsimp [b]
     rw [← add_assoc,he,zero_add]
   have hinj : Function.Injective P := by
@@ -204,9 +204,9 @@ theorem candidate_hyperplane (f : Word → Int)
     omega
   have hdeg : degree 3 g := cubic_degree q
   obtain ⟨b,H,J,hj,hb,hJ,hMax⟩ := CubicCoordinates.maximal_complement_small g hdeg hz hlt
-  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
-  letI : Fintype H := Fintype.ofFinite _
-  letI : Fintype J := Fintype.ofFinite _
+  let : Fact (Nat.Prime 2) := ⟨by decide⟩
+  let : Fintype H := Fintype.ofFinite _
+  let : Fintype J := Fintype.ofFinite _
   let e := H.prodEquivOfIsCompl J hj
   have he (x : H) : g (b+e (x,0))=0 := by
     rw [Submodule.coe_prodEquivOfIsCompl']
@@ -225,7 +225,7 @@ theorem candidate_hyperplane (f : Word → Int)
   have hcases : Module.finrank Bit J = 0 ∨ Module.finrank Bit J = 1 ∨ Module.finrank Bit J = 2 := by omega
   rcases hcases with h|h|h
   · exfalso
-    letI : Subsingleton J := Fintype.card_le_one_iff_subsingleton.mp (by rw [hcJ,h]; decide)
+    let : Subsingleton J := Fintype.card_le_one_iff_subsingleton.mp (by rw [hcJ,h]; decide)
     have hno (v : V) : g v = 0 := by
       obtain ⟨⟨x,y⟩,hx⟩ := e.surjective (v-b)
       have hzero : y=0 := Subsingleton.elim _ _

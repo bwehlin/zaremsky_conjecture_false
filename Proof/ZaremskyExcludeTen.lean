@@ -56,7 +56,7 @@ private theorem large_impossible (C : Carrier F)
     have h := B.ker.card_mul_index
     rw [hidx,C.hcard] at h
     omega
-  letI : Fintype B.ker := Fintype.ofFinite _
+  let : Fintype B.ker := Fintype.ofFinite _
   let A : IndexedFlat B.ker :=
     ⟨encode (C.b+a.val),fun x => encode x.val.val,encode_zero,
       fun x y => encode_add x.val.val y.val.val,
@@ -85,9 +85,9 @@ private theorem large_impossible (C : Carrier F)
       have ho := (ZMod.intCast_eq_intCast_iff' _ 1 2).mp h
       have hp := hpos i hi
       change 0 ≤ walsh F I.val at hp
-      rw [if_pos he]
+      rw [ite_eq_left he]
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       exact hpos i hi
   have h := RecoveryCandidate.dominated_flat_small A F h0 hpar hcap hdom
   rw [← Nat.card_eq_fintype_card,hc] at h

@@ -26,9 +26,9 @@ theorem P_at (C : Carrier F) (p : C.H) :
   classical
   unfold P
   rw [Finset.sum_eq_single p]
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
   · intro p' _ h
-    exact if_neg (fun h' => h ((point_inj _ (Subtype.ext h')).symm))
+    exact ite_eq_right (fun h' => h ((point_inj _ (Subtype.ext h')).symm))
   · simp
 
 theorem P_off (C : Carrier F) (a : Label) (h : a ∉ points (flat C)) : P C a.val = 0 := by
@@ -93,7 +93,7 @@ theorem walsh_square (C : Carrier F) (a : Label) :
   classical
   obtain ⟨B,hB⟩ := C.hquad
   have h0 := square_dichotomy C.q B hB (bias_pos C) (0 : C.H →+ Bit)
-  simp only [AddMonoidHom.zero_apply,implies_true,if_true] at h0
+  simp only [AddMonoidHom.zero_apply,implies_true,ite_true] at h0
   have h := square_dichotomy C.q B hB (bias_pos C) (probe (flat C) a.val)
   have hχ : χ a.val (encode C.b).val ^ 2 = 1 := by
     rcases chi_cases a.val (encode C.b).val with hh|hh <;> rw [hh] <;> decide
@@ -103,19 +103,19 @@ theorem walsh_square (C : Carrier F) (a : Label) :
   · have hs : a ∈ support C := by
       apply Finset.mem_filter.mpr
       refine ⟨Finset.mem_univ _,fun hz => ?_⟩
-      rw [if_pos hb] at h
+      rw [ite_eq_left hb] at h
       have he : walsh (P C) a.val ^ 2 = bias C ^ 2 := by
         rw [P_walsh,mul_pow,hχ,one_mul,h,← h0]
         rfl
       rw [hz,zero_pow (by decide)] at he
       exact hh he.symm
-    rw [if_pos hs,if_pos hb]
+    rw [ite_eq_left hs,ite_eq_left hb]
     rfl
   · have hs : a ∉ support C := by
-      rw [if_neg hb] at h
+      rw [ite_eq_right hb] at h
       have he : walsh (P C) a.val ^ 2 = 0 := by rw [P_walsh,mul_pow,hχ,one_mul,h]
       simp [support,eq_zero_of_pow_eq_zero he]
-    rw [if_neg hs,if_neg hb]
+    rw [ite_eq_right hs,ite_eq_right hb]
 
 theorem support_energy (C : Carrier F) :
     ((support C).card : Int) * bias C ^ 2 = 67108864 := by
@@ -124,10 +124,10 @@ theorem support_energy (C : Carrier F) :
     by_cases h : a ∈ points (flat C)
     · obtain ⟨p,_,hp⟩ := Finset.mem_map.mp h
       change point (flat C) p = a at hp
-      rw [if_pos h,← hp,P_at]
+      rw [ite_eq_left h,← hp,P_at]
       unfold phase
       split <;> decide
-    · rw [P_off C a h,if_neg h,zero_pow (by decide)]
+    · rw [P_off C a h,ite_eq_right h,zero_pow (by decide)]
   have H (S : Finset Label) : (Finset.univ.filter (fun a => a ∈ S)) = S := by ext; simp
   have hc : (points (flat C)).card = 4096 := by
     simp only [points,Finset.card_map,Finset.card_univ]

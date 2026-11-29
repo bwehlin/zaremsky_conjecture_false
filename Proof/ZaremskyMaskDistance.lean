@@ -42,7 +42,7 @@ private theorem filter_length_compare (a : List α) (f g h : α → Bool)
   | nil => simp
   | cons a l ih =>
     cases hf : f a <;> cases hg : g a <;> cases hh : h a <;>
-      simp only [List.filter_cons, hf, hg, hh, Bool.false_eq_true, if_false, if_true,
+      simp only [List.filter_cons, hf, hg, hh, Bool.false_eq_true, ite_false, ite_true,
         List.length_cons] <;> try omega
     rcases le a hf with h' | h' <;> simp_all
 

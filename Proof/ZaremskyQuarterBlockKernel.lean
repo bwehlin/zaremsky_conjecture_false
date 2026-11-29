@@ -92,16 +92,16 @@ private theorem Law.kernel_same_unless_good (L : Law) (hF : L.FifthBound) (v : V
         (if k=j then (5-L.entry i j)*v j else 0) := by
     by_cases hi : k=i
     · subst k
-      rw [if_pos rfl,if_neg hij,sub_zero,L.entry_diag,L.entry_symm j i]
+      rw [ite_eq_left rfl,ite_eq_right hij,sub_zero,L.entry_diag,L.entry_symm j i]
     by_cases hj : k=j
     · subst k
-      rw [if_pos rfl,if_neg (Ne.symm hij),zero_sub,L.entry_diag]
+      rw [ite_eq_left rfl,ite_eq_right (Ne.symm hij),zero_sub,L.entry_diag]
       ring
-    rw [if_neg hi,if_neg hj,L.entry_swap hF hs hi hj,sub_self,zero_mul,sub_self]
+    rw [ite_eq_right hi,ite_eq_right hj,L.entry_swap hF hs hi hj,sub_self,zero_mul,sub_self]
   have H : (∑ k,(L.entry i k-L.entry j k)*v k)=0 := by
     simp only [sub_mul,Finset.sum_sub_distrib,←L.gram_apply,hv,Pi.zero_apply,sub_self]
   rw [Finset.sum_congr rfl (fun k _ => he k)] at H
-  simp only [Finset.sum_sub_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true] at H
+  simp only [Finset.sum_sub_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true] at H
   have h : (5-L.entry i j)*(v i-v j)=0 := by linear_combination H
   exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr (Ne.symm hn')))
 

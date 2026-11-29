@@ -119,7 +119,7 @@ theorem dd (n : Nat) (x : K.Vec (n+2)) : K.d n (K.d (n+1) x) = 0 := by
         rw [← two_mul, show (2 : ZMod 2) = 0 by decide, zero_mul]
       · apply Finset.sum_eq_zero
         intro b _
-        rw [if_neg (fun hab => h (hab.1.trans hab.2))]
+        rw [ite_eq_right (fun hab => h (hab.1.trans hab.2))]
 
 #print axioms dd
 open Zaremsky.Smith
@@ -169,8 +169,8 @@ theorem Involution.d_admissible (g : K.Involution) (n : Nat) (v : K.Vec (n+1))
   apply Finset.sum_eq_zero
   intro b _
   by_cases h : a.val ⊆ b.val
-  · rw [if_pos h, hv b (fun e => ha (g.adm h e))]
-  · rw [if_neg h]
+  · rw [ite_eq_left h, hv b (fun e => ha (g.adm h e))]
+  · rw [ite_eq_right h]
 
 noncomputable def Involution.boundary (g : K.Involution) : BasisInvolution.Boundary (g.basis K) where
   d n v := fun a => toBit (K.d n (fun b => ofBit (v b)) a)
@@ -203,7 +203,7 @@ noncomputable def Involution.boundary (g : K.Involution) : BasisInvolution.Bound
   admissible n := by
     intro x hx a ha
     change toBit (K.d n (fun b => ofBit (x b)) a) = false
-    rw [g.d_admissible K n (fun b => ofBit (x b)) (fun b hb => by change ofBit (x b) = 0; rw [hx b hb, ofBit_false]) a ha,
+    rw [g.d_admissible K n (fun b => ofBit (x b)) (fun b hb => by rw [hx b hb, ofBit_false]) a ha,
       toBit_zero]
 
 def Cycle (x : K.Vec n) : Prop :=
@@ -247,7 +247,7 @@ theorem Involution.smith (g : K.Involution) (hK : K.Acyclic)
     (hfixed : ∀ a, g.e n a ≠ a → x a = 0) :
     ∃ y : K.Vec (n+1), (∀ b, g.e (n+1) b ≠ b → y b = 0) ∧ K.d n y = x := by
   classical
-  letI := Fintype.ofFinite V
+  let := Fintype.ofFinite V
   let B := g.basis K
   let D := g.boundary K
   have hD : D.Acyclic := by
@@ -338,13 +338,13 @@ omit [Finite V] in
 theorem Involution.extend_support (g : K.Involution) {n : Nat} (x : (g.fixed K).Vec n)
     (a : K.Face n) (ha : g.e n a ≠ a) : g.extend K x a = 0 := by
   classical
-  simp only [extend, dif_neg ha]
+  simp only [extend, dite_eq_right ha]
 
 omit [Finite V] in
 theorem Involution.extend_forget (g : K.Involution) {n : Nat} (x : (g.fixed K).Vec n)
     (a : (g.fixed K).Face n) : g.extend K x (g.forgetFixed K a) = x a := by
   classical
-  simp only [extend, dif_pos (g.forgetFixed_fixed K a), from_forgetFixed]
+  simp only [extend, dite_eq_left (g.forgetFixed_fixed K a), from_forgetFixed]
 
 omit [Finite V] in
 theorem Involution.extend_zero (g : K.Involution) (n : Nat) :
@@ -364,18 +364,18 @@ theorem Involution.extend_d (g : K.Involution) (n : Nat) (x : (g.fixed K).Vec (n
         (if a.val ⊆ b.val then g.extend K x b else 0) =
         if g.e (n+1) b = b then (if a.val ⊆ b.val then g.extend K x b else 0) else 0 := by
       by_cases hb : g.e (n+1) b = b
-      · simp only [if_pos hb]
-      · simp only [if_neg hb, g.extend_support K x b hb, ite_self]
+      · simp only [ite_eq_left hb]
+      · simp only [ite_eq_right hb, g.extend_support K x b hb, ite_self]
     unfold d
     change (∑ b : K.Face (n+1), if a.val ⊆ b.val then g.extend K x b else 0) =
       g.extend K ((g.fixed K).d n x) a
     conv_lhs => arg 2; ext b; rw [e]
     rw [← Finset.sum_filter]
-    letI : Fintype {b : K.Face (n+1) // g.e (n+1) b = b} :=
+    let : Fintype {b : K.Face (n+1) // g.e (n+1) b = b} :=
       ⟨Finset.univ.subtype _, fun b => by simp⟩
     rw [← Finset.sum_subtype_eq_sum_filter]
     rw [show g.extend K ((g.fixed K).d n x) a = (g.fixed K).d n x (g.fromFixed K a h) by
-      simp only [extend, dif_pos h]]
+      simp only [extend, dite_eq_left h]]
     unfold d
     refine Fintype.sum_equiv (g.fixedEquiv K (n+1))
       (fun b => if a.val ⊆ b.val.val then g.extend K x b.val else (0 : ZMod 2))
@@ -384,7 +384,7 @@ theorem Involution.extend_d (g : K.Involution) (n : Nat) (x : (g.fixed K).Vec (n
     change (if a.val ⊆ b.val.val then g.extend K x b.val else 0) =
       (if a.val ⊆ b.val.val then x (g.fromFixed K b.val b.property) else 0)
     rw [show g.extend K x b.val = x (g.fromFixed K b.val b.property) by
-      simp only [extend, dif_pos b.property]]
+      simp only [extend, dite_eq_left b.property]]
   · rw [g.extend_support K _ a h]
     exact g.d_admissible K n _ (g.extend_support K x) a h
 
@@ -406,7 +406,7 @@ theorem Involution.smith_subcomplex (g : K.Involution) (hK : K.Acyclic) :
     funext a
     classical
     by_cases ha : g.e (n+1) a = a
-    · simp only [extend, dif_pos ha, z, forget_fromFixed]
+    · simp only [extend, dite_eq_left ha, z, forget_fromFixed]
     · rw [g.extend_support K z a ha, hy a ha]
   refine ⟨z, ?_⟩
   funext a
@@ -484,7 +484,7 @@ theorem smith_family (m : Nat) :
     have hxe : g.extend K z = x := by
       funext a
       by_cases ha : g.e n a = a
-      · simp only [Involution.extend, dif_pos ha, z, Involution.forget_fromFixed]
+      · simp only [Involution.extend, dite_eq_left ha, z, Involution.forget_fromFixed]
       · rw [g.extend_support K z a ha]
         exact (hs 0 a ha).symm
     have hz : F.Cycle z := by
@@ -517,7 +517,7 @@ theorem smith_family (m : Nat) :
             apply hn
             apply Subtype.ext
             exact congrArg (fun x : F.Face (n+1) => x.val) h
-          simp only [Involution.extend, dif_pos hgb, hw k _ ht]
+          simp only [Involution.extend, dite_eq_left hgb, hw k _ ht]
         · exact g.extend_support K w b hgb
     · rw [g.extend_d K, he, hxe]
 
@@ -551,7 +551,7 @@ theorem nonacyclic_of_fixed_split (m : Nat)
     change K.d 0 x a = 0
     have h : a.val = ∅ := Finset.card_eq_zero.mp a.property.2
     unfold d x
-    simp only [h, Finset.empty_subset, if_true, Finset.sum_add_distrib,
+    simp only [h, Finset.empty_subset, ite_true, Finset.sum_add_distrib,
       Finset.sum_ite_eq', Finset.mem_univ]
     decide
   have hs (i : Fin m) (a : K.Face 1) (h : (f i).e 1 a ≠ a) : x a = 0 := by

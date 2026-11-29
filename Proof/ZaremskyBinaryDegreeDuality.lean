@@ -67,8 +67,8 @@ private theorem rec_formula (r : A×Bit→Bit) :
   rcases x with ⟨x,b⟩
   have hs : ∀ b : Bit,b=0 ∨ b=1 := by decide
   rcases hs b with rfl|rfl
-  · simpa only [if_pos rfl,↓reduceIte,upper,diff] using he 0 (r (x,0)) (r (x,1))
-  · simpa only [if_neg (by decide : (1:Bit)≠0),upper,diff] using he 1 (r (x,0)) (r (x,1))
+  · simpa only [ite_eq_left rfl,↓reduceIte,upper,diff] using he 0 (r (x,0)) (r (x,1))
+  · simpa only [ite_eq_right (by decide : (1:Bit)≠0),upper,diff] using he 1 (r (x,0)) (r (x,1))
 
 omit [Fintype A] in
 private theorem rec_degree (r : A×Bit→Bit) (n : Nat)

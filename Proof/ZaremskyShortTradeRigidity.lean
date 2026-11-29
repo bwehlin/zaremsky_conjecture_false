@@ -85,9 +85,9 @@ private theorem flat_project (H : Submodule Bit (Cube n)) (i : Fin 3 → Fin n)
 private theorem linear_trip (L : Trip →+ Bit) (v : Trip) :
     L v = L (1,0,0)*v.1+L (0,1,0)*v.2.1+L (0,0,1)*v.2.2 := by
   have H (t : Bit) : t=0 ∨ t=1 := by revert t; decide
-  have h₁ (t : Bit) : L (t,0,0)=L (1,0,0)*t := by rcases H t with rfl|rfl <;> simp <;> exact map_zero L
-  have h₂ (t : Bit) : L (0,t,0)=L (0,1,0)*t := by rcases H t with rfl|rfl <;> simp <;> exact map_zero L
-  have h₃ (t : Bit) : L (0,0,t)=L (0,0,1)*t := by rcases H t with rfl|rfl <;> simp <;> exact map_zero L
+  have h₁ (t : Bit) : L (t,0,0)=L (1,0,0)*t := by rcases H t with rfl|rfl <;> simp; exact map_zero L
+  have h₂ (t : Bit) : L (0,t,0)=L (0,1,0)*t := by rcases H t with rfl|rfl <;> simp; exact map_zero L
+  have h₃ (t : Bit) : L (0,0,t)=L (0,0,1)*t := by rcases H t with rfl|rfl <;> simp; exact map_zero L
   have he : v=(v.1,0,0)+(0,v.2.1,0)+(0,0,v.2.2) := by simp
   nth_rw 1 [he]
   rw [map_add,map_add,h₁,h₂,h₃]
@@ -99,14 +99,14 @@ private theorem pure_project (D : Cube n → Int) (P : Cube n → Trip) (s : Tri
   classical
   unfold project
   rw [Finset.sum_eq_single (s v)]
-  · simp only [(hs v).2,if_true]
+  · simp only [(hs v).2,ite_true]
   · intro x _ hx
     by_cases he : P x=v
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       apply unit_off
       intro hh
       exact hx (he ▸ huniq x hh)
-    · exact if_neg he
+    · exact ite_eq_right he
   · simp
 
 private theorem project_decomp (D : Cube n → Int) (P : Cube n → Trip)
@@ -157,7 +157,7 @@ theorem short_trade (D : Cube n → Int) (h : Moments D) (hn : ∃ x, D x≠0)
     rw [add_comm,sub_add_cancel]
   have hS : (oddRows D).card=8 := by
     have hh : (oddRows D).card = Nat.card H := by
-      letI : Fintype H := Fintype.ofFinite _
+      let : Fintype H := Fintype.ofFinite _
       rw [Nat.card_eq_fintype_card]
       apply Finset.card_bij (fun x hx => (⟨x-o,(hflat x).mp (Finset.mem_filter.mp hx).2⟩ : H))
       · intro x hx
@@ -192,7 +192,7 @@ theorem short_trade (D : Cube n → Int) (h : Moments D) (hn : ∃ x, D x≠0)
         have hzero := add_left_cancel (h'.symm.trans (add_zero (P p).1).symm)
         exact one_ne_zero hzero
       have h := hProjD v
-      rw [if_neg hv,add_zero,hTop] at h
+      rw [ite_eq_right hv,add_zero,hTop] at h
       rcases unit_on D (s v) (hOdd v) with hu|hu <;>
         rcases topPhase_sign v with hs|hs <;> rw [hs,hu] at h <;> omega
     have hPsign : f (P p)=1 ∨ f (P p)= -1 := by
@@ -201,9 +201,9 @@ theorem short_trade (D : Cube n → Int) (h : Moments D) (hn : ∃ x, D x≠0)
     by_cases hPin : D p%2=1
     · have hEq : p=s (P p) := hUniq p hPin
       have hf := hProjD (P p)
-      rw [if_pos rfl,← hEq,← decomp] at hf
+      rw [ite_eq_left rfl,← hEq,← decomp] at hf
       have he := decomp D p
-      have hU : unitPart D p=if 0<D p then 1 else -1 := if_pos hPin
+      have hU : unitPart D p=if 0<D p then 1 else -1 := ite_eq_left hPin
       rcases hp2 with hp'|hp' <;> rcases hPsign with hP'|hP' <;> rw [hP'] at hf <;>
         rw [hU,hp'] at he <;> split at he <;> omega
     · have hneq : p≠s (P p) := fun he => hPin (he ▸ hOdd (P p))
@@ -278,11 +278,11 @@ theorem short_trade (D : Cube n → Int) (h : Moments D) (hn : ∃ x, D x≠0)
   have hx := decomp D x
   rw [hNo,add_zero] at hx
   by_cases hH' : x-o∈H
-  · rw [if_pos hH']
+  · rw [ite_eq_left hH']
     have hh := hAll (P x)
     rw [← hUniq x ((hflat x).mpr hH'),← hx,hTop] at hh
     exact hh.symm
-  · rw [if_neg hH',hx]
+  · rw [ite_eq_right hH',hx]
     exact unit_off D x (fun he => hH' ((hflat x).mp he))
 
 #print axioms short_trade

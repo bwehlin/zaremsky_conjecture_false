@@ -47,8 +47,8 @@ theorem restrict (C : Chart F k m (r+1)) (ℓ : C.H→+Bit) (a : Bit)
     ∃ D : Chart F k m r,
       ∃ E : D.H ≃+ ℓ.ker, ∀ x, D.q x=C.q (z+(E x).val) := by
   classical
-  letI : Fintype ℓ.ker := Fintype.ofFinite _
-  letI : Module Bit ℓ.ker := inferInstanceAs (Module Bit (CubicCoordinates.linearize ℓ.ker))
+  let : Fintype ℓ.ker := Fintype.ofFinite _
+  let : Module Bit ℓ.ker := inferInstanceAs (Module Bit (CubicCoordinates.linearize ℓ.ker))
   let p (x : ℓ.ker) := C.q (z+x.val)
   have hcard : Fintype.card ℓ.ker=2^r*m := by
     have h := AffineSection.ker_half ℓ hl

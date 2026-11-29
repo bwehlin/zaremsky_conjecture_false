@@ -93,14 +93,14 @@ theorem cannot_cover_twelve_flat (f : Word → Int)
     by_cases h : ∃ p, a = (AffineBaseline.point A p).val
     · obtain ⟨p,hp⟩ := h
       rw [Finset.sum_eq_single p]
-      · rw [if_pos hp,hp]
+      · rw [ite_eq_left hp,hp]
         exact hcover p
       · intro q _ hq
-        exact if_neg (fun h => hq (hinj (Subtype.ext (h.symm.trans hp))))
+        exact ite_eq_right (fun h => hq (hinj (Subtype.ext (h.symm.trans hp))))
       · simp
     · have hh (p : Fin 12 → AffineBaseline.Bit) : a ≠ (AffineBaseline.point A p).val :=
         fun he => h ⟨p,he⟩
-      simpa only [hh,if_false,Finset.sum_const_zero] using hpos a ha
+      simpa only [hh,ite_false,Finset.sum_const_zero] using hpos a ha
   have h := RecoveryCandidate.dominated_flat_dimension_le_six A f h0 hpar hcap hdom
   omega
 

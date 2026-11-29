@@ -36,7 +36,7 @@ theorem from_eight_centers {r : A→Bit} {t : A} (S : Step r t) (hJ : S.j=8) (hV
   obtain ⟨a,ha⟩ := Finset.card_pos.mp (show 0<weight q by omega)
   have ha' := (Finset.mem_filter.mp ha).2
   let W := directions q a
-  letI : Fintype W := Fintype.ofFinite W
+  let : Fintype W := Fintype.ofFinite W
   have hD : affineRank q=Module.finrank Bit W+1 := evaluation_rank q a ha'
   have hFin : Module.finrank Bit W≤3 := by omega
   have hC : Fintype.card W=2^Module.finrank Bit W := by
@@ -112,14 +112,14 @@ theorem dominated (F : Word→Int) (hpos : ∀ a∈labels,0≤walsh F a)
     change walsh (physical A) x.val≤walsh F x.val
     rw [raw_indicator A 2048 (by rw [h.card]; decide)]
     by_cases hx : x∈points A
-    · rw [if_pos hx]
+    · rw [ite_eq_left hx]
       obtain ⟨p,_,hp⟩ := Finset.mem_map.mp hx
       change point A p=x at hp
       have he : point A p=encode (h.b+h.incl p) :=
         Subtype.ext (encode_add h.b (h.incl p)).symm
       rw [←hp,he]
       exact MaskChart.cost F 2048 (by decide) hpos _ (h.contains p)
-    · rw [if_neg hx]
+    · rw [ite_eq_right hx]
       exact hpos _ ha
   exact ⟨{H:=h.H,A:=A,card:=by rw [Nat.card_eq_fintype_card,h.card],dominates:=hD}⟩
 

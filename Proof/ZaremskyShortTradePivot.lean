@@ -11,7 +11,7 @@ coordinate pivots. No change to the tests in the original trade is needed. -/
 theorem three_pivots (H : Submodule Bit (Cube n)) (hH : Nat.card H=8) :
     ∃ i : Fin 3 → Fin n, Function.Bijective (fun x : H => fun k => x.val (i k)) := by
   classical
-  letI : Fintype H := Fintype.ofFinite _
+  let : Fintype H := Fintype.ofFinite _
   let c (i : Fin n) : Dual H := (LinearMap.proj i).comp H.subtype
   have hs : Submodule.span Bit (Set.range c)=⊤ := by
     apply Submodule.span_eq_top_of_ne_zero
@@ -21,10 +21,10 @@ theorem three_pivots (H : Submodule Bit (Cube n)) (hH : Nat.card H=8) :
     ext i
     exact H0 (c i) ⟨i,rfl⟩
   let B := Module.Basis.ofSpan hs.ge
-  letI : Finite (Dual H) := Finite.of_injective (fun a : Dual H => (a : H → Bit))
+  let : Finite (Dual H) := Finite.of_injective (fun a : Dual H => (a : H → Bit))
     (fun _ _ h => LinearMap.ext (congrFun h))
   let I := (LinearIndepOn.extend (linearIndepOn_empty Bit id) (Set.empty_subset (Set.range c)))
-  letI : Fintype I :=
+  let : Fintype I :=
     Fintype.ofFinite _
   have hdim : Module.finrank Bit H = 3 := by
     have hc := Module.card_eq_pow_finrank (K:=Bit) (V:=H)

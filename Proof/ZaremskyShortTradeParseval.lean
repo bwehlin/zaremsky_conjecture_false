@@ -41,10 +41,10 @@ private theorem evaluate_dual (x : T) :
       exact map_zero a
   have h := phase_sum E
   by_cases hx : x=0
-  · rw [if_pos hx]
-    exact h.trans (if_pos (he.mpr hx))
-  · rw [if_neg hx]
-    exact h.trans (if_neg (hx ∘ he.mp))
+  · rw [ite_eq_left hx]
+    exact h.trans (ite_eq_left (he.mpr hx))
+  · rw [ite_eq_right hx]
+    exact h.trans (ite_eq_right (hx ∘ he.mp))
 
 /-- Unnormalized Parseval restricted to an indicator. -/
 theorem support_parseval (S : Finset T) :
@@ -74,8 +74,8 @@ theorem support_parseval (S : Finset T) :
     _ = _ := by
       simp_rw [evaluate_dual,H,dual_card (T:=T)]
       rw [Finset.sum_congr rfl (fun x hx => Finset.sum_eq_single x
-        (fun y _ hy => if_neg (Ne.symm hy)) (fun h => (h hx).elim))]
-      simp [nsmul_eq_mul,mul_comm]
+        (fun y _ hy => ite_eq_right (Ne.symm hy)) (fun h => (h hx).elim))]
+      simp [mul_comm]
 
 omit [Fintype T] in
 private theorem nontrivial_split (S : Finset T) (h0 : 0 ∈ S)
@@ -107,7 +107,7 @@ private theorem split_total (S : Finset T) (a : Dual T) :
     ext x
     by_cases h : a x=0
     · simp [h]
-    · simp [h,(H _).mp h]
+    · simp [(H _).mp h]
   rw [← Finset.card_union_of_disjoint hd,hU]
 
 omit [Fintype T] in
@@ -140,7 +140,7 @@ theorem small_spanning_card (S : Finset T) (h0 : 0 ∈ S)
     · have he : (S.filter (fun x => a x=0)).card=4 ∨
           (S.filter (fun x => a x=0)).card=6 := by omega
       rcases he with h'|h' <;> norm_num [h',hs]
-  have hz : v 0=(S.card:Int)^2 := by simp [v,testSum,phase,nsmul_eq_mul]
+  have hz : v 0=(S.card:Int)^2 := by simp [v,testSum,phase]
   have hP := support_parseval S
   change (∑ a, v a) = _ at hP
   rw [← Finset.sum_erase_add _ _ (Finset.mem_univ (0:Dual T)),hz] at hP

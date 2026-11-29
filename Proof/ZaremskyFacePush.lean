@@ -27,7 +27,7 @@ theorem incidence (f : V → W) (s : Finset V) (t : Finset W)
   by_cases hinj : Set.InjOn f s
   · have hi := Finset.card_image_of_injOn hinj
     by_cases ht : t ⊆ s.image f
-    · rw [if_pos ⟨hi,ht⟩]
+    · rw [ite_eq_left ⟨hi,ht⟩]
       have hdiff : ((s.image f) \ t).card=1 := by
         rw [Finset.card_sdiff_of_subset ht,hi,hcard]; omega
       obtain ⟨y,hy⟩ := Finset.card_eq_one.mp hdiff
@@ -45,23 +45,23 @@ theorem incidence (f : V → W) (s : Finset V) (t : Finset W)
           exact (Finset.mem_erase.mp hz).1 hm
         · rw [Finset.card_erase_of_mem hy'.1,hi,hcard]; omega
       rw [Finset.sum_eq_single x]
-      · rw [of_erase hx hinj,hfx,hdel,if_pos rfl]
+      · rw [of_erase hx hinj,hfx,hdel,ite_eq_left rfl]
       · intro z hz hne
-        apply if_neg
+        apply ite_eq_right
         intro he
         have hz' : f x ∈ (s.erase z).image f :=
           Finset.mem_image_of_mem f (Finset.mem_erase.mpr ⟨Ne.symm hne,hx⟩)
         rw [he,hfx] at hz'
         exact hy'.2 hz'
       · exact fun he => (he hx).elim
-    · rw [if_neg (fun h => ht h.2)]
+    · rw [ite_eq_right (fun h => ht h.2)]
       apply Finset.sum_eq_zero
       intro x hx
-      apply if_neg
+      apply ite_eq_right
       intro he
       exact ht (he ▸ Finset.image_subset_image (Finset.erase_subset x s))
   · have hneq := fun h => hinj (Finset.card_image_iff.mp h)
-    rw [if_neg (fun h => hneq h.1)]
+    rw [ite_eq_right (fun h => hneq h.1)]
     by_cases hnone : ∃ x∈s, (s.erase x).image f = t
     · obtain ⟨x,hxs,hx⟩ := hnone
       have hi : Set.InjOn f (s.erase x) := by
@@ -133,8 +133,8 @@ theorem incidence (f : V → W) (s : Finset V) (t : Finset W)
           · exact ⟨hym,hdel⟩
       rw [← Finset.sum_filter,he,Finset.sum_insert (by simpa using Ne.symm hyx),Finset.sum_singleton]
       decide
-    · push_neg at hnone
-      exact Finset.sum_eq_zero (fun x hx => if_neg (hnone x hx))
+    · push Not at hnone
+      exact Finset.sum_eq_zero (fun x hx => ite_eq_right (hnone x hx))
 
 #print axioms incidence
 end Zaremsky.Simplicial.FacePush

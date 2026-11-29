@@ -81,7 +81,7 @@ private theorem quadratic_six (q : A→Bit) (h : degree 2 q) (hN : Fintype.card 
   have hi : 0∈QuadraticWalsh.radical P := by simp [QuadraticWalsh.radical]
   have hpos := Finset.card_pos.mpr ⟨0,hi⟩
   have hEq := QuadraticWalsh.square_dichotomy q P hP hb.1 (0 : A→+Bit)
-  simp only [AddMonoidHom.zero_apply,implies_true,if_true,hN] at hEq
+  simp only [AddMonoidHom.zero_apply,implies_true,ite_true,hN] at hEq
   change b^2=64*((QuadraticWalsh.radical P).card:Int) at hEq
   have hLarge : 3≤k := by
     by_cases h : 3≤k

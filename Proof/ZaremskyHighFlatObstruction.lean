@@ -30,9 +30,9 @@ theorem no_large_diagonal_block {I : Type*} [Fintype I] [DecidableEq I]
   intro i j
   by_cases hij : i = j
   · subst j
-    simp only [if_true]
+    simp only [ite_true]
     simpa only [mul_assoc, Y, chi_sq, mul_one] using hsum
-  · rw [if_neg hij]
+  · rw [ite_eq_right hij]
     have hchar (a : Word) : χ (cross v (u i) (u j)) a = χ v a * χ (u i) a * χ (u j) a := by
       unfold cross
       rw [chi_xorWord a _ _ ((mem_words_length (xor_mem _ _ hv (hu i))).trans

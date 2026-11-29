@@ -30,7 +30,7 @@ private theorem send_to_basis {n : Nat} (x : Cube n) (hx : x≠0) :
   classical
   have h := (linearIndepOn_singleton_iff (R := Bit) (v := (id : Cube n → Cube n)) (i := x)).mpr hx
   let I := h.extend (Set.subset_univ _)
-  letI : Fintype I := Fintype.ofFinite _
+  let : Fintype I := Fintype.ofFinite _
   let B := Module.Basis.extend h
   have hc : Fintype.card I=n := by
     rw [←Module.finrank_eq_card_basis B,Module.finrank_fintype_fun_eq_card,Fintype.card_fin]
@@ -150,8 +150,8 @@ theorem sum_is_pure {T : Type*} [AddCommGroup T] {n : Nat}
       rw [hFG]
       by_cases hk : k=j
       · subst k
-        simp [Matrix.updateCol,Pi.single_apply,N]
-      · simp [Matrix.updateCol,Pi.single_apply,N,hk]
+        simp [Matrix.updateCol,N]
+      · simp [Matrix.updateCol,N,hk]
     have he₂ : Matrix.of (L ∘ v)=N.updateCol j (ℓ ∘ v) := by
       ext i k
       change (if k=j then ℓ (v i) else F (v i) k)=_

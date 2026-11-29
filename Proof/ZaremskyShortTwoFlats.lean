@@ -38,8 +38,8 @@ theorem fiber_card {B : Type*} [AddCommGroup B] [Fintype B] [DecidableEq B] (L :
       change L x.val=b at h
       change L (x.val-z)=0
       rw [map_sub,h,hz,sub_self]⟩
-    left_inv := fun x=>Subtype.ext (by simp [add_comm])
-    right_inv := fun x=>Subtype.ext (by simp [add_comm]) }
+    left_inv := fun x=>Subtype.ext (by simp)
+    right_inv := fun x=>Subtype.ext (by simp) }
   have H := L.ker.card_mul_index
   rw [AddSubgroup.index_ker,AddMonoidHom.range_eq_top.mpr hL,AddSubgroup.card_top,
     Nat.card_eq_fintype_card (α:=A),Nat.card_eq_fintype_card (α:=B),
@@ -104,7 +104,7 @@ theorem summarize_two (q : A→Bit) (n : Nat) (h : TwoFlats n q) (hn : 0<n)
     apply Finset.mem_filter.mpr
     refine ⟨Finset.mem_univ _,?_⟩
     rw [hq x,hq (x+t),hc,map_add L,htL,hc,add_zero]
-    rw [if_neg hd,if_neg hd']
+    rw [ite_eq_right hd,ite_eq_right hd']
     simp
   have hC := Finset.card_sdiff_add_card_inter U (V∪V')
   have hI' : (U∩(V∪V')).card≤2*j := by

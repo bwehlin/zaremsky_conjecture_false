@@ -47,7 +47,7 @@ private theorem card_kernel_ge {B : Type*} [AddCommGroup B] [Fintype B]
   let rep (b : B) : V := if h : ∃ v, φ v=b then Classical.choose h else 0
   have hrep (v : V) : φ (rep (φ v)) = φ v := by
     unfold rep
-    rw [dif_pos (show ∃ w, φ w = φ v from ⟨v,rfl⟩)]
+    rw [dite_eq_left (show ∃ w, φ w = φ v from ⟨v,rfl⟩)]
     exact Classical.choose_spec (show ∃ w, φ w = φ v from ⟨v,rfl⟩)
   let toPair (v : V) : φ.ker × B :=
     (⟨v - rep (φ v),by change φ (v-rep (φ v)) = 0; rw [map_sub,hrep,sub_self]⟩,φ v)
@@ -108,7 +108,7 @@ theorem container_tail_raw (f : Word → Int) (hpar : ∀ a ∈ labels, f a % 2 
     { toFun := fun v j => c j v
       map_zero' := funext (fun j => map_zero (c j))
       map_add' := fun v w => funext (fun j => map_add (c j) v w) }
-  letI : Fintype φ.ker := Fintype.ofFinite _
+  let : Fintype φ.ker := Fintype.ofFinite _
   let A : IndexedFlat φ.ker :=
     ⟨full.center,fun v => encode v.val,encode_zero,
       fun v w => encode_add v.val w.val,fun _ _ h => Subtype.ext (encode_inj h)⟩
@@ -168,7 +168,7 @@ theorem odd_mask_mass_lt_four (f : Word → Int) (rawCount : Label → Int)
   let a : ℚ := (k : ℚ) / 16384
   let ν (x : Label) : ℚ := (walsh f x.val : ℚ) / 16384
   let z (x : Label) : ℚ := ν x - (if r x then a else 0)
-  letI : DecidablePred r := fun _ => inferInstance
+  let : DecidablePred r := fun _ => inferInstance
   have hkQ : (0:ℚ) < k := by exact_mod_cast hk
   have ha : 0 ≤ a := by dsimp [a]; exact div_nonneg hkQ.le (by decide)
   have ha' : a ≤ 1 / 64 := by
@@ -186,10 +186,10 @@ theorem odd_mask_mass_lt_four (f : Word → Int) (rawCount : Label → Int)
     by_cases he : r x
     · have hp : rawCount x % 2 = 1 := he
       have hs : (1:ℚ) ≤ rawCount x := by exact_mod_cast (show 1 ≤ rawCount x by omega)
-      simp only [z,hν,if_pos he]
+      simp only [z,hν,ite_eq_left he]
       have hh := mul_le_mul_of_nonneg_left hs ha
       linarith
-    · simp only [z,hν,if_neg he,sub_zero]
+    · simp only [z,hν,ite_eq_right he,sub_zero]
       exact mul_nonneg ha hN
   have hE (x : Label) : (if r x then a else 0) + z x = ν x := by simp [z]
   have hMass : (∑ x : Label, ν x) = 6 := by

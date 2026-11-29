@@ -67,7 +67,7 @@ variable {W Y : Type*} [AddCommGroup W] [Fintype W] [AddCommGroup Y] [Fintype Y]
 omit [Fintype Y] in
 def onBit (a : Y) (ha : a+a=0) : Bit →+ Y :=
   { toFun := fun b => if b=0 then 0 else a
-    map_zero' := if_pos rfl
+    map_zero' := ite_eq_left rfl
     map_add' := by
       intro i j
       have hb (b : Bit) : b=0 ∨ b=1 := by revert b; decide
@@ -188,7 +188,7 @@ theorem slice_ne_zero {f : W × Y → Bit} (hm : IsMaximalZero f)
     rcases hp j with rfl | rfl
     · rw [map_zero]; exact hz _
     · change f (x,if (1:Bit)=0 then 0 else y) = 0
-      simpa only [if_neg (show (1:Bit) ≠ 0 by decide)] using hg x)
+      simpa only [ite_eq_right (show (1:Bit) ≠ 0 by decide)] using hg x)
   rw [Nat.card_prod,show Nat.card Bit = 2 by rw [Nat.card_eq_fintype_card,ZMod.card]] at hw
   have hn : 0 < Nat.card W := by rw [Nat.card_eq_fintype_card]; exact Fintype.card_pos
   omega
@@ -232,7 +232,7 @@ theorem maximal_codimension_le_two (n : Nat) (hn : Fintype.card W = 2^n)
     by_cases H : ∃ c : Y, c ≠ 0 ∧ ¬ M c
     · obtain ⟨c,hc,ha⟩ := H
       exact ⟨c,fun y hy hne => (hgap y c hy hc hne).resolve_right ha⟩
-    · push_neg at H
+    · push Not at H
       exact ⟨0,fun y hy _ => H y hy⟩
   obtain ⟨c,hc⟩ := h
   obtain ⟨P,hP,hPc⟩ := plane_avoiding he' hy c

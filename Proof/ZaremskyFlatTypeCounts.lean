@@ -20,7 +20,7 @@ theorem occupied_mem (v : Index→G) (a : G) : a∈occupied v ↔ a≠0 ∧ ∃ 
 omit [Module Bit G] in
 theorem missed_mem (v : Index→G) (a : G) : a∈missed v ↔ a≠0 ∧ ∀ i,v i≠a := by
   classical
-  simp [missed,occupied_mem,not_exists,and_imp]
+  simp [missed,occupied_mem,not_exists]
   tauto
 
 def ordinary (v : Index→G) (d : G) : Finset G :=

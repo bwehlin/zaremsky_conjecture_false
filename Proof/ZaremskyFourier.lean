@@ -272,7 +272,7 @@ theorem difference_transform (p : Plan) (f : Word → Int) :
       simp only [difference, transform, difference_add, difference_mul, diffCount, masked, ih]
       rw [Int.mul_add, Int.mul_left_comm _ (sgn a)]
     | none =>
-      simp only [difference, transform, sgn, if_true, if_false, Bool.false_eq_true, diffCount, masked]
+      simp only [difference, transform, sgn, ite_true, ite_false, Bool.false_eq_true, diffCount, masked]
       have hc :
           difference p (fun x =>
             (transform x (fun z => f (false :: z)) + (-1) * transform x (fun z => f (true :: z))) -
@@ -573,7 +573,7 @@ theorem chi_xorWord (x a b : Word) (h : a.length = b.length) :
         have he := ih y z h
         cases a <;> cases b <;> cases c <;>
           simp only [χ, xorWord, dot, Bool.false_and, Bool.true_and,
-            Bool.false_xor, Bool.true_xor, sgn_xor, sgn] at he ⊢ <;>
+            Bool.false_xor, Bool.true_xor, sgn] at he ⊢ <;>
           cases h1 : dot y x <;> cases h2 : dot z x <;> cases h3 : dot (xorWord y z) x <;>
           simp_all
 
@@ -731,7 +731,7 @@ theorem transform_involution (x : Word) (f : Word → Int) :
       2^(x.length+1) * f (a :: x)
     rw [transform_add, transform_add, transform_mul, transform_mul,
         ih f₀, ih f₁, Int.pow_succ]
-    cases a <;> simp [sgn, f₀, f₁, Int.add_mul, Int.mul_assoc, Int.mul_left_comm] <;>
+    cases a <;> simp [sgn, f₀, f₁, Int.mul_assoc, Int.mul_left_comm] <;>
       omega
 
 theorem walsh_involution (f : Word → Int) (g : Word) (hg : g ∈ labels) :
@@ -1015,7 +1015,7 @@ private theorem scaled_odd_coset_count (t : Word) (ht : t ∈ labels) (hn : 0 < 
     apply S_congr
     intro x _
     unfold parityPhase χ sgn
-    cases side <;> cases h : dot t x <;> by_cases p : w x % 2 = 1 <;> simp [h,p]
+    cases side <;> cases h : dot t x <;> by_cases p : w x % 2 = 1 <;> simp [p]
   have h1 : S labels parityPhase = 128 ∨ S labels parityPhase = -128 := by
     have h := bent_parity zeroWord zeroWord_mem
     change walsh parityPhase zeroWord = 128 ∨ walsh parityPhase zeroWord = -128 at h
@@ -1038,7 +1038,7 @@ private theorem scaled_odd_coset_count (t : Word) (ht : t ∈ labels) (hn : 0 < 
       rfl
     rw [hlen]
   rw [hmain] at H
-  cases side <;> simp only [sgn, Bool.false_eq_true, if_false, Bool.true_eq, if_true] at H ⊢ <;> omega
+  cases side <;> simp only [sgn, Bool.false_eq_true, ite_false, ite_true] at H ⊢ <;> omega
 
 private theorem int_square_positive (a : Int) (ha : a ≠ 0) : 1 ≤ a*a := by
   have hm : (a-1)*(a+1) = a*a-1 := by
@@ -1098,7 +1098,7 @@ theorem diagonal_four_even_in_each_side (f : Word → Int)
     apply S_congr
     intro x _
     unfold χ sgn
-    cases side <;> cases hd : dot t x <;> simp [hd, Int.neg_mul] <;> omega
+    cases side <;> cases hd : dot t x <;> simp [Int.neg_mul] <;> omega
   have hC : 4032 ≤ C := scaled_odd_coset_count t ht hn side
   cases side <;> simp [sgn] at hsum <;> omega
 
@@ -1515,7 +1515,7 @@ private theorem overlap_dot (x t : Word) (hl : x.length = t.length) :
         simp [dot, overlap, he, Bool.toNat] at h ⊢ <;> omega
 
 private theorem qbit_mod (n : Nat) : qbit (n % 4) = qbit n := by
-  simp [qbit, Nat.mod_mod]
+  simp [qbit]
 
 private theorem qbit_polar_residues :
     ∀ a b c d : Fin 4,

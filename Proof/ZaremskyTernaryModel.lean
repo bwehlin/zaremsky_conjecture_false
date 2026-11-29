@@ -55,7 +55,7 @@ private def action (b : Bit) (p : P) : P := if b=0 then 0 else p
 private theorem bit_cases (b : Bit) : b=0 ∨ b=1 :=
   (by decide : ∀ z : Bit,z=0 ∨ z=1) b
 
-def flat_module (A : IndexedFlat P) : Module Bit P where
+@[instance_reducible] def flat_module (A : IndexedFlat P) : Module Bit P where
   smul := action
   one_smul := fun p=> by change action 1 p=p; simp [action]
   mul_smul := by
@@ -173,13 +173,13 @@ theorem actual (F : Word→Int) (D : ThirtyTwoReduction.FlatWitness F 16)
   classical
   let P := D.H
   let A := D.A
-  letI : Module Bit P := flat_module A
+  let : Module Bit P := flat_module A
   let G := P→+Bit
-  letI : Finite G := Finite.of_injective (fun x : G=>(x : P→Bit)) DFunLike.coe_injective
-  letI : Fintype G := Fintype.ofFinite _
-  letI : Finite (Module.Dual Bit P) := Finite.of_injective
+  let : Finite G := Finite.of_injective (fun x : G=>(x : P→Bit)) DFunLike.coe_injective
+  let : Fintype G := Fintype.ofFinite _
+  let : Finite (Module.Dual Bit P) := Finite.of_injective
     (fun x : Module.Dual Bit P=>(x : P→Bit)) DFunLike.coe_injective
-  letI : Fintype (Module.Dual Bit P) := Fintype.ofFinite _
+  let : Fintype (Module.Dual Bit P) := Fintype.ofFinite _
   let v := typ A
   let R := Slot (residue F A)
   let t (i : Index) : T := sign F A i
@@ -201,9 +201,9 @@ theorem actual (F : Word→Int) (D : ThirtyTwoReduction.FlatWitness F 16)
     funext i
     let s : S := ⟨v i,Submodule.subset_span ⟨i,rfl⟩⟩
     exact congrArg (fun f : Module.Dual Bit S=>f s) h
-  letI : Finite (Module.Dual Bit S) := Finite.of_injective
+  let : Finite (Module.Dual Bit S) := Finite.of_injective
     (fun x : Module.Dual Bit S=>(x:S→Bit)) DFunLike.coe_injective
-  letI : Fintype (Module.Dual Bit S) := Fintype.ofFinite _
+  let : Fintype (Module.Dual Bit S) := Fintype.ofFinite _
   have hLow := Fintype.card_le_of_injective E hE
   rw [hCP,Module.card_eq_pow_finrank (K:=Bit) (V:=Module.Dual Bit S),ZMod.card,
     Subspace.dual_finrank_eq (K := Bit) (V := S)] at hLow
@@ -253,13 +253,13 @@ theorem actual (F : Word→Int) (D : ThirtyTwoReduction.FlatWitness F 16)
     have h := hFirst i
     change _=4-(if v i=0 then 8*sign F A i else 0) at h
     by_cases he : v i=0
-    · rw [if_pos he] at h ⊢
+    · rw [ite_eq_left he] at h ⊢
       have h' := congrArg (fun x : Int=>(x:T)) h
       push_cast at h'
       change (∑ a : R,Y a i)=(4:T)-8*t i at h'
       have H : ∀ a : T, 4-8*a=1+a := by decide
       exact h'.trans (H _)
-    · rw [if_neg he] at h ⊢
+    · rw [ite_eq_right he] at h ⊢
       have h' := congrArg (fun x : Int=>(x:T)) h
       push_cast at h'
       change (∑ a : R,Y a i)=(4:T)-0 at h'
@@ -268,13 +268,13 @@ theorem actual (F : Word→Int) (D : ThirtyTwoReduction.FlatWitness F 16)
     have h := hThird i j k hij hik hjk
     change _=(if v k=v i+v j then -8*sign F A i*sign F A j*sign F A k else 0) at h
     by_cases he : v k=v i+v j
-    · rw [if_pos he] at h ⊢
+    · rw [ite_eq_left he] at h ⊢
       have h' := congrArg (fun x : Int=>(x:T)) h
       push_cast at h'
       change _=(-8:T)*t i*t j*t k at h'
       rw [show (-8:T)=1 by decide,one_mul] at h'
       exact h'
-    · rw [if_neg he] at h ⊢
+    · rw [ite_eq_right he] at h ⊢
       have h' := congrArg (fun x : Int=>(x:T)) h
       push_cast at h'
       exact h'

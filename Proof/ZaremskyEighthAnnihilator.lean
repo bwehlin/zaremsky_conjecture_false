@@ -86,7 +86,7 @@ theorem even_charge (F : Word→Int) (f : Slots F→Bit)
 
 theorem rank_even (F : Word→Int) (hm : 0<residual F) :
     Module.finrank Bit ↥(LinearMap.ker (charge F))+1=residual F := by
-  haveI : Nonempty (Slots F) := Fintype.card_pos_iff.mp (by rw [slots_card]; exact hm)
+  have : Nonempty (Slots F) := Fintype.card_pos_iff.mp (by rw [slots_card]; exact hm)
   exact (binary_even_rank (Slots F)).trans (slots_card F)
 
 theorem zero_physical (x : V) (h : PolarPhysical.weight x=0) : x=0 := by

@@ -55,8 +55,8 @@ theorem cannot_span_pairs (F : Word→Int) (a : V)
     (hcodim : residual F≤Module.finrank Bit (annihilator F a)+2) : False := by
   classical
   let U := annihilator F a
-  letI : Fintype U := Fintype.ofFinite _
-  letI : Nonempty (Slots F) := Fintype.card_pos_iff.mp (by rw [slots_card]; exact hm)
+  let : Fintype U := Fintype.ofFinite _
+  let : Nonempty (Slots F) := Fintype.card_pos_iff.mp (by rw [slots_card]; exact hm)
   let f := physicalMap.comp U.subtype
   let g := (read F a).comp U.subtype
   let S := active f.toAddMonoidHom
@@ -126,9 +126,9 @@ theorem cannot_span_pairs (F : Word→Int) (a : V)
       change physicalMap _ k=_ at H
       rw [hE,H]
       by_cases h : k∈T
-      · rw [if_pos h]
+      · rw [ite_eq_left h]
         exact (Finset.mem_filter.mp h).2
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         exact (by decide : ∀ z : Bit,z≠1 → z=0) _
           (fun hh=>h (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hh⟩))
     have H : F (encode (argument ({i,j}:Finset Index))).val=5 ∨

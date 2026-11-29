@@ -15,12 +15,12 @@ theorem separated_card {P : Type*} [AddCommGroup P] [Fintype P]
   classical
   let U' := CubicCoordinates.linearize U
   let T := Module.Dual Bit U'
-  letI : Finite U := Finite.of_injective
+  let : Finite U := Finite.of_injective
     (fun x : U => ((x.val : P→+Bit) : P→Bit)) (fun _ _ h => Subtype.ext (DFunLike.coe_injective h))
-  letI : Fintype U' := Fintype.ofFinite U
-  letI : Finite T := Finite.of_injective
+  let : Fintype U' := Fintype.ofFinite U
+  let : Finite T := Finite.of_injective
     (fun f : T => (f : U'→Bit)) (fun _ _ h => DFunLike.coe_injective h)
-  letI : Fintype T := Fintype.ofFinite T
+  let : Fintype T := Fintype.ofFinite T
   have hT : Fintype.card T = Fintype.card U' := by
     rw [Module.card_eq_pow_finrank (K:=Bit) (V:=T)]
     change (Fintype.card Bit)^Module.finrank Bit (Module.Dual Bit U')=Fintype.card U'
@@ -60,7 +60,7 @@ theorem dominated_flat_order_le16 {P : Type*} [AddCommGroup P] [Fintype P]
   by_cases hc : Fintype.card P≤16
   · exact hc
   let G := P→+Bit
-  letI : Finite G := Finite.of_injective (fun q : G => (q : P→Bit))
+  let : Finite G := Finite.of_injective (fun q : G => (q : P→Bit))
     (fun _ _ h => DFunLike.coe_injective h)
   let v (i : Index) : G := probe A (generator i)
   obtain ⟨a,ha⟩ := dominated_flat_has_six A F h0 hpar hcap hdom (by omega)

@@ -13,7 +13,7 @@ theorem packing (N : Submodule Bit (I→Bit))
     (i : I) : Fintype.card I * 2^(Module.finrank Bit N) ≤ 2^(Fintype.card I-1) := by
   classical
   let J := {j : I // j≠i}
-  letI : Fintype N := Fintype.ofFinite _
+  let : Fintype N := Fintype.ofFinite _
   let error (e : Option J) (j : J) : Bit := if e=some j then 1 else 0
   let pack (p : N×Option J) : J→Bit := fun j=>p.1.val j.val+error p.2 j
   have hb (e : Option J) : (Finset.univ.filter (fun j : J=> e=some j)).card≤1 := by
@@ -53,7 +53,7 @@ theorem packing (N : Submodule Bit (I→Bit))
           (Finset.mem_image.mpr ⟨a,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,rfl⟩)))
       have H := congrFun h a
       change f.val j+error e a=g.val j+error d a at H
-      simp only [error,hE,hD,if_false,add_zero] at H
+      simp only [error,hE,hD,ite_false,add_zero] at H
       have hh : f.val j+g.val j=1 := (Finset.mem_filter.mp hj).2
       rw [H,binary_add_self] at hh
       exact zero_ne_one hh

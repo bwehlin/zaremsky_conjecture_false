@@ -71,8 +71,8 @@ theorem affine_signed_gram [DecidableEq I] [DecidableEq (P →+ Bit)] (A : Index
   change (∑ a : Slot r, Y a i * Y a j * Y a k) = _
   by_cases hjk : j = k
   · subst k
-    simpa only [mul_assoc, Y, rowSign_sq _ _ _ hs, mul_one, if_true] using hsum
-  · rw [if_neg hjk]
+    simpa only [mul_assoc, Y, rowSign_sq _ _ _ hs, mul_one, ite_true] using hsum
+  · rw [ite_eq_right hjk]
     have hmem : triple u i j k ∈ labels := xor_mem _ _ (xor_mem _ _ (hu i) (hu j)) (hu k)
     have hp (a : Slot r) : Y a i * Y a j * Y a k = s * χ (triple u i j k) a.1.val := by
       simp only [Y,rowSign,chi_triple u hu]
@@ -84,7 +84,7 @@ theorem affine_signed_gram [DecidableEq I] [DecidableEq (P →+ Bit)] (A : Index
     change 4 * (s * (f (triple u i j k) - physical A (triple u i j k))) = _
     rw [mul_sub, hthird i j k hij hik hjk, mul_zero, zero_sub, third_moment A u hu s hs]
     by_cases he : probe A (u k) = probe A (u i) + probe A (u j)
-    · simp only [he, if_true]; ring
+    · simp only [he, ite_true]; ring
     · simp [he]
 
 /-- Each nonzero type admits four to six unordered recovery pairs in the
@@ -111,9 +111,9 @@ theorem affine_four_to_six [Fintype I] [DecidableEq I] [DecidableEq (P →+ Bit)
   let q : ℚ := baseSign A u s i
   let v (j : J) := probe A (u j.val)
   let d := probe A (u i)
-  letI : Fintype {r : Slot r // 0 < W r} := Fintype.ofFinite _
-  letI : Fintype {r : Slot r // W r < 0} := Fintype.ofFinite _
-  letI : Fintype {r : Slot r // ¬0 < W r} := Fintype.ofFinite _
+  let : Fintype {r : Slot r // 0 < W r} := Fintype.ofFinite _
+  let : Fintype {r : Slot r // W r < 0} := Fintype.ofFinite _
+  let : Fintype {r : Slot r // ¬0 < W r} := Fintype.ofFinite _
   obtain ⟨hcard,hm,hgram⟩ := affine_signed_gram A f hf hpar hdom u hu s hs hthird i hfirst hi
   have hsign (a : Slot r) := rowSign_sign r u s hs a i
   have hpos : Fintype.card {r : Slot r // 0 < W r} = 10 := by
@@ -123,7 +123,7 @@ theorem affine_four_to_six [Fintype I] [DecidableEq I] [DecidableEq (P →+ Bit)
       have hsum : (∑ a : Slot r, rowSign r u s a i) = 4 := hm
       rw [← hsum]
       simp only [he, Finset.sum_sub_distrib, ← Finset.mul_sum,
-        Finset.sum_const, Finset.card_univ, hcard, nsmul_eq_mul, mul_one]
+        Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one]
       rw [Fintype.card_subtype]
       -- Compare the indicator sum directly.
       have hc : Fintype.card (Slot r) = 16 := hcard

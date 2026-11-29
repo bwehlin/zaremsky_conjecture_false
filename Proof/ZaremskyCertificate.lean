@@ -541,7 +541,7 @@ private theorem cornerTranslate_cost (p q : BoxPoint) (hp : corner p) (g x : Wor
     · by_cases h0 : p.pos x = 0
       · simp [cost₂, hi, cornerTranslate, origin, h0]
       · cases hg : dot g x <;>
-          simp [cost₂, hi, cornerTranslate, origin, h0, hw, hg, reflect, Δ] <;> omega
+          simp [cost₂, hi, cornerTranslate, origin, hw, hg, reflect, Δ] <;> omega
   · by_cases hn : negative x = true
     · cases ht : p.tag x <;> cases hu : q.tag x <;> cases hg : dot g x <;>
         simp [cost₂, hi, hn, square₂, origin, cornerTranslate, ht, hu, hg]

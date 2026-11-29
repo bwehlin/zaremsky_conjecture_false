@@ -72,7 +72,7 @@ private theorem chart_closed (s : Finset V) : IsClosed (chartSet s) := by
       {p : V → ℝ | ∀ v, 0 ≤ p v} ∩
       ({p : V → ℝ | (∑ v ∈ s, p v) = 1} ∩ {p : V → ℝ | ∀ v : {v // v ∉ s}, p v.val = 0}) := by
     ext p
-    simp only [chartSet, mem_setOf_eq, mem_inter_iff, Subtype.forall]
+    simp only [chartSet, mem_ofPred_eq, mem_inter_iff, Subtype.forall]
   rw [eq]
   have ev (v : V) : Continuous (fun p : V → ℝ => p v) := continuous_apply v
   have hn : IsClosed {p : V → ℝ | ∀ v, 0 ≤ p v} := by
@@ -175,8 +175,8 @@ def cubeCoordinates (A : Finset V) : Cube A ≃ₜ (↥A → Set.Icc (0 : ℝ) 1
   · refine ⟨?_, ?_⟩
     · intro v
       by_cases hv : v ∈ A
-      · simpa only [extend,dif_pos hv] using (x ⟨v,hv⟩).property
-      · simpa only [extend,dif_neg hv] using hzero
+      · simpa only [extend,dite_eq_left hv] using (x ⟨v,hv⟩).property
+      · simpa only [extend,dite_eq_right hv] using hzero
     · intro v hv
       simp [extend,hv]
   · intro t
@@ -197,9 +197,9 @@ def cubeCoordinates (A : Finset V) : Cube A ≃ₜ (↥A → Set.Icc (0 : ℝ) 1
     apply continuous_pi
     intro v
     by_cases hv : v ∈ A
-    · simp only [extend,dif_pos hv]
+    · simp only [extend,dite_eq_left hv]
       exact continuous_subtype_val.comp (continuous_apply (⟨v,hv⟩ : ↥A))
-    · simpa only [extend,dif_neg hv] using (continuous_const : Continuous (fun _ : ↥A → Set.Icc (0 : ℝ) 1 => (0 : ℝ)))
+    · simpa only [extend,dite_eq_right hv] using (continuous_const : Continuous (fun _ : ↥A → Set.Icc (0 : ℝ) 1 => (0 : ℝ)))
 
 end
 end Zaremsky.DirectRealization

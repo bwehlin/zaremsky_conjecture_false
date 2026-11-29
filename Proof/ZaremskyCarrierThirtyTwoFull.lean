@@ -86,7 +86,7 @@ theorem impossible (C : Chart F (8*64) 64 2) (hq : QuadraticPolar.hasPolar C.q)
     rw [hc,Finset.card_univ,TailProjection.nat_card_label]
   have hj (a : Label) : J C a.val=1024 ∨ J C a.val= -1024 := by
     have hh := walsh_square C hq a
-    rw [hAll,if_pos (Finset.mem_univ a),hb] at hh
+    rw [hAll,ite_eq_left (Finset.mem_univ a),hb] at hh
     have he : (walsh (P C) a.val-16)*(walsh (P C) a.val+16)=0 := by linear_combination hh
     have he' := mul_eq_zero.mp he
     change -(64:Int)*walsh (P C) a.val=1024 ∨ -(64:Int)*walsh (P C) a.val= -1024
@@ -113,7 +113,7 @@ theorem impossible (C : Chart F (8*64) 64 2) (hq : QuadraticPolar.hasPolar C.q)
       unfold physical at ho
       by_cases h : probe (flat C) FlatRemoval.origin=0
       · exact h
-      · rw [if_neg h] at ho; omega
+      · rw [ite_eq_right h] at ho; omega
     obtain ⟨b,hb⟩ := FullCarrierPeriod.period (G C) (L C) (J C) hl hp
       (fun a _ => decomp C a) (parity C hpar) hj t hh he hv
     exact probe_of_period C t b hb
@@ -132,10 +132,10 @@ theorem impossible (C : Chart F (8*64) 64 2) (hq : QuadraticPolar.hasPolar C.q)
       rcases H with H|H|H
       · rw [H]; norm_num; exact hn
       · have H' := hperiod a hw (Or.inl H)
-        simp only [H,physical,H',if_true]
+        simp only [H,physical,H',ite_true]
         rcases chi_cases a.val (flat C).center.val with z|z <;> rw [z] <;> decide
       · have H' := hperiod a hw (Or.inr H)
-        simp only [H,physical,H',if_true]
+        simp only [H,physical,H',ite_true]
         rcases chi_cases a.val (flat C).center.val with z|z <;> rw [z] <;> decide
     · have hw : w a.val%2=1 := (w_mod_eq_qbit a.val).trans h
       rw [h]

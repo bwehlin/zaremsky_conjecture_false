@@ -19,10 +19,10 @@ theorem active_lower (f : U→ₗ[Bit] (I→Bit)) (hf : Function.Injective f)
     have hE : IsEmpty S := not_nonempty_iff.mp h
     have hall (x y : U) : x=y :=
       restricted_inj f hf (funext (fun i=>hE.elim (show S from i)))
-    letI : Subsingleton U := ⟨hall⟩
+    let : Subsingleton U := ⟨hall⟩
     have hz : Module.finrank Bit U=0 := Module.finrank_zero_of_subsingleton
     omega
-  letI := hn
+  let := hn
   have h1 := LinearMap.finrank_le_finrank_of_injective (f:=evenLift f he) (evenLift_inj f he hf)
   have h2 := even_dim S
   change Module.finrank Bit U≤Module.finrank Bit ↥(LinearMap.ker (sumBit S)) at h1

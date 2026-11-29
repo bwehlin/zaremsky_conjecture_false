@@ -60,7 +60,7 @@ theorem pairing_orthogonal (v : V) :
     (∑ w, pairing v w)=if v=0 then (Fintype.card V:ℚ) else 0 := by
   classical
   by_cases h : v=0
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have he (w : V) : pairing v w=1 := by
       subst v
       change (χ (polarFrequency (encode 0).val) (encode w).val : ℚ)=1
@@ -85,7 +85,7 @@ theorem pairing_orthogonal (v : V) :
       (Fintype.sum_equiv QuadraticMaskSpectrum.wordEquiv
         (fun w : V => χ (frequency v).val (encode w).val)
         (fun a : Label => χ (frequency v).val a.val) (fun _ => rfl)).trans hh
-    rw [if_neg h]
+    rw [ite_eq_right h]
     unfold pairing
     rw [← Int.cast_sum,hsum]
     norm_num
@@ -105,7 +105,7 @@ theorem frequency_bijective : Function.Bijective frequency := by
     have hOne (x : V) : pairing (v+w) x=1 := by
       rw [pairing_sym,pairing_mul (v:=x) (w:=v) (t:=w) |>.symm,pairing_sym x v,pairing_sym x w,← hE,← pow_two,pairing_sq]
     have hs := pairing_orthogonal (v+w)
-    rw [if_neg ht] at hs
+    rw [ite_eq_right ht] at hs
     simp only [hOne,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,ambient,mul_one] at hs
     norm_num at hs
   refine (Fintype.bijective_iff_injective_and_card frequency).mpr ⟨hI,?_⟩
@@ -127,7 +127,7 @@ theorem spectral_transform (f : Word → Int) (v : V) :
       (fun x : V => walsh f (frequency x).val*χ (encode v).val (frequency x).val)
       (fun a : Label => walsh f a.val*χ (encode v).val a.val) (fun _ => rfl)).trans hs
   have h := congrArg (fun x : Int => (x:ℚ)) hsum
-  simp only [Int.cast_sum,Int.cast_mul,Int.reduceNatCast] at h
+  simp only [Int.cast_sum,Int.cast_mul] at h
   unfold WeightedBent.transform coeff pairing
   have hh (x : V) :
       (walsh f (frequency x).val:ℚ)/16384*(χ (frequency x).val (encode v).val:ℚ) =

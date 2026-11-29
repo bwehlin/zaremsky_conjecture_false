@@ -77,10 +77,10 @@ theorem equality (f : U→ₗ[Bit] (I→Bit)) (g : U→ₗ[Bit] (J→Bit))
     have hK : IsEmpty S := h
     have hall (x y : U) : x=y :=
       restricted_inj f hf (funext (fun i=>hK.elim i))
-    letI : Subsingleton U := ⟨hall⟩
+    let : Subsingleton U := ⟨hall⟩
     have hz : Module.finrank Bit U=0 := Module.finrank_zero_of_subsingleton
     omega
-  letI := hn
+  let := hn
   have hL := LinearMap.finrank_le_finrank_of_injective (f:=v) hI
   have hS := even_dim S
   have hCard := Fintype.card_coe (active f.toAddMonoidHom)

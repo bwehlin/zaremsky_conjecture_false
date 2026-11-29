@@ -53,7 +53,7 @@ theorem contract (v : I → G) (t l : I → T) (Y : R → I → T)
         calc
           _ = (Y r i * Y r i) * Y r j := by ring
           _ = _ := by rw [hs, one_mul]
-      simp only [hh, hfirst, if_pos rfl, hij, if_false, add_zero, target_left]
+      simp only [hh, hfirst, hij, ite_false, add_zero, target_left]
       have ht' : t i * t j * t i = t j := by
         rw [mul_comm (t i) (t j), mul_assoc, ht, mul_one]
       simp [ht']
@@ -61,7 +61,7 @@ theorem contract (v : I → G) (t l : I → T) (Y : R → I → T)
       · subst k
         have hh (r : R) : Y r i * Y r j * Y r j = Y r i := by
           rw [mul_assoc, hs, mul_one]
-        simp only [hh, hfirst, Ne.symm hij, if_false, if_pos rfl, zero_add, target_right]
+        simp only [hh, hfirst, Ne.symm hij, ite_false, zero_add, target_right]
         simp [mul_assoc, ht]
       · rw [hthird i j k hij (Ne.symm hki) (Ne.symm hkj)]
         simp [hki, hkj]

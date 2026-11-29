@@ -126,11 +126,11 @@ theorem no_small_image (E : Finset (Finset I)) (hI : Fintype.card I=6) (hE : E�
     have he' := Finset.mem_sdiff.mp he
     have hh : e∈A.powersetCard 2 := Finset.mem_powersetCard.mpr ⟨hsub,edge_card he'.1⟩
     exact he'.2 (hE₂E (hEq.symm ▸ hh))
-  letI : Nonempty I := Fintype.card_pos_iff.mp (by omega)
+  let : Nonempty I := Fintype.card_pos_iff.mp (by omega)
   let pick (e : Finset I) := if h : e∈M then (H e h).choose else Classical.arbitrary I
   have hMemb (e : Finset I) (he : e∈M) : pick e∈e ∧ pick e∉A := by
     unfold pick
-    rw [dif_pos he]
+    rw [dite_eq_left he]
     exact (H e he).choose_spec
   have hle : M.card≤(Finset.univ\A).card :=
     Finset.card_le_card_of_injOn pick (fun e he =>

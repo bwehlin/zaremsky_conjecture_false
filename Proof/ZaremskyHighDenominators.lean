@@ -20,8 +20,7 @@ private theorem bitLinear_even (cs : List Int) (x : Word)
     | cons a x =>
       have hc := h c (by simp)
       have ht := ih x (fun t ht => h t (List.mem_cons_of_mem _ ht))
-      cases a <;> simp only [bitLinear, Bool.false_eq_true, if_false, Bool.true_eq,
-        if_true] <;> omega
+      cases a <;> simp only [bitLinear, Bool.false_eq_true, ite_false, ite_true] <;> omega
 
 /-- With no removable whole spectrum or hyperplane of mass two,
 every raw Walsh coefficient is divisible by eight. Thus the

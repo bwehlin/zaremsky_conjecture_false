@@ -61,7 +61,7 @@ theorem bit_equiv {J : Type*} [AddCommGroup J] [Module Bit J] [Fintype J]
   have hA0 : A 0=0 := map_zero _
   have hA1 : A 1=j := by
     change (if (1:Bit)=0 then 0 else j)=j
-    exact if_neg (by decide)
+    exact ite_eq_right (by decide)
   have hAi : Function.Injective A := by
     have hh (s : Bit) : s=0 ∨ s=1 := by revert s; decide
     intro s t he
@@ -93,9 +93,9 @@ theorem gap_form (g : T → Bit) (hg : degree 4 g) (hp : 0<weight g) :
       have h : weight g=Fintype.card T := by simp [weight,hf]
       omega
     obtain ⟨b,H,J,hHJ,hZ,hcard,hMax⟩ := QuarticCoordinates.maximal_complement_small g hg hz hs
-    letI : Fact (Nat.Prime 2) := ⟨by decide⟩
-    letI : Fintype H := Fintype.ofFinite _
-    letI : Fintype J := Fintype.ofFinite _
+    let : Fact (Nat.Prime 2) := ⟨by decide⟩
+    let : Fintype H := Fintype.ofFinite _
+    let : Fintype J := Fintype.ofFinite _
     let E := H.prodEquivOfIsCompl J hHJ
     have hbase (x : H) : g (b+E (x,0))=0 := by
       rw [Submodule.coe_prodEquivOfIsCompl']

@@ -70,7 +70,7 @@ theorem step_sound (L : Link M mode mu) (l : fullKer M) (Z : Finset D)
     ∀ x∈step mode mu Z,Killed M l (L.e x) := by
   intro a ha
   have h := (Finset.mem_filter.mp ha).2
-  simp only [List.any_eq_true,List.mem_map, Bool.and_eq_true,decide_eq_true_eq] at h
+  simp only [List.any_eq_true,Bool.and_eq_true,decide_eq_true_eq] at h
   rcases h with h|h|h|h|h|h|h
   · exact hZ a h
   · obtain ⟨rfl,b,hb,hb1,t,ht,hc,hc1⟩ := h

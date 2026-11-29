@@ -35,7 +35,7 @@ theorem raw_remainder (F : Word→Int) (C : Chart F (8*256) 16 2)
   have hA := raw_indicator (flat C) 512 (by rw [hN]; decide) a
   rw [hl,hW,hA,rawJ]
   by_cases h : a∈points (flat C)
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     obtain ⟨t,_,ht⟩ := Finset.mem_map.mp h
     change point (flat C) t=a at ht
     have ht' := (point_eq C t).symm.trans ht
@@ -54,7 +54,7 @@ theorem raw_remainder (F : Word→Int) (C : Chart F (8*256) 16 2)
       have ho := h'.mpr (hbit _ he)
       push_cast
       omega
-  · rw [if_neg h,P_off C a h]
+  · rw [ite_eq_right h,P_off C a h]
     obtain ⟨v,hv⟩ := QuadraticMaskSpectrum.encode_surj a
     have ho : mask F 2048 v=0 := by
       apply C.off
@@ -82,10 +82,10 @@ theorem remainder_value (F : Word→Int) (C : Chart F (8*256) 16 2)
       (counts F a/2:Nat)-2*(if χ (encode x).val a.val=χ (encode x).val (encode 0).val then 0 else (counts F a/2:Nat):Int) := by
     by_cases hE : χ (encode x).val a.val=χ (encode x).val (encode 0).val
     · have hz : χ (encode x).val a.val=1 := by rw [hE,encode_zero,FlatRemoval.chi_origin]
-      rw [if_pos hE,hz]
+      rw [ite_eq_left hE,hz]
       ring
-    · have hz : χ (encode x).val a.val= -1 := by rw [hChar,if_neg hE]; decide
-      rw [if_neg hE,hz]
+    · have hz : χ (encode x).val a.val= -1 := by rw [hChar,ite_eq_right hE]; decide
+      rw [ite_eq_right hE,hz]
       ring
   have h' : (∑ a : Label,(counts F a/2:Nat)*χ (encode x).val a.val)=
       (residual F:Int)-2*(disagreement F (encode 0) (encode x):Int) := by

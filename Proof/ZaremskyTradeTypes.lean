@@ -38,8 +38,8 @@ theorem odd_sum_impossible (v : I → U) (hI : Fintype.card I%2=1) (hU : Fintype
       have h (k : Nat) : ((m x : Nat):Bit)=(k:Nat) ↔ m x%2=k%2 :=
         ZMod.natCast_eq_natCast_iff' _ _ 2
       by_cases hh : m x%2=1
-      · exact (if_pos hh).symm ▸ (h 1).mpr hh
-      · exact (if_neg hh).symm ▸ (h 0).mpr (by omega)
+      · exact (ite_eq_left hh).symm ▸ (h 1).mpr hh
+      · exact (ite_eq_right hh).symm ▸ (h 0).mpr (by omega)
     have H : (S.card:Bit)=Fintype.card I := by
       have hc := congrArg (fun k : Nat => (k:Bit)) hm
       rw [Nat.cast_sum] at hc

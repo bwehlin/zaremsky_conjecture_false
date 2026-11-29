@@ -55,10 +55,10 @@ theorem all_inside (v : I→G) (p : G→+Bit) (U : AddSubgroup G)
         exact hu H
       refine Finset.mem_image.mpr ⟨k,Finset.mem_erase.mpr ⟨hk,?_⟩,?_⟩
       · exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,by rw [ek,map_add,hpa,hi,add_zero]⟩,by rwa [ek]⟩
-      · exact ek.trans (if_pos h).symm
+      · exact ek.trans (ite_eq_left h).symm
     · refine Finset.mem_image.mpr ⟨j,Finset.mem_erase.mpr ⟨hj,?_⟩,?_⟩
       · exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,by rw [ej,hpa]⟩,by rwa [ej]⟩
-      · exact ej.trans (if_neg h).symm
+      · exact ej.trans (ite_eq_right h).symm
   have hf : ∀ a∈rep v i,f a=a ∨ f a=a+v i := by
     intro a _
     dsimp [f]
@@ -87,7 +87,7 @@ theorem parallel_cover (v : I→G) (p : G→+Bit)
     ∃ (U : AddSubgroup G) (b : G), Nat.card U≤8 ∧ ∀ i,v i∈U ∨ v i+b∈U := by
   classical
   let O := outTypes v p
-  letI : Fintype {a // a∈O} := inferInstance
+  let : Fintype {a // a∈O} := inferInstance
   let E := graph v p
   let d (e : Finset {a // a∈O}) := ∑ i∈e,i.val
   have hin := inside_count v p hI hout

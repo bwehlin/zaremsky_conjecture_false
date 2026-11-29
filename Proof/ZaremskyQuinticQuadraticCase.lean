@@ -28,7 +28,7 @@ private theorem large_impossible (C : QuadraticShape F)
     have h := B.ker.card_mul_index
     rw [hidx,Nat.card_eq_fintype_card (α:=C.H),C.hcard] at h
     omega
-  letI : Fintype B.ker := Fintype.ofFinite _
+  let : Fintype B.ker := Fintype.ofFinite _
   let A : IndexedFlat B.ker :=
     ⟨encode (C.b+C.incl a),fun x => encode (C.incl x.val),
       by simp only [AddSubgroup.coe_zero,map_zero]; exact encode_zero,
@@ -59,9 +59,9 @@ private theorem large_impossible (C : QuadraticShape F)
       have ho := (ZMod.intCast_eq_intCast_iff' _ 1 2).mp h
       have hp := hpos i hi
       change 0 ≤ walsh F I.val at hp
-      rw [if_pos he]
+      rw [ite_eq_left he]
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       exact hpos i hi
   have h := RecoveryCandidate.dominated_flat_small A F h0 hpar hcap hdom
   rw [← Nat.card_eq_fintype_card,hc] at h
@@ -74,7 +74,7 @@ private theorem medium_impossible (C : QuadraticShape F)
   classical
   obtain ⟨B,hB⟩ := C.hquad
   have h0sq := square_dichotomy C.q B hB (bias_pos C) (0 : C.H →+ Bit)
-  simp only [AddMonoidHom.zero_apply,implies_true,if_true,C.hcard] at h0sq
+  simp only [AddMonoidHom.zero_apply,implies_true,ite_true,C.hcard] at h0sq
   change QuinticSpectrum.bias C^2=2048*((radical B).card:Int) at h0sq
   have hc : 1<(radical B).card := by
     rcases hbias with h|h|h <;> rw [h] at h0sq <;> norm_num at h0sq <;> omega

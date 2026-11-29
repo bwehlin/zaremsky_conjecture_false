@@ -49,7 +49,7 @@ theorem card_bound_with_six (C : P →+ (I → Bit)) (hI : Fintype.card I = 15)
         (Finset.mem_image.mpr ⟨⟨j,hn⟩,by simp [h],rfl⟩)
       have hv : v ≠ some (⟨j,hn⟩ : J) := fun h => hb
         (Finset.mem_image.mpr ⟨⟨j,hn⟩,by simp [h],rfl⟩)
-      simp only [one,hu,hv,if_false,add_zero] at H
+      simp only [one,hu,hv,ite_false,add_zero] at H
       exact (he j).trans (sub_eq_zero.mpr H)
     have hBad : Bad.card ≤ 2 := by
       apply Finset.card_image_le.trans
@@ -83,7 +83,7 @@ theorem card_bound_with_six (C : P →+ (I → Bit)) (hI : Fintype.card I = 15)
             rcases cases_bit (C b j) with f | f <;>
               simp [hχ,h,f,show (1:Bit)+1=0 by decide]
           · by_cases hd : j ∈ Bad
-            · simp only [h,hd,if_false,if_true]
+            · simp only [h,hd,ite_false,ite_true]
               split <;> split <;> decide
             · simp [h,hd,hout j h hd,map_add,hzero j h]
         have hh := Finset.sum_le_sum (s := (Finset.univ : Finset I)) (fun j _ => hz j)

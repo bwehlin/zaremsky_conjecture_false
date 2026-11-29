@@ -126,9 +126,9 @@ theorem support_or_flats [Module Bit T] (g : T → Bit) (hg : degree 4 g)
     have he : weight g=Fintype.card T := by simp [weight,ht]
     omega
   obtain ⟨b,H,J,hHJ,hZ,hC,hM⟩ := QuarticCoordinates.maximal_complement_small g hg hz hs
-  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
-  letI : Fintype H := Fintype.ofFinite _
-  letI : Fintype J := Fintype.ofFinite _
+  let : Fact (Nat.Prime 2) := ⟨by decide⟩
+  let : Fintype H := Fintype.ofFinite _
+  let : Fintype J := Fintype.ofFinite _
   let E := H.prodEquivOfIsCompl J hHJ
   have hbase (x : H) : g (b+E (x,0))=0 := by
     rw [Submodule.coe_prodEquivOfIsCompl']

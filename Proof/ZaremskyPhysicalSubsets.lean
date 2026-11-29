@@ -21,9 +21,9 @@ theorem physical_arg (S : Finset Index) (i : Index) :
     rw [ih,Nat.cast_add,Nat.cast_one]
     by_cases he : i=j
     · subst j
-      simp only [if_true,if_neg hj,Finset.mem_insert,or_true,true_or,zero_add,add_zero]
+      simp only [ite_true,ite_eq_right hj,Finset.mem_insert,true_or,zero_add,add_zero]
       rw [add_assoc,CubicNormalForm.binary_add_self,add_zero]
-    · simp only [if_neg he,Finset.mem_insert,he,false_or,if_false]
+    · simp only [Finset.mem_insert,he,false_or,ite_false]
       ring
 
 theorem weight_arg (S : Finset Index) :
@@ -35,26 +35,26 @@ theorem weight_arg (S : Finset Index) :
     rw [Finset.mem_filter,physical_arg]
     by_cases h : S.card%2=0
     · have hc : (S.card:Bit)=0 := (ZMod.natCast_eq_natCast_iff' _ 0 2).mpr h
-      simp only [hc,zero_add,if_pos h,Finset.mem_univ,true_and]
+      simp only [hc,zero_add,ite_eq_left h,Finset.mem_univ,true_and]
       by_cases hi : i∈S <;> simp [hi]
     · have h' : S.card%2=1 := by omega
       have hc : (S.card:Bit)=1 := (ZMod.natCast_eq_natCast_iff' _ 1 2).mpr h'
-      simp only [hc,if_neg h,Finset.mem_univ,true_and]
+      simp only [hc,ite_eq_right h,Finset.mem_univ,true_and]
       by_cases hi : i∈S
-      · rw [if_pos hi]
+      · rw [ite_eq_left hi]
         have hh : (1:Bit)+1≠1 := by decide
         simp [hi,hh]
       · simp [hi]
   by_cases h : S.card%2=0
   · have H : (Finset.univ.filter fun i : Index => physicalBit (argument S) i=1) = S := by
       ext i
-      rw [hin,if_pos h]
-    rw [H,if_pos h]
+      rw [hin,ite_eq_left h]
+    rw [H,ite_eq_left h]
   · have H : (Finset.univ.filter fun i : Index => physicalBit (argument S) i=1) = Finset.univ \ S := by
       ext i
-      rw [hin,if_neg h]
+      rw [hin,ite_eq_right h]
       simp
-    rw [H,if_neg h,Finset.card_sdiff_of_subset (Finset.subset_univ S),Finset.card_univ]
+    rw [H,ite_eq_right h,Finset.card_sdiff_of_subset (Finset.subset_univ S),Finset.card_univ]
     have hI : Fintype.card Index=15 := by decide
     rw [hI]
 
@@ -85,11 +85,11 @@ theorem arg_surj (v : V) :
   change argument S i = v i
   rw [show argument S i=physicalBit (argument S) (some i) from rfl,h]
   by_cases hi : v i=1
-  · rw [if_pos (show some i ∈ S from Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩)]; exact hi.symm
+  · rw [ite_eq_left (show some i ∈ S from Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩)]; exact hi.symm
   · have hv : v i=0 := by
       have hh : ∀ z : Bit, z=0 ∨ z=1 := by decide
       exact (hh (v i)).resolve_right hi
-    rw [if_neg (show some i ∉ S from fun hm => hi (Finset.mem_filter.mp hm).2)]; exact hv.symm
+    rw [ite_eq_right (show some i ∉ S from fun hm => hi (Finset.mem_filter.mp hm).2)]; exact hv.symm
 
 theorem w_arg (S : Finset Index) :
     w (encode (argument S)).val = 6-(if S.card%2=0 then S.card else 15-S.card : Nat)/2 := by

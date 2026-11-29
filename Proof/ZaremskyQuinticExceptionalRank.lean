@@ -47,8 +47,8 @@ theorem small [Fintype W] [Module Bit W] (f : W→Bit) (hf : degree 4 f)
     (ℓ : W →+ Bit) (b : Bit) (hℓ : ℓ≠0) (hSupp : ∀ x,f x=1 → ℓ x=b)
     (S : AddSubgroup W) (hS : ∀ x∈S, radicalOf (n:=4) f x) : Nat.card S≤64 := by
   classical
-  letI : Fintype ℓ.ker := Fintype.ofFinite _
-  letI : Module Bit ℓ.ker := inferInstanceAs (Module Bit (CubicCoordinates.linearize ℓ.ker))
+  let : Fintype ℓ.ker := Fintype.ofFinite _
+  let : Module Bit ℓ.ker := inferInstanceAs (Module Bit (CubicCoordinates.linearize ℓ.ker))
   obtain ⟨E,a,q,hq,hEq,hwtq⟩ := AffineSection.section_form 3 f hf ℓ b hℓ hSupp
   have hH : Fintype.card ℓ.ker=2048 := by
     have h := AffineSection.ker_half ℓ hℓ

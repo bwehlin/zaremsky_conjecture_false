@@ -75,8 +75,8 @@ theorem product_indicator {n : Nat} (A x : Cube n) :
       have h (i : Fin n) : A i+(1-A i)=1 := by ring
       simp only [h,Finset.prod_const_one]
   by_cases he : x=(fun i => 1-A i)
-  · rw [if_pos he,h₁.mpr he]
-  · rw [if_neg he]
+  · rw [ite_eq_left he,h₁.mpr he]
+  · rw [ite_eq_right he]
     have hh := (show ∀ z : Bit,z=0 ∨ z=1 by decide) (affineProduct A x)
     exact hh.resolve_right (fun h => he (h₁.mp h))
 
@@ -125,8 +125,8 @@ private theorem card_fiber {U : Type*} [AddCommGroup U] [DecidableEq U]
      fun x => ⟨x.val-b,by
        change L (x.val-b)=0
        rw [map_sub,(Finset.mem_filter.mp x.property).2,sub_self]⟩,
-     fun x => Subtype.ext (by simp [add_comm]),
-     fun x => Subtype.ext (by simp [add_comm])⟩
+     fun x => Subtype.ext (by simp),
+     fun x => Subtype.ext (by simp)⟩
   rw [Nat.card_congr e,Nat.card_eq_fintype_card,Fintype.card_coe]
 
 theorem product_weight {n : Nat} (L : T→+Cube n) (A : Cube n) (hL : Function.Surjective L) :

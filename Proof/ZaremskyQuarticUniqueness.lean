@@ -71,7 +71,7 @@ private theorem row_index (x : Cube 4) :
     exact H.symm
   have hm := (rowSpace x).card_mul_index
   rw [hc,cardCube] at hm
-  rw [if_neg h]
+  rw [ite_eq_right h]
   omega
 
 private theorem index_mono (A B : AddSubgroup W) (h : A≤B) : B.index≤A.index :=
@@ -115,7 +115,7 @@ theorem joint_of_equal (A B C D : W →+ Cube 4) (hc : Function.Surjective (C.pr
   rw [AddSubgroup.index_ker X,AddSubgroup.index_ker Y,AddMonoidHom.range_eq_top.mpr hc,
     AddSubgroup.card_top,Nat.card_prod,cardCube] at h
   have hmax : Nat.card (Cube 4×Cube 4)=256 := by rw [Nat.card_prod,cardCube]
-  haveI : Fintype X.range := Fintype.ofFinite _
+  have : Fintype X.range := Fintype.ofFinite _
   have hinj : Function.Injective (X.range.subtype) := Subtype.val_injective
   have hc' := (Fintype.bijective_iff_injective_and_card (f:=X.range.subtype)).mpr ⟨hinj,by
     have hn := Nat.card_le_card_of_injective X.range.subtype hinj

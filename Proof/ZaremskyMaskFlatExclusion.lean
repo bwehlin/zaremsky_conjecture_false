@@ -77,14 +77,14 @@ theorem minimum (C : Chart F k m r) (hm : 102<m) (hk : 0<k)
     change walsh (physical X) x.val≤walsh F x.val
     rw [hraw x]
     by_cases hx : x∈points X
-    · rw [if_pos hx]
+    · rw [ite_eq_left hx]
       obtain ⟨v,hv⟩ := QuadraticMaskSpectrum.encode_surj x
       rw [←hv] at hx ⊢
       obtain ⟨s,hs,hs'⟩ := (mem_flat C A b v).mp hx
       rw [←hs]
       apply MaskChart.cost F k hk hp
-      rw [C.eval,he,PureTop.product_indicator,hs',hb,if_pos rfl]
-    · rw [if_neg hx]
+      rw [C.eval,he,PureTop.product_indicator,hs',hb,ite_eq_left rfl]
+    · rw [ite_eq_right hx]
       exact hp _ ha
   have h := RecoveryCandidate.dominated_flat_small X F h0 hpar hcap hdom
   rw [←Nat.card_eq_fintype_card,hc] at h
@@ -160,8 +160,8 @@ theorem two (C : Chart F k m r) (hr : 3≤r) (hk : 0<k) (hkm : k*(m:Int)=32768)
   apply MaskChart.cost F k hk hp
   rw [C.eval,he]
   by_cases hh : A v=p
-  · rw [if_pos hh,if_neg (ha'.mp hh),add_zero]
-  · rw [if_neg hh,if_pos (Classical.byContradiction (fun h => hh (ha'.mpr h))),zero_add]
+  · rw [ite_eq_left hh,ite_eq_right (ha'.mp hh),add_zero]
+  · rw [ite_eq_right hh,ite_eq_left (Classical.byContradiction (fun h => hh (ha'.mpr h))),zero_add]
 
 #print axioms minimum
 #print axioms two

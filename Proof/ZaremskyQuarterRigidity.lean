@@ -25,13 +25,13 @@ private theorem even_rows (L : Law) (hF : L.FifthBound)
     exact Nat.add_right_cancel (show E.card+15=9+15 from h)
   have h₁ (i : Col) : (∏ j ∈ S,L.y (g i) j)=1-2*(if i∈S then (1:Int) else 0) := by
     by_cases hi : i∈S
-    · rw [if_pos hi]
+    · rw [ite_eq_left hi]
       have he := Finset.prod_erase_mul S (L.y (g i)) hi
       have hz : (∏ j ∈ S.erase i,L.y (g i) j)=1 :=
         Finset.prod_eq_one (fun j hj => (hg i).2 j (Finset.mem_erase.mp hj).1)
       rw [hz,(hg i).1] at he
       omega
-    · rw [if_neg hi]
+    · rw [ite_eq_right hi]
       have hz : (∏ j ∈ S,L.y (g i) j)=1 :=
         Finset.prod_eq_one (fun j hj => (hg i).2 j (fun he => hi (he ▸ hj)))
       rw [hz]
@@ -98,7 +98,7 @@ theorem original_quarter (F : Word→Int) (h0 : F FlatRemoval.origin=6)
   rw [even_rows L hF T (by rwa [hcard]),hTS,hcard,harg,hv'] at ht
   change (24:Int)-2*(S.card:Int) = 4*(∏ i ∈ T,F (generator (e i)))*F x at ht
   have hw := w_arg S
-  rw [harg,hv',if_pos hS] at hw
+  rw [harg,hv',ite_eq_left hS] at hw
   change w x = 6-(S.card:Int)/2 at hw
   have hf (i : Col) : F (generator (e i))=1 ∨ F (generator (e i))= -1 := by
     have hp := hpar _ (generator_mem (e i))

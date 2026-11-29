@@ -39,12 +39,14 @@ theorem impossible (G L J : Word→Int) (s : Int)
     · have h' : P = fun x => L x - L (xorWord x t.val) := by funext x; simp [P,sgn]
       rw [h',walsh_translate_sub _ _ _ t.property hx]
       unfold χ
-      cases ht : dot x t.val <;> (simp [sgn,ht]; try omega)
+      cases ht : dot x t.val <;> simp [sgn]
+      omega
     · have h' : P = fun x => L x + L (xorWord x t.val) := by
         funext x; simp [P,sgn,sub_eq_add_neg]
       rw [h',walsh_translate_add _ _ _ t.property hx]
       unfold χ
-      cases ht : dot x t.val <;> (simp [sgn,ht]; try omega)
+      cases ht : dot x t.val <;> simp [sgn]
+      omega
   have hP0 : P FlatRemoval.origin = s := by
     have hz : xorWord FlatRemoval.origin t.val = t.val :=
       xor_zero_left _ 14 (mem_words_length t.property)
@@ -71,7 +73,7 @@ theorem impossible (G L J : Word→Int) (s : Int)
   have h := hdisj x
   change J x.val=0 ∨ J y.val=0 at h
   have hEq : G y.val=sgn b*G x.val := by
-    cases b <;> simp only [sgn,if_true,if_false,Bool.false_eq_true,one_mul,neg_one_mul] at hxy ⊢ <;> omega
+    cases b <;> simp only [sgn,ite_true,ite_false,Bool.false_eq_true,one_mul,neg_one_mul] at hxy ⊢ <;> omega
   have h₁ := hpar x.val x.property
   have h₂ := hpar y.val y.property
   have hm : w y.val%2=w x.val%2 := by cases b <;> simp [sgn] at hEq <;> omega

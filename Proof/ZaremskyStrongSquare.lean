@@ -23,7 +23,7 @@ theorem coeff_mass (F : Word → Int) (h0 : F FlatRemoval.origin=6) : ∑ x, coe
     rw [encode_zero,FlatRemoval.chi_origin]
     norm_num
   unfold WeightedBent.transform at h
-  simp only [hp,mul_one,encode_zero,h0,Int.reduceNatCast] at h
+  simp only [hp,mul_one,encode_zero,h0] at h
   exact_mod_cast h
 
 private theorem sEquiv (f : Label → ℚ) :
@@ -115,7 +115,7 @@ theorem sixteen_high_weight_impossible (F : Word → Int) (n : Label → Nat)
   rcases RoundedSpectrum.sixteen_round F n hn hm hWalsh hpar with h | ⟨G,c,L,hParity,hSq,hNorm,hE⟩
   · have hsq := original_square F h0 hpar hcap hpos
     rw [coeff_square] at hsq
-    simp only [hWalsh,mul_pow,← Finset.mul_sum,Int.cast_mul,Int.cast_pow,Int.reduceNatCast] at hsq
+    simp only [hWalsh,mul_pow,← Finset.mul_sum,Int.cast_mul,Int.cast_pow] at hsq
     have he : (∑ a : Label, (n a:Int)^2 : Int) ≤ 200 := h
     have hh : ((∑ a : Label, (n a:Int)^2 : Int):ℚ)≤200 := by exact_mod_cast he
     simp only [Int.cast_sum,Int.cast_pow,Int.cast_natCast] at hh

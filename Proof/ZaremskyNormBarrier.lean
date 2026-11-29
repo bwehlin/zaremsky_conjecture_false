@@ -120,7 +120,7 @@ theorem norm_three_impossible (G : Word → Int)
     · have H : rawNorm E = rawNorm (fun _ => 0) := by
         apply norm_congr
         intro x
-        exact if_neg (fun hx => h ⟨x,hx⟩)
+        exact ite_eq_right (fun hx => h ⟨x,hx⟩)
       rw [H,norm_const]
       decide
   have hpol (x : Label) :

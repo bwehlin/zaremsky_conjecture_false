@@ -27,14 +27,14 @@ theorem leading_product (a b c : W →+ Bit) (A B C : Bit) (x y z : W) :
     leading (fun u => (A+a u)*(B+b u)*(C+c u)) x y z = volume a b c x y z := by
   simp only [leading,iter,d,volume,map_add,map_zero,zero_add,add_zero]
   ring_nf
-  simp only [h2,h4,h6,h8,mul_zero,zero_mul,zero_add,add_zero]
+  simp only [h2,h4,h8,mul_zero,zero_add,add_zero]
 
 private theorem qadd (q : W → Bit) (P : W →+ (W →+ Bit))
     (hP : ∀ x y, P y x = q (x+y)+q x+q y+q 0) (x y : W) :
     q (x+y) = P y x+q x+q y+q 0 := by
   rw [hP]
   ring_nf
-  simp only [h2,mul_zero,zero_add,add_zero]
+  simp only [h2,mul_zero,add_zero]
 
 /-- The third difference of an affine factor times a quadratic. -/
 theorem leading_linear_quadratic (q : W → Bit) (P : W →+ (W →+ Bit))
@@ -45,7 +45,7 @@ theorem leading_linear_quadratic (q : W → Bit) (P : W →+ (W →+ Bit))
   simp only [leading,iter,d,zero_add,map_add,map_zero,add_zero]
   simp only [qadd q P hP, map_add]
   ring_nf
-  simp only [h2,h4,h6,h8,mul_zero,zero_mul,zero_add,add_zero]
+  simp only [h2,h4,h6,mul_zero,zero_add,add_zero]
 
 /-- The radical of an independent triple product is the common kernel. -/
 theorem volume_radical (a b c : W →+ Bit)

@@ -61,7 +61,7 @@ theorem face_card_le (S : FiniteComplex) (k : Nat) (s : Finset (S.iter k).V)
   induction k with
   | zero => exact Finset.card_le_univ s
   | succ k ih =>
-    letI : DecidableEq (NonemptyFace (S.iter k).K) := Classical.decEq _
+    let : DecidableEq (NonemptyFace (S.iter k).K) := Classical.decEq _
     let f : NonemptyFace (S.iter k).K → Nat := fun a => a.val.card - 1
     have hI : s.card = (s.image f).card := by
       symm

@@ -83,7 +83,7 @@ theorem Law.good_singleton (M : Law A I) {i j : I} (h : M.good i j) :
         (M.n a:Int)-2*(if M.y a i= -1 then (M.n a:Int) else 0) := by
       rcases M.sign a i with he|he
       · simp [he]
-      · rw [he,if_pos rfl]
+      · rw [he,ite_eq_left rfl]
         ring
     rw [Finset.sum_congr rfl (fun a _=>hP a),Finset.sum_sub_distrib,←Finset.mul_sum,←Finset.sum_filter,hC] at hXi
     exact (by change 4-2*(∑ a∈T,(M.n a:Int))=0 at hXi; omega)

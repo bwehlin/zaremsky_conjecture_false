@@ -34,9 +34,9 @@ theorem flat_impossible {U : Type} [AddCommGroup U]
     rw [← he']
     rw [raw_indicator _ 64 (by rw [← Nat.card_eq_fintype_card,hc]; decide)]
     by_cases hh : M v=M b
-    · rw [if_pos ((mem_fiber M b v).mpr hh)]
+    · rw [ite_eq_left ((mem_fiber M b v).mpr hh)]
       exact mask_positive F hpos v (h v hh)
-    · rw [if_neg (fun he => hh ((mem_fiber M b v).mp he))]
+    · rw [ite_eq_right (fun he => hh ((mem_fiber M b v).mp he))]
       exact hpos _ (encode v).property
   have hh := RecoveryCandidate.dominated_flat_small (fiber M b) F h0 hpar hcap hdom
   rw [←Nat.card_eq_fintype_card,hc] at hh

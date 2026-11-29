@@ -23,7 +23,7 @@ private theorem coordinates {S : Set G} (hG : Fintype.card G=16)
     ∃ E : G≃ₗ[Bit] Cube 4, ∀ x∈S,∃ j : Fin 4,E x=Pi.single j 1 := by
   classical
   let I := h.extend (Set.subset_univ _)
-  letI : Fintype I := Fintype.ofFinite _
+  let : Fintype I := Fintype.ofFinite _
   let B := Module.Basis.extend h
   have hc : Fintype.card I=4 := by
     rw [←Module.finrank_eq_card_basis B,finrank_four hG]
@@ -98,7 +98,7 @@ private theorem reindex_unit (p : Equiv.Perm (Fin 4)) (i : Fin 4) :
   by_cases h : j=p i
   · simp [h]
   · have h' : p.symm j≠i := fun e=>h (by rw [←e, p.apply_symm_apply])
-    simp [h,h',Ne.symm h,Ne.symm h']
+    simp [h,h']
 
 theorem normal_two (hG : Fintype.card G=16) {a b : G} (ha : a≠0) (hb : b≠0)
     (hab : a≠b) : ∃ E : G≃+Cube 4,E a=unit 0 ∧ E b=unit 1 := by

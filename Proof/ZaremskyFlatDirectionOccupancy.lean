@@ -37,14 +37,14 @@ theorem occupied (v : I→G) (p : G→+Bit)
   have hO' : O.card=5 ∨ O.card=6 := hO
   obtain ⟨b,hb⟩ : ∃ b,b∈O := Finset.card_pos.mp (show 0<O.card by omega)
   have hn : Nonempty {a // a∈O} := ⟨⟨b,hb⟩⟩
-  letI := hn
-  letI : Fintype U := Fintype.ofFinite _
+  let := hn
+  let : Fintype U := Fintype.ofFinite _
   have hUcard : Fintype.card U=8 := by
     let e : {a // a∈O} → U := fun x => ⟨x.val+b,hDiff _ x.property _ hb⟩
     have hi : Function.Injective e := fun x y h => Subtype.ext (add_right_cancel (congrArg Subtype.val h))
     have h := Fintype.card_le_of_injective e hi
     rw [Fintype.card_coe] at h
-    letI : Fintype (CubicCoordinates.linearize U) := inferInstanceAs (Fintype U)
+    let : Fintype (CubicCoordinates.linearize U) := inferInstanceAs (Fintype U)
     let U' := CubicCoordinates.linearize U
     have hc := Module.card_eq_pow_finrank (K:=Bit) (V:=U')
     rw [ZMod.card] at hc
@@ -82,7 +82,7 @@ theorem occupied (v : I→G) (p : G→+Bit)
           dsimp [f] at he
           change x∈O∪shift at hx
           change y∈O∪shift at hy
-          rw [dif_pos hx,dif_pos hy] at he
+          rw [dite_eq_left hx,dite_eq_left hy] at he
           exact add_right_cancel (congrArg Subtype.val he))
       rwa [Finset.card_univ] at h
     have hT : O∩shift=T u := by
@@ -131,7 +131,7 @@ theorem occupied (v : I→G) (p : G→+Bit)
     let f (x : G) : {a // a∈O} := if hx : x∈T u then (miss u h hm x hx).choose else Classical.arbitrary _
     have hf (x : G) (hx : x∈T u) : (f x).val=x ∧ f x∈(Miss u).biUnion id := by
       unfold f
-      rw [dif_pos hx]
+      rw [dite_eq_left hx]
       exact (miss u h hm x hx).choose_spec
     exact Finset.card_le_card_of_injOn f (fun x hx => (hf x hx).2)
       (fun x hx y hy he => (hf x hx).1.symm.trans ((congrArg Subtype.val he).trans (hf y hy).1))

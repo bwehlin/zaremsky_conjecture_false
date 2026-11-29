@@ -35,12 +35,12 @@ theorem push_comp (g : Map L M) (f : Map K L) (n : Nat) :
     rw [hh,push_single,push_single,hI]
   · have hh : push f n (Finsupp.single a c) = 0 := by
       ext r
-      rw [push_single,Finsupp.zero_apply,if_neg]
+      rw [push_single,Finsupp.zero_apply,ite_eq_right]
       intro H
       apply h
       change (a.val.image f.toFun).card = n
       exact H.symm ▸ r.property.2
-    rw [hh,map_zero,Finsupp.zero_apply,push_single,hI,if_neg]
+    rw [hh,map_zero,Finsupp.zero_apply,push_single,hI,ite_eq_right]
     intro H
     have hle : S.card ≤ n := Finset.card_image_le.trans_eq a.property.2
     have hge : n ≤ S.card := by rw [← b.property.2,← H]; exact Finset.card_image_le
@@ -121,14 +121,14 @@ theorem iterCollapse_reflects (S : FiniteComplex) (k : Nat) (n : Nat)
   induction k with
   | zero =>
     change ∃ y, d S.K n y = push (identityMap S.K) n x at h
-    simp only [push_identity, AddMonoidHom.id_apply, id] at h
+    simp only [push_identity] at h
     exact h
   | succ k ih =>
     change ∃ y, d (subdivision (S.iter k).K) n y = x
     apply collapse_reflects_boundary (S.iter k).K x hx
     apply ih _ (push_cycle _ x hx)
     change ∃ y, d S.K n y = push ((iterCollapse S k).comp (collapseMap (S.iter k).K)) n x at h
-    simp only [push_comp,AddMonoidHom.comp_apply] at h
+    simp only [push_comp] at h
     exact h
 
 theorem iter_original_acyclic (S : FiniteComplex) (k : Nat) (h : Acyclic (S.iter k).K) :

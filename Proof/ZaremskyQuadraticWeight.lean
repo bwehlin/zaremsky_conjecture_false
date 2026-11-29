@@ -23,7 +23,7 @@ theorem bias_eq (q : W → Bit) :
 theorem radical_card_eq (B : W →+ (W →+ Bit)) :
     Nat.card B.ker = (radical B).card := by
   classical
-  letI : Fintype B.ker := Fintype.ofFinite _
+  let : Fintype B.ker := Fintype.ofFinite _
   rw [Nat.card_eq_fintype_card,Fintype.card_subtype]
   simp [radical,AddMonoidHom.mem_ker]
 
@@ -33,7 +33,7 @@ theorem bias_power (n : Nat) (hn : Fintype.card W = 2^n) (q : W → Bit)
   classical
   obtain ⟨B,hB⟩ := hq
   have he := square_dichotomy q B hB hp (0 : W →+ Bit)
-  simp only [AddMonoidHom.zero_apply,implies_true,if_true,hn,Nat.cast_pow,Nat.cast_ofNat] at he
+  simp only [AddMonoidHom.zero_apply,implies_true,ite_true,hn,Nat.cast_pow,Nat.cast_ofNat] at he
   have hd : (radical B).card ∣ 2^n := by
     rw [← radical_card_eq,← hn,← Nat.card_eq_fintype_card]
     exact ⟨B.ker.index,B.ker.card_mul_index.symm⟩
@@ -87,7 +87,7 @@ theorem min_coset (q : W → Bit) (B : W →+ (W →+ Bit))
   have hN : 0 < Fintype.card W := Fintype.card_pos
   have hp : 0 < transform q (0 : W →+ Bit) := by have h := bias_eq q; omega
   have he := square_dichotomy q B hB hp (0 : W →+ Bit)
-  simp only [AddMonoidHom.zero_apply,implies_true,if_true] at he
+  simp only [AddMonoidHom.zero_apply,implies_true,ite_true] at he
   have hR : (radical B).card = weight q := by
     have h := bias_eq q
     have h' : (Fintype.card W : Int) = 4*(weight q : Int) := by exact_mod_cast hm.symm

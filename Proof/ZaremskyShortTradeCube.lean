@@ -44,7 +44,8 @@ theorem cube3_top (f : Trip → Int)
     (show topPhase (1,0,0) = -1 by decide),
     (show topPhase (1,0,1) = 1 by decide),
     (show topPhase (1,1,0) = 1 by decide),
-    (show topPhase (1,1,1) = -1 by decide),mul_one,mul_neg_one] <;> omega
+    (show topPhase (1,1,1) = -1 by decide),mul_one,mul_neg_one]
+  all_goals omega
 
 theorem twisted_top_sum (A a b c : Bit) :
     (∑ v : Trip, topPhase v * phase (A+a*v.1+b*v.2.1+c*v.2.2))=0 ∨

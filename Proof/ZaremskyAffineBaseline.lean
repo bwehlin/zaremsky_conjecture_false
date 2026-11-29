@@ -18,7 +18,7 @@ private theorem phase_inj : Function.Injective phase := by
   change ∀ a b, phase a = phase b → a = b
   decide
 
-private theorem bit_nonzero (a : Bit) (ha : a ≠ 0) : phase a = -1 := if_neg ha
+private theorem bit_nonzero (a : Bit) (ha : a ≠ 0) : phase a = -1 := ite_eq_right ha
 
 def toBit (b : Bool) : Bit := if b then 1 else 0
 
@@ -79,7 +79,7 @@ theorem phase_sum [Fintype P] [DecidableEq (P →+ Bit)] (v : P →+ Bit) :
   classical
   by_cases hz : v = 0
   · simp [hz, phase]
-  · rw [if_neg hz]
+  · rw [ite_eq_right hz]
     have he : ∃ q, v q ≠ 0 := by
       by_contra! h
       exact hz (AddMonoidHom.ext h)
@@ -169,7 +169,7 @@ theorem first_moment [DecidableEq (P →+ Bit)] (A : IndexedFlat P) (u : I → W
       if probe A (u i) = 0 then 2 * baseSign A u s i else 0 := by
   classical
   by_cases h : probe A (u i) = 0
-  · simp only [physical, if_pos h, baseSign]; ring
+  · simp only [physical, ite_eq_left h, baseSign]; ring
   · simp [physical, h]
 
 theorem triple_probe (A : IndexedFlat P) (u : I → Word) (hu : ∀ i, u i ∈ labels) (i j k : I) :
@@ -196,7 +196,7 @@ theorem third_moment [DecidableEq (P →+ Bit)] (A : IndexedFlat P) (u : I → W
         2 * baseSign A u s i * baseSign A u s j * baseSign A u s k else 0 := by
   classical
   by_cases h : probe A (u k) = probe A (u i) + probe A (u j)
-  · simp only [physical, if_pos h, if_pos ((triple_probe A u hu i j k).mpr h),
+  · simp only [physical, ite_eq_left h, ite_eq_left ((triple_probe A u hu i j k).mpr h),
       chi_triple u hu, baseSign]
     calc
       _ = (s*s) * (2*s * χ (u i) A.center.val * χ (u j) A.center.val * χ (u k) A.center.val) := by

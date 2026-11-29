@@ -104,11 +104,11 @@ private theorem cert_sound (mode : Mode) (x y : D) (h : certOK mode x y) :
     rw [hb,hc,hf,hg]
   refine ⟨⟨c.d,hd,hm,hS⟩,?_⟩
   by_cases h : mode=.pair
-  · rw [if_pos h] at hz ⊢
-    exact ⟨c.z,hz.1,(by simpa only [seedof,if_pos h] using hE : closure mode _ {c.z}=_).trans hz.2⟩
-  · rw [if_neg h] at hz ⊢
+  · rw [ite_eq_left h] at hz ⊢
+    exact ⟨c.z,hz.1,(by simpa only [seedof,ite_eq_left h] using hE : closure mode _ {c.z}=_).trans hz.2⟩
+  · rw [ite_eq_right h] at hz ⊢
     intro d hd
-    rw [←show seedof mode c=∅ from if_neg h,hE]
+    rw [←show seedof mode c=∅ from ite_eq_right h,hE]
     exact hz d hd
 
 theorem checked_pair (x y : D) : valid .pair x y → verified .pair x y := by

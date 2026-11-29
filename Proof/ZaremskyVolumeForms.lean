@@ -130,7 +130,7 @@ theorem joint_not_surj_shared {U : Type*} [AddCommGroup U] [Module Bit U] [Finit
     (hn : ¬ Function.Surjective (F.prod G)) :
     ∃ a : T →+ Bit, a≠0 ∧ (∀ x∈F.ker, a x=0) ∧ (∀ x∈G.ker, a x=0) := by
   classical
-  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
+  let : Fact (Nat.Prime 2) := ⟨by decide⟩
   let M := F.prod G
   let R : Submodule Bit (U×U) := CubicCoordinates.linearize M.range
   have hR : R≠⊤ := by

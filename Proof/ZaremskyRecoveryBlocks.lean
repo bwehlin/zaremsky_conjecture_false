@@ -32,7 +32,7 @@ theorem form_of_blocks [DecidableEq I] (Y : R → I → ℚ) (w : R → ℚ)
       (∑ j, x i * x j * (∑ r, w r * Y r i * Y r j)) =
         x i * x i * d + ∑ j, x i * x j * (e * ∑ k, (a k i * b k j + b k i * a k j)) := by
     simp only [h, mul_add, Finset.sum_add_distrib, mul_ite, mul_zero,
-      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   simp only [hrow, Finset.sum_add_distrib]
   have hf : (∑ i, x i * x i * d) = ∑ i, d * x i ^ 2 := by
     apply Finset.sum_congr rfl
@@ -127,15 +127,15 @@ theorem negative_by_witnesses [DecidableEq I] [DecidableEq B]
     constructor
     · change (∑ i, a k i * M x i) = _
       rw [hrewrite x (fun i y => a k i * y) (fun _ => mul_zero _), Fintype.sum_prod_type]
-      simp only [Fintype.sum_bool, c, z, Bool.false_eq_true, if_false, if_true, hlr, zero_mul,
-        add_zero, zero_add, hll]
-      simp only [ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      simp only [Fintype.sum_bool, c, z, Bool.false_eq_true, ite_false, ite_true, hlr, zero_mul,
+        zero_add, hll]
+      simp only [ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
       rw [← mul_assoc, ← pow_two, hl, one_mul]
     · change (∑ i, b k i * M x i) = _
       rw [hrewrite x (fun i y => b k i * y) (fun _ => mul_zero _), Fintype.sum_prod_type]
-      simp only [Fintype.sum_bool, c, z, Bool.false_eq_true, if_false, if_true, hrl, zero_mul,
-        add_zero, zero_add, hrr]
-      simp only [ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      simp only [Fintype.sum_bool, c, z, Bool.false_eq_true, ite_false, ite_true, hrl, zero_mul,
+        add_zero, hrr]
+      simp only [ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
       rw [← mul_assoc, ← pow_two, hr, one_mul]
   apply rank_blocks_le_negative Y w M
   intro x hx

@@ -174,7 +174,7 @@ theorem short_support_is_flat (S : Finset T) (hs : QuadraticOrth S)
   have hmin := quadratic_minimum S hs ⟨o,ho⟩
   have he := affine_even S (affine_of_quadratic S hs)
   have hc : S.card=8 ∨ S.card=10 := by omega
-  letI : Fintype (directions S o) := Fintype.ofFinite _
+  let : Fintype (directions S o) := Fintype.ofFinite _
   have h0 : 0∈reduced S o := (mem_reduced S o _).mpr (by simpa using ho)
   have hw : (reduced S o).card=8 ∨ (reduced S o).card=10 := by rwa [reduced_card]
   rcases small_spanning_card (reduced S o) h0 (reduced_spanning S o)

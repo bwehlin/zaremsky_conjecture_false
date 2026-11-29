@@ -11,7 +11,7 @@ variable {G R : Type*} [AddCommGroup G] [Module Bit G] [Fintype G] [DecidableEq 
 
 private theorem max_zero_slots (mode : Mode) (x y : D) : mult mode x y 0≤3 := by
   unfold mult
-  simp only [true_or,if_true,zero_add]
+  simp only [true_or,ite_true,zero_add]
   have H := List.count_le_length (a := (0:D)) (l := extraTypes mode x y)
   have hLen : (extraTypes mode x y).length≤3 := by cases mode <;> simp [extraTypes]
   exact H.trans hLen
@@ -23,7 +23,7 @@ private theorem sixteen_model_is_impossible (M : Model G R)
   obtain ⟨⟨d,hd,hm,hS⟩,hC⟩ := h
   have hGram := count_bound L d hd hm
   by_cases hp : mode=.pair
-  · rw [if_pos hp] at hS hC
+  · rw [ite_eq_left hp] at hS hC
     obtain ⟨z,hz,hZ⟩ := hC
     obtain ⟨i,hi,hu⟩ := one L hz
     have H : Module.finrank T ↥(fullKer M)≤1 := by
@@ -39,7 +39,7 @@ private theorem sixteen_model_is_impossible (M : Model G R)
       have hau : a∈FlatProfile.closure mode (mult mode x y) {z} := by rw [hZ]; simp
       exact closure_sound L l _ hh a hau j (L.e.apply_symm_apply _).symm
     omega
-  · rw [if_neg hp] at hS hC
+  · rw [ite_eq_right hp] at hS hC
     have H : Module.finrank T ↥(fullKer M)=0 := by
       apply nullity_zero M
       intro l

@@ -34,9 +34,9 @@ theorem interaction_affine (f : W × (Bit × Bit) → Bit)
         s*a+t*b+s*t*(c+a+b) := by revert s t a b c; decide
   have hb (a : Bit) : a=0 ∨ a=1 := by revert a; decide
   rcases hb s with rfl | rfl <;> rcases hb t with rfl | rfl <;>
-    simp only [hz,zero_mul,mul_zero,one_mul,zero_add,add_zero]
+    simp only [zero_mul,mul_zero,one_mul,zero_add,add_zero]
   · exact hz x
-  · simpa only [if_neg (show (1:Bit) ≠ 0 by decide),one_mul] using
+  · simpa only [ite_eq_right (show (1:Bit) ≠ 0 by decide),one_mul] using
       h 1 1 (f (x,(1,0))) (f (x,(0,1))) (f (x,(1,1)))
 
 /-- The algebra in the codimension-two classification, after the constant

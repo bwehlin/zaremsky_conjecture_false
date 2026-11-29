@@ -82,7 +82,7 @@ theorem radical_phase_trivial (q : V → Bit) (B : V →+ (V →+ Bit))
       revert a b c d
       decide
     by_cases hh : B x = 0
-    · simp only [R,hsum,if_pos hh]
+    · simp only [R,hsum,ite_eq_left hh]
       exact hs _ _ _ _ hb he
     · simp [R,hsum,hh]
   have hp := Fintype.sum_equiv (Equiv.addRight t) (fun x => R (x+t)) R (fun _ => rfl)
@@ -115,7 +115,7 @@ theorem square_dichotomy (q : V → Bit) (B : V →+ (V →+ Bit))
     · simp [C,ht]
   rw [hsum]
   by_cases ht : ∀ t ∈ radical B, a t = 0
-  · rw [if_pos ht]
+  · rw [ite_eq_left ht]
     congr 1
     have h (t : V) : C t = if t ∈ radical B then 1 else 0 := by
       by_cases hz : B t = 0
@@ -126,14 +126,14 @@ theorem square_dichotomy (q : V → Bit) (B : V →+ (V →+ Bit))
     simp only [h,← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
     have hs : Finset.univ.filter (fun t => t ∈ radical B) = radical B := by ext; simp
     rw [hs]
-  · rw [if_neg ht]
-    push_neg at ht
+  · rw [ite_eq_right ht]
+    push Not at ht
     obtain ⟨t,hm,ht⟩ := ht
     have hz := (mem_radical B t).mp hm
     have hv (x : V) : C (x+t) = -C x := by
       have hB' : B (x+t) = B x := by rw [map_add,hz,add_zero]
       by_cases he : B x = 0
-      · simp [C,hB',he,map_add,phase_add,show phase (a t) = -1 from if_neg ht]
+      · simp [C,hB',he,map_add,phase_add,show phase (a t) = -1 from ite_eq_right ht]
       · simp [C,hB',he]
     have hp := Fintype.sum_equiv (Equiv.addRight t) (fun x => C (x+t)) C (fun _ => rfl)
     simp only [hv,Finset.sum_neg_distrib] at hp

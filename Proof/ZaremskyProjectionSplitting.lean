@@ -16,7 +16,6 @@ def split (l : A→ₗ[Bit] Bit) (t : A) (ht : l t=1) :
     intro y
     have h : l (y.1.val+y.2 • t)=y.2 := by
       rw [map_add]
-      change l y.1.val+l (y.2 • t)=y.2
       rw [LinearMap.mem_ker.mp y.1.property]
       simp [ht]
     apply Prod.ext

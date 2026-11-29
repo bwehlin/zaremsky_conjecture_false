@@ -187,7 +187,7 @@ private theorem bitMask_parity (cs : List Int) (x : Word) :
       rw [hh']
       rcases hc with hc | hc <;> cases a <;> cases hd : dot x (bitMask cs) <;>
         simp [hd, Bool.toNat] at hh <;>
-        simp [hc, hd, bitLinear, Bool.toNat] <;> omega
+        simp [hc, bitLinear, Bool.toNat] <;> omega
 
 private theorem mask_cut (b : Int) (cs : List Int) (x : Word) :
     (b + bitLinear cs x) % 2 = 1 ↔ dot x (bitMask cs) = decide (b % 2 = 0) := by
@@ -237,15 +237,15 @@ theorem candidate_raw_divisible_eight (f : Word → Int)
         by_cases ha : a = FlatRemoval.origin <;> by_cases hb : a = t <;>
           cases hsgn : s <;>
           simp only [FlatRemoval.hyperBaseline,FlatRemoval.spike,ha,hb,hto,Ne.symm hto,
-            if_true,if_false,sgn,hsgn] <;> decide)
+            ite_true,ite_false,sgn] <;> decide)
       (fun a ha hb => by simp [FlatRemoval.hyperBaseline,FlatRemoval.spike,ha,hb])
     apply H
     intro a ha
     rw [FlatRemoval.hyperBaseline_walsh t ht s a ha]
     by_cases he : dot a t = s
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       exact hcover a ha ((mask_cut b cs a).mpr he)
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       exact hn a ha
 
 #print axioms no_sparse_baseline

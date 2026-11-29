@@ -42,14 +42,14 @@ theorem from_product (C : Chart F k m r) (hk : 0<k)
     change walsh (physical X) x.val≤walsh F x.val
     rw [hraw x]
     by_cases hx : x∈points X
-    · rw [if_pos hx]
+    · rw [ite_eq_left hx]
       obtain ⟨v,hv⟩ := QuadraticMaskSpectrum.encode_surj x
       rw [←hv] at hx ⊢
       obtain ⟨s,hs,hs'⟩ := (mem_flat C A b v).mp hx
       rw [←hs]
       apply MaskChart.cost F k hk hp
-      rw [C.eval,he,PureTop.product_indicator,hs',hb,if_pos rfl]
-    · rw [if_neg hx]
+      rw [C.eval,he,PureTop.product_indicator,hs',hb,ite_eq_left rfl]
+    · rw [ite_eq_right hx]
       exact hp _ ha
   exact ⟨{
     H := A.ker
@@ -188,7 +188,7 @@ theorem from_quadratic (C : Chart F (8*64) 64 2) (hq : QuadraticPolar.hasPolar C
     change walsh (physical A) l.val≤walsh F l.val
     rw [raw_indicator A 512 (by rw [←Nat.card_eq_fintype_card,hc]; decide)]
     by_cases hl : l∈points A
-    · rw [if_pos hl]
+    · rw [ite_eq_left hl]
       obtain ⟨v,hv⟩ := QuadraticMaskSpectrum.encode_surj l
       rw [←hv] at hl ⊢
       obtain ⟨y,hy,hby⟩ := (mem_flat C B a v).mp hl
@@ -198,7 +198,7 @@ theorem from_quadratic (C : Chart F (8*64) 64 2) (hq : QuadraticPolar.hasPolar C
       change mask F (8*64) (C.b+C.incl y)=1
       rw [C.eval]
       exact (ha y).mpr h
-    · rw [if_neg hl]
+    · rw [ite_eq_right hl]
       exact hpos w hw
   exact ⟨{H:=B.ker,A:=A,card:=hc,dominates:=hdom}⟩
 

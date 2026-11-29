@@ -30,7 +30,7 @@ theorem short (r : A→Bit) (ho : Orthogonal 3 r) (hp : 0<weight r) (hs : weight
   obtain ⟨a,ha⟩ := Finset.card_pos.mp hp
   have hA := (Finset.mem_filter.mp ha).2
   let W := directions r a
-  letI : Fintype W := Fintype.ofFinite W
+  let : Fintype W := Fintype.ofFinite W
   let q : W→Bit := fun x=>r (a+x.val)
   have hh : weight r=weight q := chart_weight r a W.subtype Subtype.val_injective (span_support r a)
   have hO : Orthogonal 3 q := restrict 3 r ho a W.subtype Subtype.val_injective (span_support r a)
@@ -57,9 +57,9 @@ theorem affineRank_zero (r : A→Bit) (h : weight r=0) : affineRank r=0 := by
       from ⟨x.val,Finset.mem_filter.mpr ⟨Finset.mem_univ _,x.property⟩⟩)
     change 0<weight r at hp
     omega⟩
-  letI := hEmpty
+  let := hEmpty
   have hs : Subsingleton ({a // r a=1}→Bit) := ⟨fun _ _=>funext (fun x=>hEmpty.elim x)⟩
-  letI := hs
+  let := hs
   have hR : LinearMap.range (evaluation r)=⊥ := Subsingleton.elim _ _
   unfold affineRank
   rw [hR,finrank_bot]

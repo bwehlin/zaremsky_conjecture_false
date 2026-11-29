@@ -17,7 +17,7 @@ theorem independent_rows {n : Nat} (x y : Cube n) (hx : x≠0) (hy : y≠0)
     · simpa only [zero_smul] using Ne.symm hy
     · simpa only [one_smul] using hxy)
   let I := h.extend (Set.subset_univ _)
-  letI : Fintype I := Fintype.ofFinite _
+  let : Fintype I := Fintype.ofFinite _
   let B := Module.Basis.extend h
   have hc : Fintype.card I=n := by
     rw [←Module.finrank_eq_card_basis B,Module.finrank_fintype_fun_eq_card,Fintype.card_fin]
@@ -42,7 +42,7 @@ theorem rowSpace_mem {n : Nat} (x y : Cube n) :
   classical
   by_cases hx : x=0
   · simp [rowSpace,hx]
-  simp only [rowSpace,if_neg hx,hx,false_or]
+  simp only [rowSpace,hx,false_or]
   change y∈Submodule.span Bit {x} ↔ _
   rw [Submodule.mem_span_singleton]
   constructor

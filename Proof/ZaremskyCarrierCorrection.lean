@@ -69,7 +69,7 @@ private theorem diff_parity (G : Word → Int) (hpar : ∀ a ∈ labels, G a % 2
     congr 1
     unfold z
     omega
-  cases b <;> simp only [sgn,if_true,if_false,Bool.false_eq_true,one_mul,neg_one_mul] <;> omega
+  cases b <;> simp only [sgn,ite_true,ite_false,Bool.false_eq_true,one_mul,neg_one_mul] <;> omega
 
 /-- A supported correction at scale up to one cannot have an even,
 off-support magnitude-two site when the support has fewer than 2048 labels. -/
@@ -94,12 +94,14 @@ theorem off_support_two_impossible_wide (G L J : Word → Int) (s : Int) (H : Fi
     · have h' : P = fun x => L x - L (xorWord x t.val) := by funext x; simp [P,sgn]
       rw [h',walsh_translate_sub _ _ _ t.property hx]
       unfold χ
-      cases ht : dot x t.val <;> (simp [sgn,ht]; try omega)
+      cases ht : dot x t.val <;> simp [sgn]
+      omega
     · have h' : P = fun x => L x + L (xorWord x t.val) := by
         funext x; simp [P,sgn,sub_eq_add_neg]
       rw [h',walsh_translate_add _ _ _ t.property hx]
       unfold χ
-      cases ht : dot x t.val <;> (simp [sgn,ht]; try omega)
+      cases ht : dot x t.val <;> simp [sgn]
+      omega
   have hP0 : P FlatRemoval.origin = s := by
     have hz : xorWord FlatRemoval.origin t.val = t.val :=
       xor_zero_left _ 14 (mem_words_length t.property)
@@ -234,12 +236,12 @@ theorem even_test (G L J : Word → Int) (s : Int) (H : Finset Label)
     by_cases hb' : s = 4096
     · have hdom : -4 ≤ G a.val ∧ G a.val ≤ 4 := by omega
       have h' := mul_nonneg (show 0 ≤ 4-G a.val by omega) (show 0 ≤ 4+G a.val by omega)
-      simp only [D,hb',if_true]
+      simp only [D,hb',ite_true]
       nlinarith only [h']
     · have hs' : s ≤ 2048 := by omega
       have hdom : -2 ≤ G a.val ∧ G a.val ≤ 2 := by omega
       have h' := mul_nonneg (show 0 ≤ 2-G a.val by omega) (show 0 ≤ 2+G a.val by omega)
-      simp only [D,hb',if_false]
+      simp only [D,hb',ite_false]
       nlinarith only [h']
   by_cases ht : ∃ t : Label, t ∉ H ∧ w t.val % 2 = 0 ∧ (G t.val = 2 ∨ G t.val = -2)
   · exact ht
@@ -275,9 +277,9 @@ theorem even_test (G L J : Word → Int) (s : Int) (H : Finset Label)
       have hD : 0 ≤ D := by dsimp [D]; split <;> decide
       rw [hq]
       by_cases he : a ∈ H
-      · rw [if_pos he]
+      · rw [ite_eq_left he]
         linarith only [h2,hD]
-      · rw [if_neg he]
+      · rw [ite_eq_right he]
         linarith only [h2]
   have hsum := Finset.sum_le_sum (s := (Finset.univ : Finset Label)) (fun a _ => hPoint a)
   simp only [Finset.sum_sub_distrib,← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul] at hsum
@@ -292,12 +294,12 @@ theorem even_test (G L J : Word → Int) (s : Int) (H : Finset Label)
   change -(128*N^2) ≤ _ at he
   change N ≤ 98304+4*s at hN
   by_cases ht : s=4096
-  · simp only [D,ht,if_true] at hsum hH
+  · simp only [D,ht,ite_true] at hsum hH
     have he' : (∑ x : Label, parityPhase x.val * (G x.val)^2) ≤ -7616 := by omega
     have hcap : N ≤ 114688 := by omega
     have hp := mul_nonneg (sub_nonneg.mpr hcap) (show 0 ≤ 114688+N by omega)
     nlinarith only [he,he',hp]
-  · simp only [D,ht,if_false] at hsum hH
+  · simp only [D,ht,ite_false] at hsum hH
     have he' : (∑ x : Label, parityPhase x.val * (G x.val)^2) ≤ -6080 := by omega
     have hcap : N ≤ 106496 := by omega
     have hp := mul_nonneg (sub_nonneg.mpr hcap) (show 0 ≤ 106496+N by omega)

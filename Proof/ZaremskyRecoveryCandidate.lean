@@ -32,11 +32,11 @@ private theorem triple_generator (i j k : Index) (hij : i≠j) (hik : i≠k) (hj
   by_cases hi : some a = i
   · have hj := fun h : some a = j => hij (hi.symm.trans h)
     have hk := fun h : some a = k => hik (hi.symm.trans h)
-    simp [hi,hj,hk,hij,hik,hjk,Ne.symm hij,Ne.symm hik,Ne.symm hjk]
+    simp [hi,hij,hik]
   · by_cases hj : some a = j
     · have hk := fun h : some a = k => hjk (hj.symm.trans h)
-      simp [hi,hj,hk,hij,hik,hjk,Ne.symm hij,Ne.symm hik,Ne.symm hjk]
-    · by_cases hk : some a = k <;> simp [hi,hj,hk,hij,hik,hjk,Ne.symm hij,Ne.symm hik,Ne.symm hjk]
+      simp [hj,hjk,Ne.symm hij]
+    · by_cases hk : some a = k <;> simp [hi,hj,hk,Ne.symm hik,Ne.symm hjk]
 
 private theorem one_union (a : Coord) (S : Finset Coord) : ({a} ∪ S) = insert a S := by
   ext x; simp
@@ -44,7 +44,7 @@ private theorem one_union (a : Coord) (S : Finset Coord) : ({a} ∪ S) = insert 
 private theorem omissions_count (i j k : Index) (hij : i≠j) (hik : i≠k) (hjk : j≠k) :
     (omits i ∪ omits j ∪ omits k).card = 2 ∨ (omits i ∪ omits j ∪ omits k).card = 3 := by
   cases i <;> cases j <;> cases k <;>
-    simp_all [omits, one_union, Finset.union_assoc, Finset.card_insert_of_notMem]
+    simp_all [omits, Finset.card_insert_of_notMem]
 
 theorem w_triple (i j k : Index) (hij : i≠j) (hik : i≠k) (hjk : j≠k) :
     w (triple generator i j k) = 0 := by

@@ -76,11 +76,11 @@ theorem push_single (g : Map K L) (a : K.Face n) (b : L.Face n) (c : Bit) :
   rw [push,extend_single]
   unfold pushBase
   by_cases h : (a.val.image g.toFun).card = n
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     have hI : (⟨a.val.image g.toFun,g.face _ a.property.1,h⟩ : L.Face n) = b ↔
         a.val.image g.toFun=b.val := ⟨congrArg Subtype.val,fun h => by apply Subtype.ext; exact h⟩
     simp [basis,Finsupp.single_apply,hI]
-  · rw [dif_neg h,smul_zero,Finsupp.zero_apply,if_neg]
+  · rw [dite_eq_right h,smul_zero,Finsupp.zero_apply,ite_eq_right]
     intro he
     exact h (he ▸ b.property.2)
 
@@ -108,16 +108,16 @@ theorem push_comm (g : Map K L) (n : Nat) :
     change _ = d L n (push g (n+1) (Finsupp.single a c)) b
     rw [push,extend_single]
     unfold pushBase
-    rw [dif_pos hs]
-    simp only [basis,Finsupp.smul_single,smul_eq_mul,mul_one,d_coeff,true_and]
+    rw [dite_eq_left hs]
+    simp only [basis,Finsupp.smul_single,smul_eq_mul,mul_one,d_coeff]
     split <;> simp_all
   · have ha : ¬ S.card=a.val.card := fun h => hs (h.trans a.property.2)
     have ha' : (a.val.image g.toFun).card ≠ a.val.card := ha
-    simp only [ha',false_and,if_false,mul_zero]
+    simp only [ha',false_and,ite_false,mul_zero]
     change _ = d L n (push g (n+1) (Finsupp.single a c)) b
     rw [push,extend_single]
     unfold pushBase
-    rw [dif_neg hs,smul_zero,map_zero,Finsupp.zero_apply]
+    rw [dite_eq_right hs,smul_zero,map_zero,Finsupp.zero_apply]
 
 /-- Removing two distinct vertices appears twice and cancels, even
 when the ambient vertex set is infinite. -/
@@ -150,7 +150,7 @@ theorem dd (K : Complex V) (n : Nat) : (d K n).comp (d K (n+1)) = 0 := by
     rw [hf,Finset.sum_const,hc,two_nsmul,← two_mul,show (2:Bit)=0 by decide,zero_mul]
   · apply Finset.sum_eq_zero
     intro x _
-    exact if_neg (fun H => h (H.trans (Finset.erase_subset _ _)))
+    exact ite_eq_right (fun H => h (H.trans (Finset.erase_subset _ _)))
 
 def Cycle (x : Chain K n) : Prop :=
   match n with

@@ -55,8 +55,8 @@ theorem reduce (F : Word→Int) (h0 : F FlatRemoval.origin=6)
     (ℓ : V →+ Bit) (a : Bit) (hl : ℓ≠0) (hs : ∀ x, oddMask F x=1 → ℓ x=a) :
     Nonempty (QuadraticShape F) := by
   classical
-  letI : Fintype ℓ.ker := Fintype.ofFinite _
-  letI : Module Bit ℓ.ker := inferInstanceAs (Module Bit (CubicCoordinates.linearize ℓ.ker))
+  let : Fintype ℓ.ker := Fintype.ofFinite _
+  let : Module Bit ℓ.ker := inferInstanceAs (Module Bit (CubicCoordinates.linearize ℓ.ker))
   obtain ⟨E,b,q,hq,hmask,hwt⟩ := section_form 4 (oddMask F) hd ℓ a hl hs
   have hcard : Fintype.card ℓ.ker=8192 := by
     have h := ker_half ℓ hl
@@ -65,8 +65,8 @@ theorem reduce (F : Word→Int) (h0 : F FlatRemoval.origin=6)
     omega
   rcases QuarticClassification.support_or_flats q hq (by omega) (by omega) with hs₂|hflat
   · obtain ⟨ℓ₂,a₂,hl₂,hs₂⟩ := hs₂
-    letI : Fintype ℓ₂.ker := Fintype.ofFinite _
-    letI : Module Bit ℓ₂.ker := inferInstanceAs (Module Bit (CubicCoordinates.linearize ℓ₂.ker))
+    let : Fintype ℓ₂.ker := Fintype.ofFinite _
+    let : Module Bit ℓ₂.ker := inferInstanceAs (Module Bit (CubicCoordinates.linearize ℓ₂.ker))
     obtain ⟨E₂,b₂,r,hr,hrEq,hrW⟩ := section_form 3 q hq ℓ₂ a₂ hl₂ hs₂
     have hcard₂ : Fintype.card ℓ₂.ker=4096 := by
       have h := ker_half ℓ₂ hl₂
@@ -86,9 +86,9 @@ theorem reduce (F : Word→Int) (h0 : F FlatRemoval.origin=6)
         h0 hpos hpar hcap
       intro x hx
       rw [h₃,one_mul,one_mul,hprod]
-      exact (trip_product (coords u v z x) A B C).symm.trans (if_pos hx)
+      exact (trip_product (coords u v z x) A B C).symm.trans (ite_eq_left hx)
     · obtain ⟨ℓ₃,A,Q,B,hℓ,hB,_,_,hQ⟩ := hquad
-      letI : Fintype ℓ₃.ker := Fintype.ofFinite _
+      let : Fintype ℓ₃.ker := Fintype.ofFinite _
       have hsel (x : ℓ₂.ker) (hx : r x=1) : ℓ₃ x=1-A := by
         rw [hQ] at hx
         have hb : ∀ a t z : Bit, (a+t)*z=1 → t=1-a := by decide
@@ -167,9 +167,9 @@ theorem reduce (F : Word→Int) (h0 : F FlatRemoval.origin=6)
         ((D+(coords u' v' z' x).1)*(G+(coords u' v' z' x).2.1)*(H+(coords u' v' z' x).2.2))=1
       rw [←trip_product (coords u v z x),←trip_product (coords u' v' z' x)]
       by_cases h : coords u v z x=(1-A,1-B,1-C)
-      · rw [if_pos h,if_neg (hx.mp h),add_zero]
+      · rw [ite_eq_left h,ite_eq_right (hx.mp h),add_zero]
       · have h' : coords u' v' z' x=(1-D,1-G,1-H) := Classical.byContradiction (fun he => h (hx.mpr he))
-        rw [if_neg h,if_pos h',zero_add]
+        rw [ite_eq_right h,ite_eq_left h',zero_add]
   · exfalso
     obtain ⟨M,P,Q,hs,hf⟩ := hflat
     let A := (AddMonoidHom.fst Quadruple Quadruple).comp M
@@ -184,9 +184,9 @@ theorem reduce (F : Word→Int) (h0 : F FlatRemoval.origin=6)
     rw [hmask,one_mul,hf]
     change (if A x=P then 1 else 0)+(if B x=Q then 1 else 0)=1
     by_cases h : A x=P
-    · rw [if_pos h,if_neg (hx.mp h),add_zero]
+    · rw [ite_eq_left h,ite_eq_right (hx.mp h),add_zero]
     · have h' : B x=Q := Classical.byContradiction (fun he => h (hx.mpr he))
-      rw [if_neg h,if_pos h',zero_add]
+      rw [ite_eq_right h,ite_eq_left h',zero_add]
 
 #print axioms reduce
 end Zaremsky.QuinticHyperplane

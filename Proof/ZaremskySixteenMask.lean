@@ -25,8 +25,8 @@ private theorem parity_sum {A : Type*} [Fintype A] (n : A → Nat) (p : A → Pr
     (Finset.univ.filter p).card = ∑ a, n a%2 := by
   have he (a : A) : n a%2 = if p a then 1 else 0 := by
     by_cases ha : p a
-    · rw [if_pos ha]; exact (h a).mp ha
-    · rw [if_neg ha]
+    · rw [ite_eq_left ha]; exact (h a).mp ha
+    · rw [ite_eq_right ha]
       have hh : n a%2≠1 := fun he => ha ((h a).mpr he)
       omega
   simp only [he,← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]

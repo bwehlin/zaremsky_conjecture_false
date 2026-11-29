@@ -70,7 +70,7 @@ private theorem sum_even_odd {ι : Type*} [Fintype ι] (f : ι → Int) :
     rw [← Finset.sum_add_distrib]
     have hpoint (i : ι) : ParityVariance.even (f i) + ParityVariance.odd (f i) = 1 := by
       unfold ParityVariance.even ParityVariance.odd; split <;> simp_all
-    simp [hpoint,nsmul_eq_mul]
+    simp [hpoint]
   have hp : (∑ i : ι, (1 - 2 * ParityVariance.odd (f i))) = E-O := by
     rw [Finset.sum_sub_distrib,← Finset.mul_sum]
     simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one]
@@ -109,7 +109,7 @@ theorem projected_variance (A : IndexedFlat P) (f : Word → Int)
       by_cases he : w a % 2 = 0
       · simp [he]
       · have he' : w a % 2 = 1 := by omega
-        simp [he,he']
+        simp [he']
     simpa only [project,hpoint] using h
   have h := Finset.sum_le_sum (s := (Finset.univ : Finset Label)) (fun x _ => atX x)
   simp only [Finset.sum_sub_distrib,← Finset.mul_sum] at h
@@ -221,7 +221,7 @@ theorem annihilator_card_mul [DecidableEq (P →+ Bit)] (A : IndexedFlat P) :
         rw [Finset.sum_eq_single p]
         · simp [hp]
         · intro q _ hq
-          exact if_neg (fun h => hq (A.shift_injective (h.symm.trans hp)))
+          exact ite_eq_right (fun h => hq (A.shift_injective (h.symm.trans hp)))
         · simp
       rw [hs]
       decide
@@ -239,7 +239,7 @@ theorem annihilator_card_mul [DecidableEq (P →+ Bit)] (A : IndexedFlat P) :
       · simp [hx]
       · have hv : x.val ≠ o.val := fun h => hx (Subtype.ext h)
         simp [hx,hv]
-    simp [hh, d,nsmul_eq_mul]
+    simp [hh, d]
   have h := project_sq_walsh A D
   simp only [hP,hSum,hD,one_pow,Finset.sum_const,nsmul_eq_mul,mul_one] at h
   have he : (16384 : Int)*d = (d*((inside A).card : Int))*d := by

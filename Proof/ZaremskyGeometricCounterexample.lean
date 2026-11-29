@@ -59,7 +59,7 @@ theorem continuous_toWeak : Continuous (toWeak K) := by
   rw [he]
   apply isClosed_iUnion_of_finite
   intro s
-  letI := chart_compact s.val
+  let := chart_compact s.val
   exact (((hA.preimage (continuous_chartMap s)).isCompact).image
     (continuous_chartToReal K s)).isClosed
 

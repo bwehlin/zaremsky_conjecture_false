@@ -24,7 +24,7 @@ theorem affine_even (S : Finset T) (h : AffineOrth S) : S.card % 2=0 := by
   exact (ZMod.natCast_eq_natCast_iff' _ 0 2).mp h0
 
 theorem sep {x : T} (hx : x≠0) : ∃ a : Dual T, a x = 1 := by
-  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
+  let : Fact (Nat.Prime 2) := ⟨by decide⟩
   let b := Module.Free.chooseBasis Bit T
   have h : b.repr x≠0 := by
     intro h
@@ -113,10 +113,10 @@ theorem odd_support_orthogonal (D : T → Int)
     rw [hval,hval]
     by_cases hz : D x%2=1
     · have h1 : (D x:Bit)=1 := (ZMod.intCast_eq_intCast_iff' _ 1 2).mpr hz
-      rw [if_pos hz,h1,one_mul]
+      rw [ite_eq_left hz,h1,one_mul]
     · have h0 : D x%2=0 := by omega
       have h1 : (D x:Bit)=0 := (ZMod.intCast_eq_intCast_iff' _ 0 2).mpr h0
-      rw [if_neg hz,h1,zero_mul,zero_mul]
+      rw [ite_eq_right hz,h1,zero_mul,zero_mul]
   have H := congrArg (fun z : Int => (z:Bit)) (h a b c d)
   rw [Int.cast_sum] at H
   simp only [he,← Finset.sum_filter,Int.cast_zero] at H

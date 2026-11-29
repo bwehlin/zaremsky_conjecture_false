@@ -82,10 +82,10 @@ theorem gap_step {r : Nat} (hr : 2≤r) (hprev : Gap.{u} r) : Gap.{u} (r+1) := b
       omega
     obtain ⟨b,H,hZ,hMax⟩ := CubicCoordinates.exists_max_zero g hz
     let W : Submodule Bit T := CubicCoordinates.linearize H
-    letI : Fact (Nat.Prime 2) := ⟨by decide⟩
+    let : Fact (Nat.Prime 2) := ⟨by decide⟩
     obtain ⟨J,hHJ⟩ := Submodule.exists_isCompl (K:=Bit) (V:=T) W
-    letI : Fintype W := Fintype.ofFinite _
-    letI : Fintype J := Fintype.ofFinite _
+    let : Fintype W := Fintype.ofFinite _
+    let : Fintype J := Fintype.ofFinite _
     let E := W.prodEquivOfIsCompl J hHJ
     let f (p : W×J) := g (b+E p)
     have hd : degree (r+1) f := degree_affine_pull _ hg E.toAddEquiv.toAddMonoidHom b

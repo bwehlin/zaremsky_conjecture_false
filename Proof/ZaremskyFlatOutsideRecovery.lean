@@ -73,11 +73,11 @@ theorem outside_partners (v : I→G) (p : G→+Bit) (i : I) (hi : p (v i)=1)
       ∃ j≠i, v j=v i+f a ∧ p (v j)=0 := by
     obtain ⟨⟨j,hj,hj'⟩,⟨l,hl,hl'⟩⟩ := rep_hit v i a ha
     rcases hbit (p a) with hb|hb
-    · have H : f a=a+v i := if_neg (by rw [hb]; exact zero_ne_one)
+    · have H : f a=a+v i := ite_eq_right (by rw [hb]; exact zero_ne_one)
       have H' : v i+f a=a := by rw [H,add_left_comm,CubicNormalForm.binary_add_self,add_zero]
       refine ⟨⟨l,hl,hl'.trans H.symm,by rw [hl',map_add,hb,hi,zero_add]⟩,
         ⟨j,hj,hj'.trans H'.symm,by rw [hj',hb]⟩⟩
-    · have H : f a=a := if_pos hb
+    · have H : f a=a := ite_eq_left hb
       refine ⟨⟨j,hj,hj'.trans H.symm,by rw [hj',hb]⟩,⟨l,hl,?_,?_⟩⟩
       · rw [hl',H,add_comm]
       · rw [hl',map_add,hb,hi]

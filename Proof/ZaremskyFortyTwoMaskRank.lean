@@ -93,7 +93,7 @@ theorem rank42 (r : A→Bit) (ho : Orthogonal 3 r) (hw : weight r=42) : affineRa
   obtain ⟨a,ha⟩ := Finset.card_pos.mp (show 0<weight r by omega)
   have ha' := (Finset.mem_filter.mp ha).2
   let W := directions r a
-  letI : Fintype W := Fintype.ofFinite W
+  let : Fintype W := Fintype.ofFinite W
   have hDim : Module.finrank Bit W=12 := by
     have H := evaluation_rank r a ha'
     change affineRank r=Module.finrank Bit W+1 at H

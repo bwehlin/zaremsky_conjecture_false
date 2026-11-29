@@ -68,10 +68,10 @@ theorem impossible (M : Law A I) (B : Finset I) (hI : Fintype.card I=15)
       have hU := hD a
       change d a%2=1 at hOdd
       rw [hPoly,hn] at *
-      simpa only [if_false,sub_zero] using bound11 (d a) hU hOdd
+      simpa only [ite_false,sub_zero] using bound11 (d a) hU hOdd
     have H := sum_bound S F (fun a=>d a=n) (fun _=>False) (-126) 864 0 hLower
     rw [hMoment,hCard,hB,hn] at H
-    try rw [hn] at hEx
+    rw [hn] at hEx
     norm_num at H
     omega
   · have hn : n=10 := by omega
@@ -89,7 +89,7 @@ theorem impossible (M : Law A I) (B : Finset I) (hI : Fintype.card I=15)
       exact bound10 (d a) ((hD a).trans_eq hn)
     have H := sum_bound S F (fun a=>d a=9) (fun a=>d a=10) (-48) 240 672 hLower
     rw [hMoment,hCard,hB,hn] at H
-    try rw [hn] at hEx
+    rw [hn] at hEx
     norm_num at H
     omega
   · have hn : n=9 := by omega
@@ -100,10 +100,10 @@ theorem impossible (M : Law A I) (B : Finset I) (hI : Fintype.card I=15)
       have hU := hD a
       change d a%2=1 at hOdd
       rw [hPoly,hn] at *
-      simpa only [if_false,sub_zero] using bound9 (d a) hU hOdd
+      simpa only [ite_false,sub_zero] using bound9 (d a) hU hOdd
     have H := sum_bound S F (fun a=>d a=n) (fun _=>False) (-48) 456 0 hLower
     rw [hMoment,hCard,hB,hn] at H
-    try rw [hn] at hEx
+    rw [hn] at hEx
     norm_num at H
     omega
 

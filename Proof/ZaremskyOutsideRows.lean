@@ -59,7 +59,7 @@ omit [DecidableEq I] in
 private theorem sign_from_negative (M : Law A I) (a b : A) (i : I)
     (h : M.y a i= -1 ↔ M.y b i= -1) : M.y a i=M.y b i := by
   rcases M.sign a i with h₁|h₁ <;> rcases M.sign b i with h₂|h₂ <;>
-    rw [h₁,h₂] at h ⊢ <;> (norm_num at h <;> norm_num)
+    rw [h₁,h₂] at h ⊢ <;> (norm_num at h)
 
 /-- If the number of common active columns is odd, outsider signs
 determine the whole row: the common sign is recovered from the product. -/

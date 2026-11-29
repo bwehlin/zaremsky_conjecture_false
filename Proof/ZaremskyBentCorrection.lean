@@ -76,13 +76,15 @@ theorem correction_no_even_two (G L J : Word → Int) (m e : Int)
           simp [P,sgn]
         rw [heP,walsh_translate_sub _ _ _ ht hx]
         unfold χ
-        cases hd : dot x t <;> (simp [sgn,hd]; try omega)
+        cases hd : dot x t <;> simp [sgn]
+        omega
       · have heP : P = fun x => L x + L (xorWord x t) := by
           funext x
           simp [P,sgn,sub_eq_add_neg]
         rw [heP,walsh_translate_add _ _ _ ht hx]
         unfold χ
-        cases hd : dot x t <;> (simp [sgn,hd]; try omega)
+        cases hd : dot x t <;> simp [sgn]
+        omega
     have hzero : xorWord FlatRemoval.origin t = t := by
       have hh (a : Word) : xorWord (List.replicate a.length false) a = a := by
         induction a with
@@ -204,9 +206,9 @@ theorem small_correction_impossible (G L J : Word → Int) (m e : Int)
     · subst a
       have ho : qbit (bits o.val) = 0 := by decide
       change (1-2*qbit (bits o.val)) * G FlatRemoval.origin ^ 2 ≤ _ - qbit (bits o.val)
-      simp only [ho,h0,if_true]
+      simp only [ho,h0,ite_true]
       norm_num
-    · rw [if_neg hh]
+    · rw [ite_eq_right hh]
       have hq : qbit (bits a.val) = 0 ∨ qbit (bits a.val) = 1 := by
         unfold qbit
         split <;> simp
@@ -229,7 +231,7 @@ theorem small_correction_impossible (G L J : Word → Int) (m e : Int)
         change (-1 : Int) * G a.val ^ 2 ≤ -1
         linarith only [hs]
   have hsum := Finset.sum_le_sum (s := (Finset.univ : Finset Label)) (fun a _ => hpoint a)
-  simp only [Finset.sum_sub_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true] at hsum
+  simp only [Finset.sum_sub_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true] at hsum
   have hn : 8128 ≤ ∑ a : Label, qbit (bits a.val) := by
     rw [sum_labels (fun a => qbit (bits a))]
     exact odd_count_at_least_8128

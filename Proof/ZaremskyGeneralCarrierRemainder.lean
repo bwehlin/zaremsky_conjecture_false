@@ -56,7 +56,7 @@ theorem positive (C : Chart F (8*j) m 2) (hj : 0<j) (hm : j*(m:Int)=4096)
   by_cases hx : x∈points (flat C)
   · obtain ⟨p,_,hp⟩ := Finset.mem_map.mp hx
     change point (flat C) p=x at hp
-    rw [if_pos hx,←hp,P_at]
+    rw [ite_eq_left hx,←hp,P_at]
     have hn := hpos _ (point (flat C) p).property
     have hh : C.q p=0 ∨ C.q p=1 := (by decide : ∀ b : Bit,b=0 ∨ b=1) _
     rcases hh with h|h
@@ -68,7 +68,7 @@ theorem positive (C : Chart F (8*j) m 2) (hj : 0<j) (hm : j*(m:Int)=4096)
       rw [←point_eq] at hc
       rw [h,show phase 1= -1 by decide]
       linarith
-  · rw [if_neg hx,P_off C x hx]
+  · rw [ite_eq_right hx,P_off C x hx]
     have h := hpos a ha
     exact (by change 0≤4096*(walsh F a-2*0)- -(16384*j)*0; linarith)
 
@@ -81,7 +81,7 @@ theorem norm (C : Chart F (8*j) m 2) (hj : 0<j) (hm : j*(m:Int)=4096)
     by_cases h : a∈points (flat C)
     · obtain ⟨p,_,hp⟩ := Finset.mem_map.mp h
       change point (flat C) p=a at hp
-      rw [if_pos h,←hp,P_at]
+      rw [ite_eq_left h,←hp,P_at]
       unfold phase
       split <;> decide
     · simp [P_off C a h,h]
@@ -122,7 +122,7 @@ theorem J_bound (C : Chart F (8*j) m 2) (hj : 0<j) (hq : QuadraticPolar.hasPolar
   have h := walsh_square C hq a
   have hp := bias_pos C
   by_cases ha : a∈support C
-  · rw [if_pos ha] at h
+  · rw [ite_eq_left ha] at h
     have he : (walsh (P C) a.val-GeneralCarrierSpectrum.bias C)*
         (walsh (P C) a.val+GeneralCarrierSpectrum.bias C)=0 := by linear_combination h
     rcases mul_eq_zero.mp he with h|h
@@ -136,14 +136,14 @@ theorem J_bound (C : Chart F (8*j) m 2) (hj : 0<j) (hq : QuadraticPolar.hasPolar
       rw [he,neg_mul,mul_neg,neg_neg]
       have hh : 0≤j*GeneralCarrierSpectrum.bias C := mul_nonneg hj.le hp.le
       omega
-  · rw [if_neg ha] at h
+  · rw [ite_eq_right ha] at h
     have hh : 0≤j*GeneralCarrierSpectrum.bias C := mul_nonneg hj.le hp.le
     simp [J,eq_zero_of_pow_eq_zero h,hh]
 
 theorem J_off (C : Chart F (8*j) m 2) (hq : QuadraticPolar.hasPolar C.q)
     (a : Label) (ha : a∉support C) : J C a.val=0 := by
   have h := walsh_square C hq a
-  rw [if_neg ha] at h
+  rw [ite_eq_right ha] at h
   simp [J,eq_zero_of_pow_eq_zero h]
 
 #print axioms positive

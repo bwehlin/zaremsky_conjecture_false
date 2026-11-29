@@ -16,9 +16,9 @@ private theorem sum_abs_le (f : T → ℚ) :
 omit [AddCommGroup T] in
 private theorem weighted_cs (a f : T → ℚ) (ha : ∀ x, 0≤a x) :
     (∑ x, a x*f x)^2 ≤ (∑ x,a x)*(∑ x,a x*f x^2) := by
-  exact Finset.sum_sq_le_sum_mul_sum_of_sq_eq_mul Finset.univ
+  exact Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul Finset.univ
     (fun x _ => ha x) (fun x _ => mul_nonneg (ha x) (sq_nonneg (f x)))
-    (fun x _ => by ring)
+    (fun x _ => le_of_eq (by ring))
 
 /-- The second bend: polarization and one weighted Cauchy–Schwarz turn
 the correlation of a signed spectrum into a weighted positive transform. -/

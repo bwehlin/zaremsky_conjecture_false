@@ -43,9 +43,9 @@ theorem gap_form (g : T → Bit) (hg : degree 3 g) (hp : 0<weight g) :
       have he : weight g=Fintype.card T := by simp [weight,h1]
       omega
     obtain ⟨b,H,J,hHJ,hB,hcard,hMax⟩ := CubicCoordinates.maximal_complement_small g hg hz hs
-    letI : Fact (Nat.Prime 2) := ⟨by decide⟩
-    letI : Fintype H := Fintype.ofFinite _
-    letI : Fintype J := Fintype.ofFinite _
+    let : Fact (Nat.Prime 2) := ⟨by decide⟩
+    let : Fintype H := Fintype.ofFinite _
+    let : Fintype J := Fintype.ofFinite _
     let e := H.prodEquivOfIsCompl J hHJ
     let f (x : H×J) := g (b+e x)
     let m := Fintype.card H
@@ -123,7 +123,7 @@ theorem gap_form (g : T → Bit) (hg : degree 3 g) (hp : 0<weight g) :
           simpa only [Finset.mem_insert,Finset.mem_singleton] using H
         let selJ : J →+ Bit :=
           { toFun := fun y => if y=0 then 0 else 1
-            map_zero' := if_pos rfl
+            map_zero' := ite_eq_left rfl
             map_add' := by
               intro y z
               rcases hCases y with hy|hy <;> rcases hCases z with hz|hz <;>
@@ -133,7 +133,7 @@ theorem gap_form (g : T → Bit) (hg : degree 3 g) (hp : 0<weight g) :
         let c : T →+ Bit := selJ.comp ((AddMonoidHom.snd H J).comp E)
         let bh : T →+ Bit := b₀.comp ((AddMonoidHom.fst H J).comp E)
         have hE (x : H) (y : J) : E (e (x,y))=(x,y) := e.symm_apply_apply _
-        have hsel : selJ j=1 := if_neg hj'
+        have hsel : selJ j=1 := ite_eq_right hj'
         refine ⟨a,bh,c,A₀+a b,B₀+bh b,c b,?_,?_⟩
         · rintro ⟨p,q,r⟩
           obtain ⟨x,hx⟩ := hab (p,q)

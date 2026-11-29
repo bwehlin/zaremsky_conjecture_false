@@ -30,7 +30,7 @@ theorem short_weights (F : Word→Int) (h0 : F FlatRemoval.origin=6)
     obtain ⟨a,ha⟩ := Finset.card_pos.mp hp
     have hA : r a=1 := (Finset.mem_filter.mp ha).2
     let W := directions r a
-    letI : Fintype W := Fintype.ofFinite W
+    let : Fintype W := Fintype.ofFinite W
     let q : W→Bit := fun x=>r (a+x.val)
     have hQ := restrict 3 r ho a W.subtype Subtype.val_injective (span_support r a)
     have hWeight : weight q=30 := (chart_weight r a W.subtype Subtype.val_injective (span_support r a)).symm.trans hsize

@@ -13,7 +13,6 @@ theorem symmetry (B : Form W) (hB : ∀ x, B x x = 0) (x y : W) :
   have h := hB (x+y)
   have hs (a b : Bit) : a+b=0 → a=b := by revert a b; decide
   apply hs
-  change (B x) y + (B y) x = 0
   simpa only [map_add,AddMonoidHom.add_apply,hB,zero_add,add_zero,add_comm] using h
 
 theorem same_index_eq (A B : AddSubgroup W) (hle : A ≤ B) (hi : A.index = B.index) :
@@ -171,7 +170,7 @@ theorem equal_of_ker (B C : Form W)
         ext x y
         rw [hc x y,symmetry C hC u y,hc y u,symmetry C hC v y,hc y v,hC,hC,h',hvu']
         simp
-      have ht : C.ker = ⊤ := by rw [hzero]; ext; simp [AddMonoidHom.mem_ker]
+      have ht : C.ker = ⊤ := by rw [hzero]; ext; simp
       rw [ht,AddSubgroup.index_top] at hj
       contradiction
     · exact h'
@@ -224,7 +223,7 @@ theorem common (B C : Form W) (hB : ∀ x, B x x = 0) (hC : ∀ x, C x x = 0)
       rw [h]
       have h2 (b : Bit) : b+b=0 := by revert b; decide
       exact h2 _
-    have hs : (B+C).ker = ⊤ := by rw [he]; ext; simp [AddMonoidHom.mem_ker]
+    have hs : (B+C).ker = ⊤ := by rw [he]; ext; simp
     rw [hs,AddSubgroup.index_top] at hk
     contradiction
   have hd (x : W) (hx : x ∈ (B+C).ker) : B x = C x := by

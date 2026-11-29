@@ -34,17 +34,17 @@ theorem raw_indicator (A : IndexedFlat P) (k : Int)
   classical
   rw [raw_baseline A k hk _ a.property]
   by_cases he : a ∈ points A
-  · rw [if_pos he]
+  · rw [ite_eq_left he]
     obtain ⟨p,_,hp⟩ := Finset.mem_map.mp he
     change point A p = a at hp
     rw [Finset.sum_eq_single p]
-    · rw [if_pos (congrArg Subtype.val hp.symm)]
+    · rw [ite_eq_left (congrArg Subtype.val hp.symm)]
     · intro q _ hne
-      apply if_neg
+      apply ite_eq_right
       intro H
       exact hne (point_inj A ((Subtype.ext H).symm.trans hp.symm))
     · simp
-  · rw [if_neg he]
+  · rw [ite_eq_right he]
     have hh (p : P) : a.val ≠ (point A p).val := by
       intro h
       apply he
@@ -76,14 +76,14 @@ theorem impossible (F : Word → Int) (A : IndexedFlat P) (B : IndexedFlat Q) (k
     change |walsh G a.val| ≤ _
     have ha := hp a.val a.property
     by_cases h₁ : a ∈ points A <;> by_cases h₂ : a ∈ points B
-    · simp only [hW,h₁,h₂,Finset.mem_inter,if_true,and_self]
+    · simp only [hW,h₁,h₂,Finset.mem_inter,ite_true,and_self]
       rw [abs_le]
       constructor <;> omega
     · have hc := hcost a (by simp [h₁,h₂])
-      simp only [hW,h₁,h₂,Finset.mem_inter,if_true,if_false,not_false_eq_true,and_false,sub_zero,add_zero]
+      simp only [hW,h₁,h₂,Finset.mem_inter,ite_true,ite_false,and_false,sub_zero,add_zero]
       rw [abs_of_nonneg (by omega)]
     · have hc := hcost a (by simp [h₁,h₂])
-      simp only [hW,h₁,h₂,Finset.mem_inter,if_true,if_false,not_false_eq_true,false_and,sub_zero,add_zero]
+      simp only [hW,h₁,h₂,Finset.mem_inter,ite_true,ite_false,false_and,sub_zero,add_zero]
       rw [abs_of_nonneg (by omega)]
     · simp [hW,h₁,h₂,abs_of_nonneg ha]
   have hsum := Finset.sum_le_sum (s := (Finset.univ : Finset Label)) (fun a _ => hn a)

@@ -12,7 +12,7 @@ theorem bias_index_identity (q : W → Bit) (B : RankTwoPolar.Form W)
     (B.ker.index : Int) * (transform q 0)^2 = (Fintype.card W : Int)^2 := by
   classical
   have he := square_dichotomy q B hB hp (0 : W →+ Bit)
-  simp only [AddMonoidHom.zero_apply,implies_true,if_true] at he
+  simp only [AddMonoidHom.zero_apply,implies_true,ite_true] at he
   have hN := B.ker.card_mul_index
   rw [radical_card_eq,Nat.card_eq_fintype_card] at hN
   have h : ((radical B).card : Int)*(B.ker.index : Int) = (Fintype.card W : Int) := by exact_mod_cast hN

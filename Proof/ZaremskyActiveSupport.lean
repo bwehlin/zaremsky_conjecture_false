@@ -38,7 +38,7 @@ theorem total_weight (f : U→+ (I→Bit)) :
         rcases hbit (f u i) with h|h <;> simp [v,H,h,show (1:Bit)+1=0 by decide]
       have hsum : (∑ u,(v u+v (u+q)))=Fintype.card U := by simp [hPt]
       rw [Finset.sum_add_distrib,hshift] at hsum
-      rw [if_pos hi]
+      rw [ite_eq_left hi]
       change 2*(∑ u,v u)=Fintype.card U
       omega
     · have H (u : U) : f u i≠1 := fun h=>hi ((mem_active f i).mpr ⟨u,h⟩)

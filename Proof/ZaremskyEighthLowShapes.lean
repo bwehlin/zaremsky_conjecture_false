@@ -79,7 +79,7 @@ theorem maximum_flat {F : Word→Int} (C : Chart F (8*256) 16 2)
     change walsh (physical A) l.val≤walsh F l.val
     rw [raw_indicator A 2048 (by rw [←Nat.card_eq_fintype_card,hc]; decide)]
     by_cases hl : l∈points A
-    · rw [if_pos hl]
+    · rw [ite_eq_left hl]
       obtain ⟨v,hv⟩ := QuadraticMaskSpectrum.encode_surj l
       rw [←hv] at hl ⊢
       obtain ⟨y,hy,hby⟩ := (MaskFlatExclusion.mem_flat C B a v).mp hl
@@ -89,7 +89,7 @@ theorem maximum_flat {F : Word→Int} (C : Chart F (8*256) 16 2)
       change mask F (8*256) (C.b+C.incl y)=1
       rw [C.eval]
       exact (ha y).mpr h
-    · rw [if_neg hl]
+    · rw [ite_eq_right hl]
       exact hpos w hw
   exact ⟨{H:=B.ker,A:=A,card:=hc,dominates:=hdom}⟩
 

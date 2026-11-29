@@ -90,7 +90,7 @@ theorem equal_pairs (F : Word→Int) (a : V) (ha : mask F 2048 a=1)
           χ (encode x).val b.val=χ (encode x).val (encode a).val := by
   classical
   let U := annihilator F a
-  letI : Fintype U := Fintype.ofFinite U
+  let : Fintype U := Fintype.ofFinite U
   let f := physicalMap.comp U.subtype
   let g := (read F a).comp U.subtype
   let S := active f.toAddMonoidHom
@@ -140,17 +140,17 @@ theorem equal_pairs (F : Word→Int) (a : V) (ha : mask F 2048 a=1)
       rw [H]
       by_cases h₁ : k=i
       · subst k
-        simp [y,u₁,u₂,Pi.single_apply,i',j',hij,Ne.symm hij,Subtype.ext_iff]
+        simp [y,u₁,u₂,i',j',hij,Subtype.ext_iff]
       by_cases h₂ : k=j
       · subst k
-        simp [y,u₁,u₂,Pi.single_apply,i',j',hij,Ne.symm hij,Subtype.ext_iff]
-      rw [if_neg (by simp [h₁,h₂])]
+        simp [y,u₁,u₂,i',j',Ne.symm hij,Subtype.ext_iff]
+      rw [ite_eq_right (by simp [h₁,h₂])]
       have h₁' : (⟨k,hk⟩:{k // k∈S})≠i' := fun h=>h₁ (congrArg Subtype.val h)
       have h₂' : (⟨k,hk⟩:{k // k∈S})≠j' := fun h=>h₂ (congrArg Subtype.val h)
-      simp [y,u₁,u₂,Pi.single_apply,h₁',h₂']
+      simp [y,u₁,u₂,h₁',h₂']
     · have h₁ : k≠i := fun h=>hk (h.symm ▸ hi)
       have h₂ : k≠j := fun h=>hk (h.symm ▸ hj)
-      rw [if_neg (by simp [h₁,h₂])]
+      rw [ite_eq_right (by simp [h₁,h₂])]
       exact (by decide : ∀ b : Bit,b≠1 → b=0) _
         (fun h=>hk ((mem_active _ _).mpr ⟨u,h⟩))
   change (F (encode x).val=5 ∨ F (encode x).val= -5) ∧ _

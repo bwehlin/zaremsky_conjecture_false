@@ -13,7 +13,7 @@ theorem scalar_impossible (A B : Nine → Int)
     (hdiff : (∑ i, B i^2) = (∑ i, A i^2)+288) : False := by
   have hc := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset Nine) (fun _ => (1:Int)) A
   simp only [one_mul,one_pow,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
-    nsmul_eq_mul,mul_one,Int.reduceNatCast] at hc
+    nsmul_eq_mul,mul_one] at hc
   norm_num at hc
   have ha := mul_nonneg (show 0 ≤ -(∑ i,A i)-45 by omega)
     (show 0 ≤ -(∑ i,A i)+45 by omega)
@@ -124,7 +124,7 @@ theorem matrix_impossible (A B : Nine → Nine → Int)
       rw [hh]
       have he (j k : Nine) : (if j=k then (0:Int) else 4) = 4-(if k=j then 4 else 0) := by
         by_cases h : j=k <;> simp [h,eq_comm]
-      simp only [he,Finset.sum_sub_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true,
+      simp only [he,Finset.sum_sub_distrib,Finset.sum_ite_eq',Finset.mem_univ,ite_true,
         Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
       decide
     omega

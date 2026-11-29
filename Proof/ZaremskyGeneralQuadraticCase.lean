@@ -26,7 +26,7 @@ theorem support_iff (C : Chart F (8*j) m 2) (B : RankTwoPolar.Form C.H)
       exact DFunLike.congr_fun h (⟨x,hx'⟩ : B.ker)
   have h := square_dichotomy C.q B hB (bias_pos C) (probe (flat C) a.val)
   have h0 := square_dichotomy C.q B hB (bias_pos C) (0 : C.H →+ Bit)
-  simp only [AddMonoidHom.zero_apply,implies_true,if_true] at h0
+  simp only [AddMonoidHom.zero_apply,implies_true,ite_true] at h0
   simp only [he,← h0] at h
   have Hχ : χ a.val (encode C.b).val ^ 2 = 1 := by
     rcases chi_cases a.val (encode C.b).val with hh|hh <;> rw [hh] <;> decide
@@ -63,7 +63,7 @@ private theorem large_impossible (C : Chart F (8*j) m 2)
     rw [hidx,Nat.card_eq_fintype_card (α:=C.H),C.card] at h
     change Nat.card B.ker*4=4*m at h
     omega
-  letI : Fintype B.ker := Fintype.ofFinite _
+  let : Fintype B.ker := Fintype.ofFinite _
   let A : IndexedFlat B.ker :=
     ⟨encode (C.b+C.incl a),fun x => encode (C.incl x.val),
       by simp only [AddSubgroup.coe_zero,map_zero]; exact encode_zero,
@@ -89,11 +89,11 @@ private theorem large_impossible (C : Chart F (8*j) m 2)
         rw [add_comm,add_sub_cancel_right]
         exact t.property)
       have h := (C.eval (a+t.val)).trans hq
-      rw [if_pos he]
+      rw [ite_eq_left he]
       have hc := MaskChart.cost F (8*j) (by omega) hpos _ h
       rw [←hA,ht] at hc
       exact hc
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       exact hpos i hi
   have h := RecoveryCandidate.dominated_flat_small A F h0 hpar hcap hdom
   rw [← Nat.card_eq_fintype_card] at h
@@ -114,7 +114,7 @@ private theorem medium (C : Chart F (8*j) m 2) (hq : QuadraticPolar.hasPolar C.q
   change j*b=1024 ∨ j*b=2048 ∨ j*b=4096 at hS
   obtain ⟨B,hB⟩ := hq
   have h0sq := square_dichotomy C.q B hB (bias_pos C) (0 : C.H→+Bit)
-  simp only [AddMonoidHom.zero_apply,implies_true,if_true,C.card] at h0sq
+  simp only [AddMonoidHom.zero_apply,implies_true,ite_true,C.card] at h0sq
   let z := (radical B).card
   change b^2=(↑(2^2*m : Nat):Int)*(z:Int) at h0sq
   have hC : 1<z := by

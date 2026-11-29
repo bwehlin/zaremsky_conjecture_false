@@ -30,8 +30,8 @@ theorem candidate_chart (F : Word → Int)
   · exact Or.inl h
   right
   obtain ⟨g,b,H,J,hHJ,hdeg,hg,hzero,hJ,hlo,hhi⟩ := h
-  letI : Fintype H := Fintype.ofFinite _
-  letI : Fintype J := Fintype.ofFinite _
+  let : Fintype H := Fintype.ofFinite _
+  let : Fintype J := Fintype.ofFinite _
   let E := H.prodEquivOfIsCompl J hHJ
   have hJ' : Fintype.card J = 2 := by rwa [← Nat.card_eq_fintype_card]
   obtain ⟨j,hj⟩ := CubicPlane.exists_outside ({0} : Finset J) (by simp [hJ'])
@@ -47,7 +47,7 @@ theorem candidate_chart (F : Word → Int)
   have hA0 : A 0=0 := map_zero _
   have hA1 : A 1=j := by
     change (if (1:Bit)=0 then 0 else j)=j
-    exact if_neg (by decide)
+    exact ite_eq_right (by decide)
   have hAi : Function.Injective A := by
     have hh (s : Bit) : s=0 ∨ s=1 := by revert s; decide
     intro s t he

@@ -16,7 +16,7 @@ private theorem key_inj (v : I → G) {g h : G} (hg : ∃ i, v i = g)
     (hh : ∃ i, v i = h) (he : key v g = key v h) : g = h := by
   classical
   unfold key at he
-  rw [dif_pos hg, dif_pos hh] at he
+  rw [dite_eq_left hg, dite_eq_left hh] at he
   have he' := (Fintype.equivFin I).injective (Fin.ext he)
   exact (Classical.choose_spec hg).symm.trans ((congrArg v he').trans (Classical.choose_spec hh))
 
@@ -127,7 +127,7 @@ private theorem edge_expansion (v : I → G) (d : G) (hd : d+d=0) (hn : d≠0)
   let E (k : ↥(reps v d)) := leftC v d t k i * rightC v d t k j +
     rightC v d t k i * leftC v d t k j
   by_cases h : v j = v i+d
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have hj : v i = v j+d := by rw [h, inverse_shift _ _ hd]
     have hne : v i ≠ v j := by
       intro he
@@ -137,7 +137,7 @@ private theorem edge_expansion (v : I → G) (d : G) (hd : d+d=0) (hn : d≠0)
     · let k : ↥(reps v d) := ⟨v i,hi⟩
       change (∑ b, E b) = _
       rw [Finset.sum_eq_single k]
-      · simp [E,k,leftC,rightC,h, hn,hne, Ne.symm hne]
+      · simp [E,k,leftC,rightC,h, hn]
       · intro b _ hb
         apply term_outside v d
         rintro (⟨ha,_⟩ | ⟨ha,_⟩)
@@ -147,14 +147,14 @@ private theorem edge_expansion (v : I → G) (d : G) (hd : d+d=0) (hn : d≠0)
     · let k : ↥(reps v d) := ⟨v j,hi⟩
       change (∑ b, E b) = _
       rw [Finset.sum_eq_single k]
-      · simp [E,k,leftC,rightC,hj,hn,hne,Ne.symm hne]
+      · simp [E,k,leftC,rightC,hj,hn]
       · intro b _ hb
         apply term_outside v d
         rintro (⟨ha,_⟩ | ⟨ha,_⟩)
         · exact disjoint_ends v d hd b.property hi (ha.symm.trans hj)
         · exact hb (Subtype.ext ha.symm)
       · simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     apply Finset.sum_eq_zero
     intro b _
     apply term_outside v d
@@ -190,7 +190,7 @@ theorem recovery_pair_bounds [DecidableEq I]
     simp only [he, ← Finset.mul_sum]
     rw [edge_expansion v d hd hn]
     by_cases h : v j = v i + d
-    · simp only [h, if_true]; ring
+    · simp only [h, ite_true]; ring
     · simp [h]
   have H := form_of_blocks Y w a b 4 (-8) h
   have H' (x : I → ℚ) : signedForm Y w x =

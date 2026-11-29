@@ -27,7 +27,7 @@ theorem section_form (n : Nat) (f : T → Bit) (hf : degree (n+1) f)
       degree n q ∧ (∀ x s, f (b+E (x,s))=s*q x) ∧
       @weight _ (Fintype.ofFinite _) q=weight f := by
   classical
-  letI : Fintype ℓ.ker := Fintype.ofFinite _
+  let : Fintype ℓ.ker := Fintype.ofFinite _
   have hh := surjective_bit ℓ hl
   obtain ⟨v,hv⟩ := hh 1
   obtain ⟨b,hb⟩ := hh (a+1)

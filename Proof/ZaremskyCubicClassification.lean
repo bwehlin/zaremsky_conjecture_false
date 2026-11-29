@@ -61,12 +61,12 @@ theorem carrier_chart [Module Bit T] (g : T → Bit) (hg : degree 3 g)
     simpa only [Finset.mem_insert,Finset.mem_singleton] using H
   let sel : J →+ Bit :=
     { toFun := fun y => if y=0 then 0 else 1
-      map_zero' := if_pos rfl
+      map_zero' := ite_eq_left rfl
       map_add' := by
         intro y z
         rcases casesJ y with hy|hy <;> rcases casesJ z with hz|hz <;>
           rw [hy,hz] <;> simp [hj',hbin j,show (1:Bit)+1=0 by decide] }
-  have hsel : sel j=1 := if_neg hj'
+  have hsel : sel j=1 := ite_eq_right hj'
   let f (x : W×J) := g (b+e x)
   have hf : degree 3 f := degree_affine_pull 3 hg e.toAddMonoidHom b
   let q (x : W) := f (x,j)
@@ -154,9 +154,9 @@ theorem low_weight_classification [Module Bit T] (g : T → Bit) (hg : degree 3 
     have he : weight g=Fintype.card T := by simp [weight,h1]
     omega
   obtain ⟨b,H,J,hHJ,hB,hcard,hMax⟩ := CubicCoordinates.maximal_complement_small g hg hz hs
-  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
-  letI : Fintype H := Fintype.ofFinite _
-  letI : Fintype J := Fintype.ofFinite _
+  let : Fact (Nat.Prime 2) := ⟨by decide⟩
+  let : Fintype H := Fintype.ofFinite _
+  let : Fintype J := Fintype.ofFinite _
   let e := H.prodEquivOfIsCompl J hHJ
   have hZ (x : H) : g (b+e (x,0))=0 := by
     rw [Submodule.coe_prodEquivOfIsCompl']

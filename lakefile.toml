@@ -290,3 +290,8 @@ roots = ["ZaremskySimplicialComplex", "ZaremskyDirectRealization", "Zaremsky"]
 name = "StatementAudit"
 srcDir = "Proof"
 roots = ["StatementAudit"]
+
+# Statement only, with `sorry`; the challenge side of `lake comparator`.
+[[lean_lib]]
+name = "ZaremskyChallenge"
+roots = ["ZaremskyChallenge"]

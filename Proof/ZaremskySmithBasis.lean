@@ -78,7 +78,7 @@ noncomputable def decode {n : Nat} (x : G.split.Coeff n) : G.Vec n := by
         rw [G.invol]
         exact Nat.not_lt_of_ge (Nat.le_of_lt a.property)
       unfold decode
-      rw [dif_neg hn, dif_neg hl]
+      rw [dite_eq_right hn, dite_eq_right hl]
       apply congrArg x.2.2
       apply Subtype.ext
       exact G.invol n a.val

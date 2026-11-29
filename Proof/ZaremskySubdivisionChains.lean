@@ -81,7 +81,7 @@ theorem subfaces_mono {s t : Finset V} (h : s ⊆ t) : subfaces K s ⊆ subfaces
 theorem fill_subdivision (s : Finset V) (hs : K.face s) (hn : s.Nonempty)
     (n : Nat) (x : Chain (subdivision K) n) (hx : Supported (subfaces K s) x) (hc : Cycle x) :
     ∃ y : Chain (subdivision K) (n+1), Supported (subfaces K s) y ∧ d (subdivision K) n y = x := by
-  letI : DecidableEq (NonemptyFace K) := Classical.decEq _
+  let : DecidableEq (NonemptyFace K) := Classical.decEq _
   let v : NonemptyFace K := ⟨s,hs,hn⟩
   refine fill_conical (subfaces K s) v ((mem_subfaces K).mpr (Finset.Subset.refl _)) ?_ x hx hc
   intro u hu hsub a ha b hb
@@ -119,7 +119,7 @@ theorem sdHom_composite (x : Chain (subdivision K) n) (hx : Cycle x) :
     exact subdivide_support K (flagUnion_face K _ a.property.1) _
       (collapse_supported K _ (supported_single a c (Finset.Subset.refl _)))
   have hg : Carried (sdHomCarrier K) g := by
-    letI : DecidableEq (NonemptyFace K) := Classical.decEq _
+    let : DecidableEq (NonemptyFace K) := Classical.decEq _
     apply push_carried
     intro s hs
     change s.image id ⊆ subfaces K (flagUnion K s)

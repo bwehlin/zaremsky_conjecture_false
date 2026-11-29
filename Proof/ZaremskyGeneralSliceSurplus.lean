@@ -220,7 +220,7 @@ theorem maximal_codimension_le_two [Fintype Y] {r k : Nat} (hr : 2≤r)
     by_cases H : ∃ c : Y,c≠0 ∧ ¬M c
     · obtain ⟨c,hc,ha⟩ := H
       exact ⟨c,fun y hy hne => (hgap y c hy hc hne).resolve_right ha⟩
-    · push_neg at H
+    · push Not at H
       exact ⟨0,fun y hy _ => H y hy⟩
   obtain ⟨c,hc⟩ := h
   obtain ⟨P,hP,hPc⟩ := CubicPlane.plane_avoiding hy hY c

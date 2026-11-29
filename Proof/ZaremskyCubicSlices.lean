@@ -123,7 +123,7 @@ theorem cubic_degree {n : Nat} (c : Cubic n) :
     change _ + ((if encodeBool (v 0) then q.eval (bitsWord (tail n v)) else 0 : Int):Bit) =
       _ + v 0 * (q.eval (bitsWord (tail n v)):Bit)
     have hc : ∀ b : Bit, b=0 ∨ b=1 := by decide
-    rcases hc (v 0) with hz | hz <;> simp [hz,encodeBool,tail,show (1:Bit) ≠ 0 by decide] <;> rfl
+    rcases hc (v 0) with hz | hz <;> simp [hz,encodeBool,tail] <;> rfl
 
 /-- All translates of a zero slice of a cubic are quadratic in its
 direction space, regardless of the coordinates chosen for that space. -/
@@ -187,14 +187,13 @@ theorem slice_polar_add {f : V → Bit} (hf : degree 3 f)
   choose P hP using (fun t => polar_of_degree_two (slice_degree_two hf W b hz t))
   have he (t : V) (x y : U) : P t y x = d t (d (W x) (d (W y) f)) b := by
     rw [hP]
-    simp only [d,map_add,map_zero,add_zero,add_assoc, hz 0,
-      show f b = 0 by simpa only [map_zero,add_zero] using hz 0]
+    simp only [d,map_add,map_zero,add_zero,add_assoc, show f b = 0 by simpa only [map_zero,add_zero] using hz 0]
     have ht (v : U) : f (b + W v) = 0 := hz v
     rw [show b + (W x + W y) = b + W (x+y) by rw [map_add],
       ht,ht,ht]
     simp only [add_zero]
     ring_nf
-    simp only [add_left_comm,add_comm,add_assoc]
+    simp only [add_left_comm,add_comm]
   refine ⟨{ toFun := P, map_zero' := ?_, map_add' := ?_ },?_⟩
   · ext y x
     simp only [he,d,add_zero,two_eq,AddMonoidHom.zero_apply]

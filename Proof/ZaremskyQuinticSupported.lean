@@ -99,14 +99,14 @@ theorem impossible {F : Word→Int} (C : PlaneChart F)
       change q (z,(1,0))=affineProduct p (A z) at hh
       rw [hz] at hh
       have HA := product_const_on A p ℓ hKA z x hh.symm
-        (by rw [QuinticDisjoint.product_indicator,if_pos hx])
+        (by rw [QuinticDisjoint.product_indicator,ite_eq_left hx])
       exact HA
     have hOneB (z : C.H) (hz : q (z,(0,1))=1) : ℓ z=ℓ y := by
       have hh := hs z
       change q (z,(0,1))=affineProduct s (B z) at hh
       rw [hz] at hh
       exact product_const_on B s ℓ hKB z y hh.symm
-        (by rw [QuinticDisjoint.product_indicator,if_pos hy])
+        (by rw [QuinticDisjoint.product_indicator,ite_eq_left hy])
     let γ (u : Bit×Bit) : Bit := if u=(1,0) then ℓ x else if u=(0,1) then ℓ y else a
     have hg (u : Bit×Bit) (hu : u≠0) (z : C.H) (hz : q (z,u)=1) : ℓ z=γ u := by
       have hCases : ∀ u : Bit×Bit,u=0 ∨ u=(1,0) ∨ u=(0,1) ∨ u=(1,1) := by decide

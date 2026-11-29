@@ -33,7 +33,7 @@ theorem small (f : W → Bit) (hf : degree 3 f) (hW : Fintype.card W=2048)
   rcases low_weight_classification f hf (by omega) (by omega) with hmin|hquad|hflat
   · omega
   · obtain ⟨ℓ,A,Q,B,hℓ,hB,_,hidx,hf⟩ := hquad
-    letI : Fintype ℓ.ker := Fintype.ofFinite _
+    let : Fintype ℓ.ker := Fintype.ofFinite _
     let P := restrictPolar B ℓ
     have hp : ∀ x y z, leading f x y z=productForm ℓ B x y z := by
       intro x y z
@@ -123,12 +123,12 @@ theorem small (f : W → Bit) (hf : degree 3 f) (hW : Fintype.card W=2048)
       norm_num at H
       exact H
     have hsq := square_dichotomy R P hpolar hs0 0
-    simp only [AddMonoidHom.zero_apply,implies_true,if_true,hcard] at hsq
+    simp only [AddMonoidHom.zero_apply,implies_true,ite_true,hcard] at hsq
     change s^2=1024*((radical P).card:Int) at hsq
     have hrp : (radical P).card=Nat.card P.ker := by
-      letI : Fintype P.ker := Fintype.ofFinite _
+      let : Fintype P.ker := Fintype.ofFinite _
       rw [Nat.card_eq_fintype_card,Fintype.card_subtype (p:=fun x : ℓ.ker => x∈P.ker)]
-      exact congrArg Finset.card (Finset.filter_congr (fun x _ => by simp [radical]))
+      exact congrArg Finset.card (Finset.filter_congr (fun x _ => by simp))
     rw [hrp] at hsq
     have hh := mul_nonneg (show 0≤256-s by omega) (show 0≤256+s by omega)
     have hx : (Nat.card P.ker : Int) ≤ 64 := by nlinarith only [hsq,hh]

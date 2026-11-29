@@ -47,14 +47,14 @@ theorem twisted_value (F : Word→Int) (a₀ x : Label)
   have hPt (a : Label) : (counts F a:Int)*(χ x.val a.val*χ x.val a₀.val)=
       (counts F a:Int)-4*(if χ x.val a.val=χ x.val a₀.val then 0 else (counts F a/2:Nat):Int) := by
     by_cases h : χ x.val a.val=χ x.val a₀.val
-    · rw [h,chi_square,if_pos rfl]
+    · rw [h,chi_square,ite_eq_left rfl]
       ring
     · have he := counts_cast F hpos a
       have hEven : (counts F a:Int)%2=0 := by
         by_cases hh : (counts F a:Int)%2=1
         · exact (h (hAgree a (he ▸ hh))).elim
         · omega
-      rw [chi_twist,if_neg h,if_neg h]
+      rw [chi_twist,ite_eq_right h,ite_eq_right h]
       push_cast
       omega
   have hS := Finset.sum_congr (show (Finset.univ:Finset Label)=Finset.univ from rfl) (fun a _=>hPt a)

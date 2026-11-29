@@ -79,7 +79,7 @@ theorem sum_zero_cube (n : Nat) (f : Cube (n+1)→Bit) (hf : degree n f) :
   | succ n ih =>
     let t : Cube (n+2) := Fin.cons 1 0
     let e : Cube (n+1)→+Cube (n+2) :=
-      {toFun := fun y => Fin.cons (0:Bit) y,map_zero' := by ext i; cases i using Fin.cases <;> simp [Pi.add_apply,Fin.cons_succ,Fin.cons_zero],
+      {toFun := fun y => Fin.cons (0:Bit) y,map_zero' := by ext i; cases i using Fin.cases <;> simp [Fin.cons_succ,Fin.cons_zero],
         map_add' := by intro x y; ext i; cases i using Fin.cases <;> simp [Pi.add_apply,Fin.cons_succ,Fin.cons_zero]}
     have ht (y : Cube (n+1)) : e y+t=Fin.cons 1 y := by
       ext i

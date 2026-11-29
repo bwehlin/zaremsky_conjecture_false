@@ -30,7 +30,7 @@ private theorem raw_mult (r : Word → Int) (a : Label)
 theorem sum_slots (r : Word → Int) (g : Word → Int) :
     (∑ s : Slot r, g s.1.val) = ∑ a : Label, (multiplicity r a : Int) * g a.val := by
   rw [Fintype.sum_sigma]
-  simp [nsmul_eq_mul]
+  simp
 
 /-- Exact integer reconstruction: the slot sum of a character is
 four times the corresponding physical moment. -/

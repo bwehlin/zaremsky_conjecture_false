@@ -26,7 +26,7 @@ theorem support_iff (C : Chart F (8*64) 64 2) (B : RankTwoPolar.Form C.H)
       exact DFunLike.congr_fun h (⟨x,hx'⟩ : B.ker)
   have h := square_dichotomy C.q B hB (bias_pos C) (probe (flat C) a.val)
   have h0 := square_dichotomy C.q B hB (bias_pos C) (0 : C.H →+ Bit)
-  simp only [AddMonoidHom.zero_apply,implies_true,if_true] at h0
+  simp only [AddMonoidHom.zero_apply,implies_true,ite_true] at h0
   simp only [he,← h0] at h
   have Hχ : χ a.val (encode C.b).val ^ 2 = 1 := by
     rcases chi_cases a.val (encode C.b).val with hh|hh <;> rw [hh] <;> decide
@@ -48,7 +48,7 @@ private theorem medium (C : Chart F (8*64) 64 2) (hq : QuadraticPolar.hasPolar C
   let s := (64:Int)*GeneralCarrierSpectrum.bias C
   obtain ⟨B,hB⟩ := hq
   have h0sq := square_dichotomy C.q B hB (bias_pos C) (0 : C.H→+Bit)
-  simp only [AddMonoidHom.zero_apply,implies_true,if_true,C.card] at h0sq
+  simp only [AddMonoidHom.zero_apply,implies_true,ite_true,C.card] at h0sq
   change GeneralCarrierSpectrum.bias C^2=256*((radical B).card:Int) at h0sq
   have hC : 1<(radical B).card := by
     rcases hS with h|h <;> rw [h] at h0sq <;> norm_num at h0sq <;> omega

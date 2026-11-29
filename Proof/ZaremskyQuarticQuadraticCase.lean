@@ -44,7 +44,7 @@ theorem extract_carrier (C : Chart F) (hc : QuadraticCarrier C.q) : Nonempty (Ca
   obtain ⟨ℓ,A,Q,B,hl,hB,_,_,hq⟩ := hc
   have hs := surjective_bit ℓ hl
   obtain ⟨b,hb⟩ := hs (1-A)
-  letI : Fintype ℓ.ker := Fintype.ofFinite _
+  let : Fintype ℓ.ker := Fintype.ofFinite _
   let R (x : ℓ.ker) := Q (b+x.val)
   have hi : ℓ.ker.index = 2 := by
     rw [AddSubgroup.index_ker,AddMonoidHom.range_eq_top.mpr hs,AddSubgroup.card_top,
@@ -147,12 +147,12 @@ private theorem medium_impossible (C : Carrier F)
       else ((support C).filter (fun a => w a.val%2=0)).card ≤ 576 := by
     generalize hm : (support C).card = m at he
     rcases hs with h|h|h <;> rw [h] at he <;> norm_num at he
-    · rw [if_neg (by dsimp [s]; omega),if_neg (by dsimp [s]; omega)]
+    · rw [ite_eq_right (by dsimp [s]; omega),ite_eq_right (by dsimp [s]; omega)]
       omega
-    · rw [if_neg (by dsimp [s]; omega),if_pos (by dsimp [s]; omega)]
+    · rw [ite_eq_right (by dsimp [s]; omega),ite_eq_left (by dsimp [s]; omega)]
       have h := Finset.card_filter_le (s := support C) (p := fun a => w a.val%2=0)
       omega
-    · rw [if_pos (by dsimp [s]; omega)]
+    · rw [ite_eq_left (by dsimp [s]; omega)]
       have h := Finset.card_filter_le (s := support C) (p := fun a => w a.val%2=0)
       omega
   have hn : WalshNorm.rawNorm (G C) ≤ 98304+4*s := by
@@ -191,7 +191,7 @@ private theorem large_impossible (C : Carrier F)
     have h := B.ker.card_mul_index
     rw [hidx,Nat.card_eq_fintype_card (α:=C.H),C.hcard] at h
     omega
-  letI : Fintype B.ker := Fintype.ofFinite _
+  let : Fintype B.ker := Fintype.ofFinite _
   let A : IndexedFlat B.ker :=
     ⟨encode (C.b+C.incl a),fun x => encode (C.incl x.val),
       by simp only [AddSubgroup.coe_zero,map_zero]; exact encode_zero,
@@ -221,9 +221,9 @@ private theorem large_impossible (C : Carrier F)
       have ho := (ZMod.intCast_eq_intCast_iff' _ 1 2).mp h
       have hp := hpos i hi
       change 0 ≤ walsh F I.val at hp
-      rw [if_pos he]
+      rw [ite_eq_left he]
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       exact hpos i hi
   have h := RecoveryCandidate.dominated_flat_small A F h0 hpar hcap hdom
   rw [← Nat.card_eq_fintype_card,hc] at h

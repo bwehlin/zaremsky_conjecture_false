@@ -16,11 +16,11 @@ theorem Law.no_good_six (L : Law) (S : Finset Col) (hS : S.card=6)
     rw [Fintype.card_subtype_compl]
     change Fintype.card Col - Fintype.card C = 9
     rw [Fintype.card_fin,hC]
-  haveI : Nonempty C := Fintype.card_pos_iff.mp (by omega)
+  have : Nonempty C := Fintype.card_pos_iff.mp (by omega)
   let a : C := Classical.arbitrary C
   have hex (i : C) : ∃ j : C, (i:Col)≠(j:Col) := by
     have hh : 1<Fintype.card C := by omega
-    haveI : Nontrivial C := Fintype.one_lt_card_iff_nontrivial.mp hh
+    have : Nontrivial C := Fintype.one_lt_card_iff_nontrivial.mp hh
     obtain ⟨j,h⟩ := exists_ne i
     exact ⟨j,fun e => h (Subtype.ext e.symm)⟩
   have H (i : C) : ∃! r, L.singleton r i := by
@@ -84,16 +84,16 @@ theorem Law.no_good_six (L : Law) (S : Finset Col) (hS : S.card=6)
     have he (i : C) : L.y (g i) a = 1-2*(if i=a then (1:Int) else 0) := by
       by_cases hi : i=a
       · subst i
-        rw [(hg a).1,if_pos rfl]; decide
-      · rw [if_neg hi,(hg i).2 a (fun e => hi (Subtype.ext e.symm))]; decide
+        rw [(hg a).1,ite_eq_left rfl]; decide
+      · rw [ite_eq_right hi,(hg i).2 a (fun e => hi (Subtype.ext e.symm))]; decide
     simp_rw [he]
     simp only [Finset.sum_sub_distrib,←Finset.mul_sum,Finset.sum_const,Finset.card_univ,
-      nsmul_eq_mul,hC,mul_one,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+      nsmul_eq_mul,hC,mul_one,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
     have hh : (∑ i : C, if i=a then (1:Int) else 0)=1 := by
       rw [Finset.sum_eq_single a]
-      · exact if_pos rfl
+      · exact ite_eq_left rfl
       · intro i _ hi
-        exact if_neg hi
+        exact ite_eq_right hi
       · simp
     norm_num [hh]
   have hzero : (∑ r ∈ E, L.y r a)=0 := by
@@ -196,10 +196,10 @@ theorem Law.no_good_six (L : Law) (S : Finset Col) (hS : S.card=6)
     · subst k
       have he (r : Row) : L.y r (eU j)*L.y r (eU j)=1 := by
         rcases L.sign r (eU j) with h|h <;> simp [h]
-      simp only [he,Finset.sum_const,nsmul_eq_mul,mul_one,hPn.1,hPn.2,sub_self,if_true]
+      simp only [he,Finset.sum_const,nsmul_eq_mul,mul_one,hPn.1,hPn.2,sub_self,ite_true]
     · have he := hgram (eU j) (eU k) (fun e => hj (eU.injective e))
       have hh := hdiff (fun r => L.y r (eU j)*L.y r (eU k))
-      rw [if_neg hj]
+      rw [ite_eq_right hj]
       simp only [mul_assoc] at he
       omega
 

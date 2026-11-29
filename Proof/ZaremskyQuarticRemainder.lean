@@ -53,7 +53,7 @@ theorem positive (C : Carrier F) (hpos : ∀ a ∈ labels, 0 ≤ walsh F a) :
   by_cases hx : x ∈ points (flat C)
   · obtain ⟨p,_,hp⟩ := Finset.mem_map.mp hx
     change point (flat C) p = x at hp
-    rw [if_pos hx,← hp,P_at]
+    rw [ite_eq_left hx,← hp,P_at]
     have h := C.hmask p
     rw [← point_eq] at h
     have hh : C.q p = 0 ∨ C.q p=1 := by
@@ -67,7 +67,7 @@ theorem positive (C : Carrier F) (hpos : ∀ a ∈ labels, 0 ≤ walsh F a) :
         (ZMod.intCast_eq_intCast_iff' _ 1 2).mp (h.trans hq)
       rw [hq,show phase 1= -1 by decide]
       omega
-  · rw [if_neg hx,P_off C x hx]
+  · rw [ite_eq_right hx,P_off C x hx]
     have h := hpos a ha
     change 0 ≤ 4096*(walsh F a-2*0)- -65536*0
     omega
@@ -80,7 +80,7 @@ theorem norm (C : Carrier F) (h0 : F FlatRemoval.origin=6)
     by_cases h : a ∈ points (flat C)
     · obtain ⟨p,_,hp⟩ := Finset.mem_map.mp h
       change point (flat C) p = a at hp
-      rw [if_pos h,← hp,P_at]
+      rw [ite_eq_left h,← hp,P_at]
       unfold phase
       split <;> decide
     · simp [P_off C a h,h]
@@ -119,16 +119,16 @@ theorem J_bound (C : Carrier F) (a : Label) :
   have h := walsh_square C a
   have hp := bias_pos C
   by_cases ha : a ∈ support C
-  · rw [if_pos ha] at h
+  · rw [ite_eq_left ha] at h
     have he : (walsh (P C) a.val - QuarticSpectrum.bias C)*(walsh (P C) a.val+QuarticSpectrum.bias C)=0 := by
       linear_combination h
     rcases mul_eq_zero.mp he with h|h <;> unfold J <;> omega
-  · rw [if_neg ha] at h
+  · rw [ite_eq_right ha] at h
     simp [J,eq_zero_of_pow_eq_zero h,hp.le]
 
 theorem J_off (C : Carrier F) (a : Label) (ha : a ∉ support C) : J C a.val = 0 := by
   have h := walsh_square C a
-  rw [if_neg ha] at h
+  rw [ite_eq_right ha] at h
   simp [J,eq_zero_of_pow_eq_zero h]
 
 #print axioms positive

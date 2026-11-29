@@ -85,7 +85,7 @@ theorem vertex_mem (v : V) (h : K.face {v}) {s : Finset V} (hv : v ∈ s) :
     (∑ w : V, (if w=v then 1 else 0 : ℝ))=1 ∧ ∀ w, w ∉ s → (if w=v then 1 else 0 : ℝ)=0
   refine ⟨fun w => by split <;> norm_num,by simp,?_⟩
   intro w hw
-  exact if_neg (fun (he : w=v) => hw (he.symm ▸ hv))
+  exact ite_eq_right (fun (he : w=v) => hw (he.symm ▸ hv))
 
 def barycenter {I : Type} (s : Finset I) (x : I → V → ℝ) : V → ℝ :=
   fun v => (∑ u ∈ s, x u v) / s.card

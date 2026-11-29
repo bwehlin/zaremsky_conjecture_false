@@ -84,12 +84,12 @@ theorem hyperplane_removal (f : Word → Int) (hf : f origin = 6)
     (by simp [hyperBaseline, spike, Ne.symm ht0]) hp
     (fun a _ => by
       by_cases ha : a = origin <;> by_cases hb : a = t <;> cases b <;>
-        simp only [hyperBaseline, spike, ha, hb, ht0, Ne.symm ht0, if_true, if_false, sgn] <;> decide)
+        simp only [hyperBaseline, spike, ha, hb, ht0, Ne.symm ht0, ite_true, ite_false, sgn] <;> decide)
     (fun a ha => by rw [hyperBaseline_walsh t ht b a ha]; exact hd a ha)
   intro a ha
   specialize h a ha
   rw [hyperBaseline_walsh t ht b a ha] at h
-  by_cases hb : dot a t = b <;> simp only [hb, if_true, if_false] at h ⊢ <;> omega
+  by_cases hb : dot a t = b <;> simp only [hb, ite_true, ite_false] at h ⊢ <;> omega
 
 /-- A mass-two atom itself is a removable flat. If a candidate has
 such an atom, its full spectrum is quarter-integral, before imposing
@@ -122,9 +122,9 @@ theorem heavy_atom_quarter (f : Word → Int)
   rw [hbase a ha] at h
   by_cases he : a = t
   · subst a
-    simp only [if_true, eq_self] at h
+    simp only [ite_true, eq_self] at h
     omega
-  · simp only [he, if_false, Int.sub_zero] at h
+  · simp only [he, ite_false, Int.sub_zero] at h
     exact h
 
 #print axioms heavy_atom_quarter

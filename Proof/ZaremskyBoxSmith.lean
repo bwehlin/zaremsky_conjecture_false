@@ -20,16 +20,14 @@ abbrev Move := Label × (Q → Bool)
 
 noncomputable instance : Fintype Label := by
   classical
-  exact Fintype.subtype labels.toFinset (fun a => by change a ∈ labels.toFinset ↔ a ∈ labels; simp)
+  exact Fintype.subtype labels.toFinset (fun a => by simp)
 noncomputable instance : Fintype I := by
   classical
   exact Fintype.subtype (labels.filter interval).toFinset (fun a => by
-    change a ∈ (labels.filter interval).toFinset ↔ a ∈ labels ∧ interval a = true
     simp)
 noncomputable instance : Fintype Q := by
   classical
   exact Fintype.subtype (labels.filter negative).toFinset (fun a => by
-    change a ∈ (labels.filter negative).toFinset ↔ a ∈ labels ∧ negative a = true
     simp)
 
 private theorem extent_nonneg (x : I) : 0 ≤ w x.val :=
@@ -43,7 +41,7 @@ noncomputable def profile (p : Vertex) : BoxPoint where
   tag x := if h : x ∈ labels ∧ negative x = true then p.2.2 ⟨x,h⟩ else false
   bounded := by
     intro x hx hi
-    rw [dif_pos ⟨hx, hi⟩]
+    rw [dite_eq_left ⟨hx, hi⟩]
     have h := (p.1 ⟨x,hx,hi⟩).isLt
     constructor
     · exact Int.natCast_nonneg _
@@ -96,7 +94,7 @@ private theorem refFin_cast (x : I) (b : Bool) (p : Fin (Extent x+1)) :
   cases b
   · rfl
   · have h : p.val ≤ Extent x := by omega
-    simp only [refFin, reflect, if_true, Int.natCast_sub h, extent_cast]
+    simp only [refFin, reflect, ite_true, Int.natCast_sub h, extent_cast]
 
 private theorem refFin_chain (x : I) (a b : Bool) (p : Fin (Extent x+1)) :
     refFin x (xor a b) p = refFin x a (refFin x b p) := by
@@ -213,11 +211,11 @@ theorem doubled_move (p q : Vertex) (g : Move) :
   apply List.map_congr_left
   intro x hx
   by_cases hi : interval x = true
-  · simp only [rawCost₂, hi, if_true, dot_zero, reflect_false]
+  · simp only [rawCost₂, hi, ite_true, dot_zero, reflect_false]
     exact congrArg (fun v : Int => 2 * Δ ((profile p).pos x) v)
       (moved_pos g q (⟨x,hx,hi⟩ : I))
   · by_cases hn : negative x = true
-    · simp only [rawCost₂, hi, hn, Bool.false_eq_true, if_false, if_true, dot_zero, Bool.xor_false]
+    · simp only [rawCost₂, hi, hn, Bool.false_eq_true, ite_false, ite_true, dot_zero, Bool.xor_false]
       rw [moved_tag g q (⟨x,hx,hn⟩ : Q), Bool.xor_comm (dot g.1.val x)]
     · simp [rawCost₂, hi, hn]
 
@@ -238,11 +236,11 @@ theorem doubled_isometry (p q : Vertex) (g : Move) :
   apply List.map_congr_left
   intro x hx
   by_cases hi : interval x = true
-  · simp only [rawCost₂, hi, if_true, dot_zero, reflect_false]
+  · simp only [rawCost₂, hi, ite_true, dot_zero, reflect_false]
     let k : I := ⟨x,hx,hi⟩
     rw [moved_pos g p k, moved_pos g q k, delta_reflect]
   · by_cases hn : negative x = true
-    · simp only [rawCost₂, hi, hn, Bool.false_eq_true, if_false, if_true, dot_zero, Bool.xor_false]
+    · simp only [rawCost₂, hi, hn, Bool.false_eq_true, ite_false, ite_true, dot_zero, Bool.xor_false]
       let k : Q := ⟨x,hx,hn⟩
       rw [moved_first g p k, moved_first g q k, moved_tag g p k, moved_tag g q k, square_shift]
     · simp [rawCost₂, hi, hn]
@@ -284,7 +282,7 @@ theorem relative_adj_iff (p q : Vertex) :
             rw [moved_first m q k, first_eq q k]
             change xor (xor (!(first p x)) (q.2.1 k)) (q.2.1 k) = !(first p x)
             rw [Bool.xor_assoc, Bool.xor_self, Bool.xor_false]
-          simp only [rawCost₂, cost₂, hi, hn, Bool.false_eq_true, if_false, if_true, hfirst]
+          simp only [rawCost₂, cost₂, hi, hn, Bool.false_eq_true, ite_false, ite_true, hfirst]
           exact square_attains_by_flip _ _ _
         · simp [rawCost₂, cost₂, hi, hn]
     rw [← he]
@@ -349,9 +347,9 @@ private theorem lift_admissible (p : BoxPoint) (b : Q → Bool) (hp : admissible
     apply List.map_congr_left
     intro x hx
     by_cases hi : interval x = true
-    · simp only [cost₂, hi, if_true, lift_pos p b (⟨x,hx,hi⟩ : I)]
+    · simp only [cost₂, hi, ite_true, lift_pos p b (⟨x,hx,hi⟩ : I)]
     · by_cases hn : negative x = true
-      · simp only [cost₂, hi, hn, Bool.false_eq_true, if_false, if_true, lift_tag p b (⟨x,hx,hn⟩ : Q)]
+      · simp only [cost₂, hi, hn, Bool.false_eq_true, ite_false, ite_true, lift_tag p b (⟨x,hx,hn⟩ : Q)]
       · simp [cost₂, hi, hn]
   rw [he]
   exact hp g hg
@@ -417,7 +415,8 @@ def width : Axis → Int
   | Sum.inr _ => 1
 
 private theorem clipBit_val (a : Int) : ((clipBit a).toNat : Int) = clamp 0 1 a := by
-  by_cases h : 1 ≤ a <;> (simp [clipBit, h, clamp]; try omega)
+  by_cases h : 1 ≤ a <;> simp [clipBit, h, clamp]
+  omega
 
 theorem lattice_clip_coordinates (a : Lattice) (i : Axis) :
     latticePoint (clip a) i = clamp 0 (width i) (a i) := by
@@ -625,7 +624,7 @@ noncomputable def imageC {V W : Type} (f : V → W) (a : Finset V) : Finset W :=
 
 private theorem imageC_mem {V W : Type} (f : V → W) (s : Finset V) (b : W) :
     b ∈ imageC f s ↔ ∃ a ∈ s, f a = b := by
-  letI : DecidableEq W := Classical.decEq W
+  let : DecidableEq W := Classical.decEq W
   exact Finset.mem_image
 
 private theorem imageC_subset {V W : Type} (f : V → W) {s t : Finset V}

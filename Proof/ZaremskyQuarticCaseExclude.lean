@@ -125,9 +125,9 @@ theorem candidate_hyperplane (f : Word → Int)
     omega
 
   obtain ⟨b,H,J,hJ,hz,hC,hMax⟩ := QuarticCoordinates.maximal_complement_small g hg hZ hh
-  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
-  letI : Fintype H := Fintype.ofFinite _
-  letI : Fintype J := Fintype.ofFinite _
+  let : Fact (Nat.Prime 2) := ⟨by decide⟩
+  let : Fintype H := Fintype.ofFinite _
+  let : Fintype J := Fintype.ofFinite _
   let e := H.prodEquivOfIsCompl J hJ
   have hz' (x : H) : g (b+e (x,0))=0 := by
     rw [Submodule.coe_prodEquivOfIsCompl']

@@ -85,11 +85,11 @@ theorem pair_weight (i j : I) (h : i≠j) : weight (pair i j)=2 := by
     simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_insert,Finset.mem_singleton]
     by_cases h₁ : k=i
     · subst k
-      simp [pair,e,Pi.single_apply,h,Ne.symm h]
+      simp [pair,e,h]
     by_cases h₂ : k=j
     · subst k
-      simp [pair,e,Pi.single_apply,h₁,h]
-    simp [pair,e,Pi.single_apply,h₁,h₂]
+      simp [pair,e,h₁]
+    simp [pair,e,h₁,h₂]
   change (Finset.univ.filter _).card=2
   rw [he,Finset.card_pair h]
 
@@ -143,7 +143,7 @@ theorem span_pairs [Nonempty I] (H : Submodule Bit (I→Bit))
       let S := Finset.univ.filter (fun x=>(f+u) x=1)
       have hiT : i∈T := by simp [T,hi]
       have hiS : i∉S := by
-        simp [S,u,pair,e,Pi.single_apply,hi,hij,Ne.symm hij,show (1:Bit)+1=0 by decide]
+        simp [S,u,pair,e,Pi.single_apply,hi,hij,show (1:Bit)+1=0 by decide]
       have hST : S⊆T := by
         intro x hx
         by_cases h₁ : x=i

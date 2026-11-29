@@ -11,7 +11,7 @@ abbrev Label := {w : Word // w ∈ labels}
 
 noncomputable instance : Fintype Label := by
   classical
-  exact Fintype.subtype labels.toFinset (fun a => by change a ∈ labels.toFinset ↔ a ∈ labels; simp)
+  exact Fintype.subtype labels.toFinset (fun a => by simp)
 
 private theorem words_nodup (n : Nat) : (words n).Nodup := by
   induction n with
@@ -120,7 +120,7 @@ theorem mass_one_halves_quarter (f : Word → Int)
     exact henergy
   have h := HalfPairs.paired_quarter e (xorLabel_invol u) huf v hv c hc hU hm hE ⟨a,ha⟩
   change (smallHalf f t b a) % 4096 = 0 at h
-  rwa [smallHalf, if_neg hcut] at h
+  rwa [smallHalf, ite_eq_right hcut] at h
 
 /-- No local classification or flat assumption remains: an integral
 PSD kernel of diagonal four with the specified bent parity has its

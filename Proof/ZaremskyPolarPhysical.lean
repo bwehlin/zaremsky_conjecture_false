@@ -112,9 +112,9 @@ theorem physical_gen (i j : Index) : physicalBit (gen i) j=if j=i then 0 else 1 
       have H : (∑ j : Fin 14, (if j=i then 0 else 1 : Bit))=1 := by
         rw [← Finset.sum_erase_add Finset.univ _ (Finset.mem_univ i)]
         have h (j : Fin 14) (hj : j∈Finset.univ.erase i) : (if j=i then 0 else 1 : Bit)=1 :=
-          if_neg (Finset.mem_erase.mp hj).1
+          ite_eq_right (Finset.mem_erase.mp hj).1
         rw [Finset.sum_congr rfl h]
-        simp only [if_true,add_zero,Finset.sum_const,nsmul_eq_mul,mul_one,
+        simp only [ite_true,add_zero,Finset.sum_const,nsmul_eq_mul,mul_one,
           Finset.card_erase_of_mem (Finset.mem_univ _),Finset.card_univ,Fintype.card_fin]
         decide
       simpa [physicalBit,gen] using H
@@ -133,9 +133,9 @@ theorem pairing_gen (a : V) (i : Index) :
       ∑ j ∈ Finset.univ.erase i, physicalBit a j := by
     have h₀ := Finset.sum_erase_add Finset.univ (fun j : Index => if j=i then 0 else physicalBit a j)
       (Finset.mem_univ i)
-    simp only [if_true,add_zero] at h₀
+    simp only [ite_true,add_zero] at h₀
     rw [← h₀]
-    exact Finset.sum_congr rfl (fun j hj => if_neg (Finset.mem_erase.mp hj).1)
+    exact Finset.sum_congr rfl (fun j hj => ite_eq_right (Finset.mem_erase.mp hj).1)
   rw [he]
   have hh (x y : Bit) : x+y=0 → x=y := by revert x y; decide
   exact hh _ _ h
@@ -201,7 +201,7 @@ theorem nu_mass (F : Word → Int) (h₀ : F FlatRemoval.origin=6) : (∑ x : V,
     rw [encode_zero,FlatRemoval.chi_origin]
     norm_num
   unfold WeightedBent.transform at h
-  simp only [hH,mul_one,encode_zero,h₀,Int.reduceNatCast] at h
+  simp only [hH,mul_one,encode_zero,h₀] at h
   exact_mod_cast h
 
 theorem nu_moment (F : Word → Int)
@@ -249,7 +249,7 @@ theorem kernel_bound (F : Word → Int)
   rw [Int.cast_abs]
   by_cases h : edge x y
   · have he : weight (x+y)=14 := h
-    rw [if_pos h]
+    rw [ite_eq_left h]
     norm_num [he] at hQ ⊢
     exact hQ
   · have he : weight (x+y)≤12 := by
@@ -258,7 +258,7 @@ theorem kernel_bound (F : Word → Int)
     have he' : (weight (x+y):ℚ) ≤12 := by exact_mod_cast he
     have h6 : (0:ℚ)≤6-(weight (x+y):ℚ)/2 := by linarith only [he']
     rw [abs_of_nonneg h6] at hQ
-    rw [if_neg h,add_zero]
+    rw [ite_eq_right h,add_zero]
     linarith
 
 
@@ -272,8 +272,8 @@ theorem original_base_bound (F : Word → Int)
     (nu_nonneg F hpos) (nu_mass F h0) edge_sym edge_triangle_free (nu_moment F hpar hcap)
   intro x y
   by_cases h : edge x y
-  · simpa only [if_pos h] using kernel_bound F hcap x y
-  · simpa only [if_neg h] using kernel_bound F hcap x y
+  · simpa only [ite_eq_left h] using kernel_bound F hcap x y
+  · simpa only [ite_eq_right h] using kernel_bound F hcap x y
 
 #print axioms original_base_bound
 end

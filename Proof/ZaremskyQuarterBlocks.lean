@@ -136,10 +136,10 @@ theorem Law.mean_gram (L : Law) (hF : L.FifthBound) (v : Vec) (i : Col) :
     intro j _
     by_cases h : L.same k j
     · have he := L.same_symm h
-      rw [if_pos h,if_pos he,L.block_eq hF h]
+      rw [ite_eq_left h,ite_eq_left he,L.block_eq hF h]
       ring
     · have he : ¬ L.same j k := h ∘ (fun hs => L.same_symm hs)
-      rw [if_neg h,if_neg he,mul_zero,zero_mul]
+      rw [ite_eq_right h,ite_eq_right he,mul_zero,zero_mul]
   have hr : L.mean (L.gram v) i=∑ k,L.mean (L.entry k) i*v k := by
     unfold mean
     simp only [L.gram_apply,div_eq_mul_inv,Finset.sum_mul]

@@ -68,7 +68,7 @@ private theorem diff_parity (G : Word → Int) (hpar : ∀ a ∈ labels, G a % 2
     congr 1
     unfold z
     omega
-  cases b <;> simp only [sgn,if_true,if_false,Bool.false_eq_true,one_mul,neg_one_mul] <;> omega
+  cases b <;> simp only [sgn,ite_true,ite_false,Bool.false_eq_true,one_mul,neg_one_mul] <;> omega
 
 theorem impossible (G L J : Word → Int) (s : Int) (H : Finset Label)
     (hs : 0 < s ∧ s ≤ 4096) (hHcard : H.card ≤ 4096)
@@ -92,12 +92,14 @@ theorem impossible (G L J : Word → Int) (s : Int) (H : Finset Label)
     · have h' : P = fun x => L x - L (xorWord x t.val) := by funext x; simp [P,sgn]
       rw [h',walsh_translate_sub _ _ _ t.property hx]
       unfold χ
-      cases ht : dot x t.val <;> (simp [sgn,ht]; try omega)
+      cases ht : dot x t.val <;> simp [sgn]
+      omega
     · have h' : P = fun x => L x + L (xorWord x t.val) := by
         funext x; simp [P,sgn,sub_eq_add_neg]
       rw [h',walsh_translate_add _ _ _ t.property hx]
       unfold χ
-      cases ht : dot x t.val <;> (simp [sgn,ht]; try omega)
+      cases ht : dot x t.val <;> simp [sgn]
+      omega
   have hP0 : P FlatRemoval.origin = s := by
     have hz : xorWord FlatRemoval.origin t.val = t.val :=
       xor_zero_left _ 14 (mem_words_length t.property)

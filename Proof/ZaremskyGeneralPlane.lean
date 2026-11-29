@@ -110,10 +110,10 @@ theorem supported_impossible {n : Nat} (hn : 3≤n) (q : W×(Bit×Bit)→Bit)
     obtain ⟨y,hy⟩ := hB (fun i => 1-s i)
     have hOneA (z : W) (hz : q (z,(1,0))=1) : ℓ z=ℓ x :=
       product_const_on A p ℓ hKA z x ((hp z).symm.trans hz)
-        (by rw [PureTop.product_indicator,if_pos hx])
+        (by rw [PureTop.product_indicator,ite_eq_left hx])
     have hOneB (z : W) (hz : q (z,(0,1))=1) : ℓ z=ℓ y :=
       product_const_on B s ℓ hKB z y ((hs z).symm.trans hz)
-        (by rw [PureTop.product_indicator,if_pos hy])
+        (by rw [PureTop.product_indicator,ite_eq_left hy])
     let γ (u : Bit×Bit) : Bit := if u=(1,0) then ℓ x else if u=(0,1) then ℓ y else a
     have hg (u : Bit×Bit) (hu : u≠0) (z : W) (hz : q (z,u)=1) : ℓ z=γ u := by
       have hCases : ∀ u : Bit×Bit,u=0 ∨ u=(1,0) ∨ u=(0,1) ∨ u=(1,1) := by decide
@@ -256,7 +256,7 @@ theorem glue {r : Nat} (hr : 3≤r) (q : W×(Bit×Bit)→Bit)
     · rw [hp x,PureTop.product_indicator]
       simp [show (0:Bit)≠1 by decide,p₀]
     · rw [hR]
-      simp only [show (1:Bit)≠0 by decide,if_false,true_and,map_add,ha,hb]
+      simp only [show (1:Bit)≠0 by decide,ite_false,true_and,map_add,ha,hb]
       have H (a b c : Cube r) : a+(b-c)=b ↔ a=c := by
         rw [←add_sub_assoc,sub_eq_iff_eq_add,add_comm b c,add_left_inj]
       simp only [H]

@@ -47,7 +47,7 @@ private theorem all_arg_zero : argument (Finset.univ:Finset Index)=0 := by
   funext j
   have H := physical_arg (Finset.univ:Finset Index) (some j)
   rw [Finset.card_univ,show Fintype.card Index=15 by decide,
-    if_pos (Finset.mem_univ _),show ((15:Nat):Bit)+1=0 by decide] at H
+    ite_eq_left (Finset.mem_univ _),show ((15:Nat):Bit)+1=0 by decide] at H
   exact H
 
 theorem moment (F : Word→Int) (hpos : ∀ a∈labels,0≤walsh F a)

@@ -37,12 +37,12 @@ theorem Law.entry_diag (L : Law) (i : Col) : L.entry i i=5 := by
   have hs (r : Row) : L.qrow r i*L.qrow r i=1 := by
     rcases L.sign r i with h|h <;> simp [qrow,h]
   simp only [entry,hs,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,
-    mul_one,if_pos rfl]
+    mul_one]
   norm_num
 
 theorem Law.entry_pair (L : Law) (i j : Col) (hij : i≠j) :
     L.entry i j = (↑(∑ r,L.y r i*L.y r j) : ℚ)/4 := by
-  simp only [entry,hij,if_false,sub_zero,Int.cast_sum,Int.cast_mul,qrow]
+  simp only [entry,hij,ite_false,sub_zero,Int.cast_sum,Int.cast_mul,qrow]
 
 def Law.negRows (L : Law) (i : Col) : Finset Row := Finset.univ.filter (fun r => L.y r i= -1)
 
@@ -75,7 +75,7 @@ private theorem Law.conditional_entry (L : Law) (i j k : Col) (hij : i≠j) (hik
   have he' := Finset.sum_congr (s₁:=Finset.univ) rfl (fun r _ => he r)
   simp only [Finset.sum_sub_distrib,htr,sub_zero,←Finset.mul_sum,←Finset.sum_filter] at he'
   change (∑ r,L.qrow r j*L.qrow r k)=2*(∑ r ∈ L.negRows i,L.qrow r j*L.qrow r k) at he'
-  simp only [entry,hjk,if_false,sub_zero]
+  simp only [entry,hjk,ite_false,sub_zero]
   linarith only [he']
 
 theorem Law.conditional_apply (L : Law) (i j : Col) (v : Vec) (hi : v i=0) (hj : j≠i) :

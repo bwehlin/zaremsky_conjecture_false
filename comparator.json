@@ -1,0 +1,6 @@
+{
+  "challenge_module": "ZaremskyChallenge",
+  "solution_module": "Zaremsky",
+  "theorem_names": ["Zaremsky.VRComplex_counterexample"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

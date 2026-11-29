@@ -32,7 +32,7 @@ private theorem occ_nonempty (M : Model G R) : (occupied M.v).Nonempty := by
   have H (x : G) : x=0 := by
     have h := hS (show x∈(⊤:Submodule Bit G) from trivial)
     simpa using h
-  letI : Subsingleton G := ⟨fun x y=>(H x).trans (H y).symm⟩
+  let : Subsingleton G := ⟨fun x y=>(H x).trans (H y).symm⟩
   have hC : Fintype.card G≤1 := Fintype.card_le_one_iff_subsingleton.mpr inferInstance
   have hh := M.countG
   omega
@@ -187,7 +187,7 @@ private theorem not_fourteen (M : Model G R) (hm : (occupied M.v).card=14) : Fal
     ext x
     have he : x∈T ↔ x=t := by simp [ht]
     by_cases hx : x=0
-    · subst x; simp [O,occupied,ht0,Ne.symm ht0]
+    · subst x; simp [O,occupied,Ne.symm ht0]
     have hh : x∈O ↔ x∉T := by simp [O,T,missed,hx]
     rw [hh,he]
     simp [hx]

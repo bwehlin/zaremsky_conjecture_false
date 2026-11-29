@@ -73,8 +73,8 @@ theorem step {r : Nat} (hr : 4≤r) (prev : ClassifyDegree.{u} r) : ClassifyDegr
     have H := Nat.mul_le_mul_right (Fintype.card T) (Nat.one_le_pow r 2 (by decide))
     omega
   obtain ⟨b,H,J,hHJ,hZ,hC,hMax⟩ := GeneralMaskCoordinates.maximal_complement_small r hr g hg hz hsize
-  letI : Fintype H := Fintype.ofFinite _
-  letI : Fintype J := Fintype.ofFinite _
+  let : Fintype H := Fintype.ofFinite _
+  let : Fintype J := Fintype.ofFinite _
   let E := H.prodEquivOfIsCompl J hHJ
   have hbase (x : H) : g (b+E (x,0))=0 := by
     rw [Submodule.coe_prodEquivOfIsCompl']

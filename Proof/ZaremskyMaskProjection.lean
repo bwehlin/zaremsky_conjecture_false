@@ -55,7 +55,7 @@ theorem pair_lift (r : A×Bit→Bit) (t : A) :
   have hLive (x : A) (hx : q x=1) : r (x,f x)=1 := by
     have hbit : ∀ a b : Bit,a+b=1 → (a=1 ∨ b=1) := by decide
     rcases hbit _ _ hx with h|h
-    · rw [show f x=0 from if_pos h]; exact h
+    · rw [show f x=0 from ite_eq_left h]; exact h
     · by_cases h' : r (x,0)=1
       · simp [f,h']
       · simp [f,h',h]
@@ -131,7 +131,7 @@ theorem along (r : A→Bit) (hr : Orthogonal 3 r) (t a : A) (ht : t≠0)
     (ha : r a=1) (hPair : r (a+t)=1) : Nonempty (Step r t) := by
   classical
   let W := directions r a
-  letI : Fintype W := Fintype.ofFinite W
+  let : Fintype W := Fintype.ofFinite W
   let R : W→Bit := fun x=>r (a+x.val)
   have hR : Orthogonal 3 R :=
     restrict 3 r hr a W.subtype Subtype.val_injective (span_support r a)
@@ -144,7 +144,7 @@ theorem along (r : A→Bit) (hr : Orthogonal 3 r) (t a : A) (ht : t≠0)
   have hd : d≠0 := fun h=>ht (congrArg Subtype.val h)
   obtain ⟨l,hl⟩ := ShortTrade.sep hd
   let B := LinearMap.ker l
-  letI : Fintype B := Fintype.ofFinite B
+  let : Fintype B := Fintype.ofFinite B
   let e := split l d hl
   let p : B×Bit→Bit := R ∘ e
   have hp : Orthogonal 3 p := by

@@ -77,8 +77,8 @@ theorem exact_square_lower (F : Word → Int) (c : Bit) (L : V →+ Bit)
   QuadraticEnergy.square_lower pairing (p c L) (e c) (coeff F) ambient (e_sq c)
     (p_sq c L) (p_add c L) pairing_sym pairing_mul (fun x => by
       by_cases hx : x=0
-      · simpa only [if_pos hx] using pairing_orthogonal x
-      · simpa only [if_neg hx] using pairing_orthogonal x)
+      · simpa only [ite_eq_left hx] using pairing_orthogonal x
+      · simpa only [ite_eq_right hx] using pairing_orthogonal x)
     CubicNormalForm.binary_add_self (odd_square F c L hpar)
 
 #print axioms exact_square_lower

@@ -56,7 +56,7 @@ theorem enlarge (f : W × (Bit × Bit) → Bit) (hz : ∀ x : W, f (x,0) = 0)
   have htwo (x : Bit) : x + x = 0 := by revert x; decide
   let σ : Bit →+ W :=
     { toFun := fun b => if b = 0 then 0 else a
-      map_zero' := if_pos rfl
+      map_zero' := ite_eq_left rfl
       map_add' := by
         intro i j
         rcases hb i with hi | hi <;> rcases hb j with hj | hj <;>
@@ -64,7 +64,7 @@ theorem enlarge (f : W × (Bit × Bit) → Bit) (hz : ∀ x : W, f (x,0) = 0)
   have hσ (b : Bit) : ℓ (σ b) = b := by
     rcases hb b with rfl | rfl
     · simp
-    · simpa only [σ,AddMonoidHom.coe_mk,ZeroHom.coe_mk,if_neg (show (1:Bit) ≠ 0 by decide)] using ha
+    · simpa only [σ,AddMonoidHom.coe_mk,ZeroHom.coe_mk,ite_eq_right (show (1:Bit) ≠ 0 by decide)] using ha
   let K : (ℓ.ker × (Bit × Bit)) →+ (W × (Bit × Bit)) :=
     { toFun := fun v => (v.1.val + σ (L v.2), v.2)
       map_zero' := by simp

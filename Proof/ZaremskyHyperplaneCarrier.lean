@@ -36,8 +36,8 @@ theorem candidate_carrier (F : Word → Int)
   · exact Or.inl h
   obtain ⟨g,b,H,J,hHJ,hdeg,hg,hzero,hJ,hlo,hhi⟩ := h
   right
-  letI : Fintype H := Fintype.ofFinite _
-  letI : Fintype J := Fintype.ofFinite _
+  let : Fintype H := Fintype.ofFinite _
+  let : Fintype J := Fintype.ofFinite _
   let E := H.prodEquivOfIsCompl J hHJ
   have hJ' : Fintype.card J = 2 := by rwa [← Nat.card_eq_fintype_card]
   obtain ⟨j,hj⟩ := exists_nonzero hJ'
@@ -71,7 +71,7 @@ theorem candidate_carrier (F : Word → Int)
         rw [Submodule.coe_prodEquivOfIsCompl']
         simpa using hzero x
       simp [weight,H,Ne.symm hj,show (0:Bit) ≠ 1 by decide]
-    · rw [hy,if_pos rfl]
+    · rw [hy,ite_eq_left rfl]
       have HH (x : H) : q' (x,j)=q x := by
         change g (b+E (x,j))=g (b'+x.val)
         rw [Submodule.coe_prodEquivOfIsCompl']
@@ -80,7 +80,7 @@ theorem candidate_carrier (F : Word → Int)
       exact congrArg weight (funext HH)
   have hwq : weight q = weight g := by
     rw [← hW,SliceSurplus.weight_sum]
-    simp only [htable,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    simp only [htable,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
   have hq1 : ∃ x : H, q x = 1 := by
     have hq' : 0 < weight q := by rw [hwq]; omega
     obtain ⟨x,hx⟩ := Finset.card_pos.mp hq'

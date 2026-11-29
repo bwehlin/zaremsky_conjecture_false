@@ -56,7 +56,7 @@ theorem interpolate (q : W×(Bit×Bit) → Bit) (hzero : ∀ x, q (x,0)=0)
   refine ⟨u,v,fun x s t => ?_⟩
   have hb (a : Bit) : a=0 ∨ a=1 := by revert a; decide
   rcases hb s with rfl|rfl <;> rcases hb t with rfl|rfl <;>
-    simp only [show (1:Bit)≠0 by decide,if_pos rfl,if_true,if_false,zero_mul,one_mul,zero_add,add_zero]
+    simp only [show (1:Bit)≠0 by decide,ite_true,ite_false,zero_mul,one_mul,zero_add,add_zero]
   · exact hzero x
   · exact hB x
   · exact hA x
@@ -210,14 +210,14 @@ theorem quadratic_exception_impossible [Fintype W]
     · rw [h,h₁] at hx
       have H := hk₁ _ ((hx₁ x).mp hx)
       rw [map_sub,sub_eq_zero] at H
-      simpa only [γ,h,if_pos rfl,↓reduceIte] using H
+      simpa only [γ,h,ite_eq_left rfl,↓reduceIte] using H
     · rw [h,h₂] at hx
       have H := hk₂ _ ((hx₂ x).mp hx)
       rw [map_sub,sub_eq_zero] at H
-      simpa only [γ,h,if_neg (show t≠s by decide),if_pos rfl,↓reduceIte] using H
+      simpa only [γ,h,ite_eq_right (show t≠s by decide),ite_eq_left rfl,↓reduceIte] using H
     · rw [h,h₃] at hx
       have bit (a b c : Bit) : (a+b)*c=1 → b=1-a := by revert a b c; decide
-      simpa only [γ,h,if_neg (show u≠s by decide),if_neg (show u≠t by decide)] using bit _ _ _ hx
+      simpa only [γ,h,ite_eq_right (show u≠s by decide),ite_eq_right (show u≠t by decide)] using bit _ _ _ hx
   obtain ⟨v,hv⟩ : ∃ v, ℓ v=1 := by
     by_contra! hh
     apply hℓ

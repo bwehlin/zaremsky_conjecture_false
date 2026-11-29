@@ -68,11 +68,13 @@ theorem large_raw (G L J : Word→Int) (u : Label)
     · have h' : P=(fun x=>L x-L (xorWord x t.val)) := by funext x; simp [P,sgn]
       rw [h',walsh_translate_sub _ _ _ t.property hx]
       unfold χ
-      cases ht : dot x t.val <;> (simp [sgn,ht]; try omega)
+      cases ht : dot x t.val <;> simp [sgn]
+      omega
     · have h' : P=(fun x=>L x+L (xorWord x t.val)) := by funext x; simp [P,sgn,sub_eq_add_neg]
       rw [h',walsh_translate_add _ _ _ t.property hx]
       unfold χ
-      cases ht : dot x t.val <;> (simp [sgn,ht]; try omega)
+      cases ht : dot x t.val <;> simp [sgn]
+      omega
   have hp0 : P FlatRemoval.origin=2048 := by
     have hz : xorWord FlatRemoval.origin t.val=t.val := xor_zero_left _ 14 (mem_words_length t.property)
     have H := hD _ t.property
@@ -122,8 +124,8 @@ theorem large_raw (G L J : Word→Int) (u : Label)
   rw [walsh_sum]
   have h (x : Label) : J x.val*χ d.val x.val=if χ u.val x.val=1 then -2048 else 0 := by
     rcases chi_cases u.val x.val with hx|hx
-    · rw [if_pos hx]; exact hAgree x hx
-    · rw [hOff x hx,zero_mul,if_neg (by rw [hx]; decide)]
+    · rw [ite_eq_left hx]; exact hAgree x hx
+    · rw [hOff x hx,zero_mul,ite_eq_right (by rw [hx]; decide)]
   simp only [h,←Finset.sum_filter,Finset.sum_const,nsmul_eq_mul]
   ring
 

@@ -63,7 +63,7 @@ private theorem transfer_small (q : A→Bit) (a : A) (ha : q a=1)
     (hr : affineRank q≤5) (hO : Orthogonal 2 q) (hW : weight q=10) : False := by
   classical
   let W := directions q a
-  letI : Fintype W := Fintype.ofFinite W
+  let : Fintype W := Fintype.ofFinite W
   have hR : affineRank q=Module.finrank Bit W+1 := evaluation_rank q a ha
   have he := restrict 2 q hO a W.subtype Subtype.val_injective (span_support q a)
   have hC := chart_weight q a W.subtype Subtype.val_injective (span_support q a)
@@ -163,7 +163,7 @@ theorem no_nine_centers {r : A→Bit} {t : A} (s : Step r t) (hs : weight r=34)
     let f (x : s.B) := (l x+c)*(k x+d)
     change (∑ x,(q x+(if x=u then 1 else 0))*f x)=0
     have hP : (∑ x : s.B,(if x=u then 1 else 0)*f x)=f u := by
-      simp only [ite_mul,one_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+      simp only [ite_mul,one_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
     simp only [add_mul,Finset.sum_add_distrib,hP]
     rw [←sum_centers p f]
     have h := hGram (l,c) (k,d)
@@ -173,7 +173,7 @@ theorem no_nine_centers {r : A→Bit} {t : A} (s : Step r t) (hs : weight r=34)
   obtain ⟨a,ha⟩ := Finset.card_pos.mp (show 0<weight q by omega)
   have hA : q a=1 := (Finset.mem_filter.mp ha).2
   let W := directions q a
-  letI : Fintype W := Fintype.ofFinite W
+  let : Fintype W := Fintype.ofFinite W
   have hN : Module.finrank Bit W≤4 := by
     have h := evaluation_rank q a hA
     change affineRank q=Module.finrank Bit W+1 at h
@@ -190,7 +190,7 @@ theorem no_nine_centers {r : A→Bit} {t : A} (s : Step r t) (hs : weight r=34)
         by_cases hh : x=u
         · subst x
           exact ⟨⟨u-a,hUW⟩,by change a+(u-a)=u; rw [add_comm,sub_add_cancel]⟩
-        · have he : q x=1 := by simpa only [q',if_neg hh,add_zero] using hx
+        · have he : q x=1 := by simpa only [q',ite_eq_right hh,add_zero] using hx
           exact span_support q a x he
       have hRes := restrict 2 q' hO a W.subtype Subtype.val_injective hCover
       have hC := chart_weight q' a W.subtype Subtype.val_injective hCover

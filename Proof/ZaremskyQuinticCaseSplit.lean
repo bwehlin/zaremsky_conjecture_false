@@ -68,8 +68,8 @@ theorem candidate_chart (F : Word→Int) (h0 : F FlatRemoval.origin=6)
     have hw' : weight g=Fintype.card V := by simp [weight,hu]
     omega
   obtain ⟨b,H,J,hHJ,hZ,hJ,hMax⟩ := QuinticCoordinates.maximal_complement_small g hd hz hsize
-  letI : Fintype H := Fintype.ofFinite _
-  letI : Fintype J := Fintype.ofFinite _
+  let : Fintype H := Fintype.ofFinite _
+  let : Fintype J := Fintype.ofFinite _
   let E := H.prodEquivOfIsCompl J hHJ
   have hZ' (x : H) : g (b+E (x,0))=0 := by
     rw [Submodule.coe_prodEquivOfIsCompl']

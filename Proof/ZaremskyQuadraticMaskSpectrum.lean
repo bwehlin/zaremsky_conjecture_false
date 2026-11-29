@@ -96,7 +96,7 @@ theorem mask_three_level (Q : Quad 14) (hp : 0 < walsh (maskPhase Q) FlatRemoval
   rw [zero_probe] at hO
   have hpos : 0 < QuadraticWalsh.transform q 0 := hO ▸ hp
   have ht0 := QuadraticWalsh.square_dichotomy q B hB hpos (0 : V →+ Bit)
-  simp only [AddMonoidHom.zero_apply,implies_true,if_true] at ht0
+  simp only [AddMonoidHom.zero_apply,implies_true,ite_true] at ht0
   intro a
   rw [walsh_from_polar Q a,hO,QuadraticWalsh.square_dichotomy q B hB hpos,ht0]
   by_cases h : ∀ t ∈ QuadraticWalsh.radical B, probe full a.val t = 0 <;> simp [h]
@@ -119,13 +119,13 @@ theorem support_energy (Q : Quad 14) (hp : 0 < walsh (maskPhase Q) FlatRemoval.o
       if a ∈ support Q then walsh (maskPhase Q) FlatRemoval.origin ^ 2 else 0 := by
     have hh := hB a
     by_cases h : ∀ t ∈ QuadraticWalsh.radical B, probe TailContainer.full a.val t = 0
-    · rw [if_pos h] at hh
+    · rw [ite_eq_left h] at hh
       have ha : walsh (maskPhase Q) a.val ≠ 0 := by
         intro hz
         rw [hz,zero_pow (by decide)] at hh
         exact (ne_of_gt (pow_pos hp 2)) hh.symm
       simpa [support,ha] using hh
-    · rw [if_neg h] at hh
+    · rw [ite_eq_right h] at hh
       have ha := eq_zero_of_pow_eq_zero hh
       simp [support,ha]
   have hsq (a : Label) : maskPhase Q a.val ^ 2 = 1 := by

@@ -24,11 +24,11 @@ theorem largest_bias_impossible (F : Word → Int) (Q : Quad 14)
   have hBias : QuadraticWalsh.transform q 0 = 8192 := hO.symm.trans hbias
   have hpos' : 0 < QuadraticWalsh.transform q 0 := by rw [hBias]; decide
   have h := QuadraticWalsh.square_dichotomy q B hB hpos' (0 : V →+ Bit)
-  simp only [AddMonoidHom.zero_apply,implies_true,if_true,hBias] at h
+  simp only [AddMonoidHom.zero_apply,implies_true,ite_true,hBias] at h
   have hV : Fintype.card V = 16384 := by rw [Fintype.card_pi_const,ZMod.card]; decide
   rw [hV] at h
   have hR : (QuadraticWalsh.radical B).card = 4096 := by omega
-  letI : Fintype B.ker := Fintype.ofFinite _
+  let : Fintype B.ker := Fintype.ofFinite _
   have hP : Fintype.card B.ker = 4096 := by
     have e : Fintype.card B.ker = (QuadraticWalsh.radical B).card := by
       rw [Fintype.card_subtype]
@@ -43,7 +43,7 @@ theorem largest_bias_impossible (F : Word → Int) (Q : Quad 14)
       exact he _ (fun h => hh ⟨v,h⟩)
     have hi : QuadraticWalsh.transform q 0 = 16384 := by
       unfold QuadraticWalsh.transform
-      simp [hz,phase,hV,nsmul_eq_mul]
+      simp [hz,phase,hV]
     omega
   obtain ⟨v,hv⟩ := hm
   let A : IndexedFlat B.ker :=
@@ -82,13 +82,13 @@ theorem largest_bias_impossible (F : Word → Int) (Q : Quad 14)
     by_cases h : ∃ p, a = (point A p).val
     · obtain ⟨p,hp⟩ := h
       rw [Finset.sum_eq_single p]
-      · rw [if_pos hp,hp]
+      · rw [ite_eq_left hp,hp]
         exact hcover p
       · intro r _ hr
-        exact if_neg (fun h => hr (hinj (Subtype.ext (h.symm.trans hp))))
+        exact ite_eq_right (fun h => hr (hinj (Subtype.ext (h.symm.trans hp))))
       · simp
     · have h' (p : B.ker) : a ≠ (point A p).val := fun he => h ⟨p,he⟩
-      simpa only [h',if_false,Finset.sum_const_zero] using hpos a ha
+      simpa only [h',ite_false,Finset.sum_const_zero] using hpos a ha
   have h' := RecoveryCandidate.dominated_flat_small A F h0 hpar hcap hdom
   omega
 

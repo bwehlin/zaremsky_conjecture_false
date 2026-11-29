@@ -57,7 +57,7 @@ theorem pushCoord_mem (s : Finset V) (f : V → W) (p : Chart s) :
   · intro w hw
     apply Finset.sum_eq_zero
     intro v hv
-    exact if_neg (fun e => hw (Finset.mem_image.mpr ⟨v,hv,e⟩))
+    exact ite_eq_right (fun e => hw (Finset.mem_image.mpr ⟨v,hv,e⟩))
 
 theorem pushCoord_eq (s t : Finset V) (f : V → W) (p : V → ℝ)
     (hs : p ∈ chartSet s) (ht : p ∈ chartSet t) :
@@ -84,7 +84,7 @@ theorem continuous_affineChart (f : Map K L) (s : {s : Finset V // K.face s}) :
   apply continuous_finsetSum
   intro v _
   by_cases h : f.toFun v=w
-  · simp only [h, if_true]
+  · simp only [h, ite_true]
     exact (continuous_apply v).comp continuous_subtype_val
   · simpa [h] using (continuous_const : Continuous (fun _ : Chart s.val => (0:ℝ)))
 

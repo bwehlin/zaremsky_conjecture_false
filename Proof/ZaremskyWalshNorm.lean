@@ -97,7 +97,7 @@ theorem point_bound (f : Word → Int) (x : Label) : 16384 * |f x.val| ≤ rawNo
   apply (Finset.abs_sum_le_sum_abs _ _).trans
   apply Finset.sum_le_sum
   intro a _
-  rcases chi_cases x.val a.val with h|h <;> simp [h,abs_mul]
+  rcases chi_cases x.val a.val with h|h <;> simp [h]
 
 theorem norm_nonneg (f : Word → Int) : 0 ≤ rawNorm f := Finset.sum_nonneg (fun _ _ => abs_nonneg _)
 
@@ -106,7 +106,7 @@ theorem norm_spike (x : Label) (k : Int) :
   have h (a : Label) :
       |walsh (fun y => if y=x.val then k else 0) a.val| = |k| := by
     rw [walsh_spike x.val x.property]
-    rcases chi_cases a.val x.val with h|h <;> simp [h,abs_mul]
+    rcases chi_cases a.val x.val with h|h <;> simp [h]
   simp only [rawNorm,h,Finset.sum_const,nsmul_eq_mul,Finset.card_univ,
     Zaremsky.TailProjection.nat_card_label]
   rfl
@@ -127,7 +127,7 @@ theorem norm_const (k : Int) : rawNorm (fun _ => k) = 16384 * |k| := by
       simp [abs_mul]
     · have he : a.val ≠ o.val := fun h => ha (Subtype.ext h)
       simp [ha,he]
-  simp only [rawNorm,hn,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+  simp only [rawNorm,hn,Finset.sum_ite_eq',Finset.mem_univ,ite_true]
 
 #print axioms norm_mul
 end Zaremsky.WalshNorm

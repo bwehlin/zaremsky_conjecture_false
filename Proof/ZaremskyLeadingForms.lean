@@ -110,10 +110,10 @@ private theorem derivative_basis_zero {n : Nat} (A : Fin (n+1) → Bit) :
   have hb (j : Fin (n+1)) : Pi.basisFun Bit (Fin (n+1)) 0 j = if j=0 then 1 else 0 := by
     rw [Pi.basisFun_apply,Pi.single_apply]
   have hs (j : Fin n) : (x + Pi.basisFun Bit (Fin (n+1)) 0) j.succ=x j.succ := by
-    simp only [Pi.add_apply,hb,Fin.succ_ne_zero,if_false,add_zero]
+    simp only [Pi.add_apply,hb,Fin.succ_ne_zero,ite_false,add_zero]
   unfold d
   simp only [affineProduct,Fin.prod_univ_succ,Function.comp_apply,tail,AddMonoidHom.coe_mk,
-    ZeroHom.coe_mk,hs,Pi.add_apply,hb,if_true,Fin.succ_ne_zero,if_false,add_zero]
+    ZeroHom.coe_mk,Pi.add_apply,hb,ite_true,Fin.succ_ne_zero,ite_false,add_zero]
   rw [← add_mul]
   have h (a b : Bit) : a+(b+1)+(a+b)=1 := by revert a b; decide
   rw [h,one_mul]

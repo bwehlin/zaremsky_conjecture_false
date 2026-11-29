@@ -16,7 +16,7 @@ def linearize (H : AddSubgroup T) : Submodule Bit T :=
       intro r x hx
       have h (a : Bit) : a=0 ∨ a=1 := by revert a; decide
       rcases h r with rfl | rfl
-      · simpa using H.zero_mem
+      · simp
       · simpa using hx }
 
 omit [Module Bit T] in
@@ -54,7 +54,7 @@ theorem weight_congr {U : Type*} [Fintype U] (f : T → Bit) (e : U ≃ T) :
   change A.card = B.card
   have h : A.map e.toEmbedding = B := by
     ext x
-    simp [A,B,Equiv.toEmbedding_apply,e.apply_symm_apply]
+    simp [A,B,e.apply_symm_apply]
   rw [← h,Finset.card_map]
 
 /-- Choose a largest affine zero flat and a linear complement of its
@@ -69,11 +69,11 @@ theorem maximal_complement_small (f : T → Bit) (hf : degree 3 f)
   classical
   obtain ⟨b,H,hH,hMax⟩ := exists_max_zero f hz
   let V : Submodule Bit T := linearize H
-  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
+  let : Fact (Nat.Prime 2) := ⟨by decide⟩
   obtain ⟨J,hJ⟩ := Submodule.exists_isCompl (K := Bit) (V := T) V
   let e := V.prodEquivOfIsCompl J hJ
-  letI : Fintype V := Fintype.ofFinite _
-  letI : Fintype J := Fintype.ofFinite _
+  let : Fintype V := Fintype.ofFinite _
+  let : Fintype J := Fintype.ofFinite _
   let F (p : V × J) := f (b+e p)
   have hD : degree 3 F := degree_affine_pull 3 hf e.toAddEquiv.toAddMonoidHom b
   have hZ (x : V) : F (x,0) = 0 := by

@@ -52,8 +52,8 @@ theorem product_indicator (a x : Cube 4) :
       have h (i : Fin 4) : a i+(1-a i)=1 := by ring
       simp only [h,Finset.prod_const_one]
   by_cases he : x=(fun i => 1-a i)
-  · rw [if_pos he,h₁.mpr he]
-  · rw [if_neg he]
+  · rw [ite_eq_left he,h₁.mpr he]
+  · rw [ite_eq_right he]
     have hh := (show ∀ z : Bit,z=0 ∨ z=1 by decide) (affineProduct a x)
     exact hh.resolve_right (fun h => he (h₁.mp h))
 
@@ -218,22 +218,22 @@ theorem impossible {F : Word→Int} (C : PlaneChart F)
   · have hu : B y=r₀ := by
       simpa [show (0:Bit)≠1 by decide] using hx
     change oddMask F (C.b+C.E (y,(0,1)))=1
-    rw [hr,product_indicator,if_pos hu]
+    rw [hr,product_indicator,ite_eq_left hu]
   · have hu : A y=p₀ := by
       simpa [show (0:Bit)≠1 by decide] using hx
     change oddMask F (C.b+C.E (y,(1,0)))=1
-    rw [hp,product_indicator,if_pos hu]
+    rw [hp,product_indicator,ite_eq_left hu]
   · have hu : (A y=A t ↔ B y≠B k) := by
-      simp only [ne_eq,show (1:Bit)≠0 by decide,if_false,Prod.mk.injEq,true_and,map_add,ha,hb] at hx
+      simp only [ne_eq,show (1:Bit)≠0 by decide,ite_false,Prod.mk.injEq,true_and,map_add,ha,hb] at hx
       have H (a b c : Cube 4) : a+(b-c)=b ↔ a=c := by rw [←add_sub_assoc,sub_eq_iff_eq_add,add_comm b c,add_left_inj]
       simpa only [H] using hx
     rw [ht y]
     have hh (P Q : Prop) [Decidable P] [Decidable Q] (h : P ↔ ¬Q) :
         (if P then (1:Bit) else 0)+(if Q then 1 else 0)=1 := by
       by_cases hP : P
-      · rw [if_pos hP,if_neg (h.mp hP),add_zero]
+      · rw [ite_eq_left hP,ite_eq_right (h.mp hP),add_zero]
       · have hQ : Q := Classical.byContradiction (fun he => hP (h.mpr he))
-        rw [if_neg hP,if_pos hQ,zero_add]
+        rw [ite_eq_right hP,ite_eq_left hQ,zero_add]
     exact hh _ _ hu
 
 #print axioms impossible

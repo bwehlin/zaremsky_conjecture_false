@@ -32,12 +32,12 @@ theorem even_test (G L J : Word → Int) (s : Int) (H : Finset Label)
     by_cases hb' : s = 4096
     · have hdom : -4 ≤ G a.val ∧ G a.val ≤ 4 := by omega
       have h' := mul_nonneg (show 0 ≤ 4-G a.val by omega) (show 0 ≤ 4+G a.val by omega)
-      simp only [D,hb',if_true]
+      simp only [D,hb',ite_true]
       nlinarith only [h']
     · have hs' : s ≤ 2048 := by omega
       have hdom : -2 ≤ G a.val ∧ G a.val ≤ 2 := by omega
       have h' := mul_nonneg (show 0 ≤ 2-G a.val by omega) (show 0 ≤ 2+G a.val by omega)
-      simp only [D,hb',if_false]
+      simp only [D,hb',ite_false]
       nlinarith only [h']
   by_cases ht : ∃ t : Label, t ∉ H ∧ w t.val % 2 = 0 ∧ (G t.val = 2 ∨ G t.val = -2)
   · exact ht
@@ -62,7 +62,7 @@ theorem even_test (G L J : Word → Int) (s : Int) (H : Finset Label)
     · have h := hb_even a (hqa.trans hq)
       by_cases he : a ∈ H
       · have hE : a ∈ E := Finset.mem_filter.mpr ⟨he,hqa.trans hq⟩
-        simpa only [if_pos hE,hq,mul_zero,sub_zero,one_mul] using h
+        simpa only [ite_eq_left hE,hq,mul_zero,sub_zero,one_mul] using h
       · simp [E,he,hq,hoff a he (hqa.trans hq)]
     · have h := hpar a.val a.property
       have hn : G a.val ≠ 0 := by omega
@@ -74,7 +74,7 @@ theorem even_test (G L J : Word → Int) (s : Int) (H : Finset Label)
           nlinarith only [h']
       rw [hq]
       have hnE : a ∉ E := by simp [E,hqa,hq]
-      rw [if_neg hnE]
+      rw [ite_eq_right hnE]
       linarith only [h2]
   have hsum := Finset.sum_le_sum (s := (Finset.univ : Finset Label)) (fun a _ => hPoint a)
   simp only [Finset.sum_sub_distrib,← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul] at hsum
@@ -90,19 +90,19 @@ theorem even_test (G L J : Word → Int) (s : Int) (H : Finset Label)
   change N ≤ 98304+4*s at hN
   rcases hb with ht | ht | ht
   · have heven : E.card ≤ 576 := by simpa [ht,E] using hH
-    simp only [D,ht,show (1024:Int)≠4096 by decide,if_false] at hsum
+    simp only [D,ht,show (1024:Int)≠4096 by decide,ite_false] at hsum
     have he' : (∑ x : Label, parityPhase x.val * (G x.val)^2) ≤ -5824 := by omega
     have hcap : N ≤ 102400 := by omega
     have hp := mul_nonneg (sub_nonneg.mpr hcap) (show 0 ≤ 102400+N by omega)
     nlinarith only [he,he',hp]
   · have heven : E.card ≤ 256 := by simpa [ht,E] using hH
-    simp only [D,ht,show (2048:Int)≠4096 by decide,if_false] at hsum
+    simp only [D,ht,show (2048:Int)≠4096 by decide,ite_false] at hsum
     have he' : (∑ x : Label, parityPhase x.val * (G x.val)^2) ≤ -7104 := by omega
     have hcap : N ≤ 106496 := by omega
     have hp := mul_nonneg (sub_nonneg.mpr hcap) (show 0 ≤ 106496+N by omega)
     nlinarith only [he,he',hp]
   · have heven : E.card ≤ 64 := by simpa [ht,E] using hH
-    simp only [D,ht,if_true] at hsum
+    simp only [D,ht,ite_true] at hsum
     have he' : (∑ x : Label, parityPhase x.val * (G x.val)^2) ≤ -7104 := by omega
     have hcap : N ≤ 114688 := by omega
     have hp := mul_nonneg (sub_nonneg.mpr hcap) (show 0 ≤ 114688+N by omega)

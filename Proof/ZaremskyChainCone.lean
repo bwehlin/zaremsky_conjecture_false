@@ -30,7 +30,7 @@ theorem supported_single (a : K.Face n) (c : Bit) {s : Finset V} (h : a.val ⊆ 
   intro b hb
   by_cases he : a=b
   · simpa [← he] using h
-  · simp [Finsupp.single_apply,he] at hb
+  · simp [he] at hb
 
 theorem supported_sum {I : Type} (u : Finset I) (f : I → Chain K n) (s : Finset V)
     (hf : ∀ i ∈ u, Supported s (f i)) : Supported s (∑ i ∈ u, f i) := by
@@ -61,7 +61,7 @@ theorem cone_single (v : V) (a : K.Face n) (c : Bit) (b : K.Face (n+1)) :
       ⟨congrArg Subtype.val,fun H => Subtype.ext H⟩
     simp [basis,Finsupp.single_apply,he,h.1]
   · rename_i h
-    rw [smul_zero,Finsupp.zero_apply,if_neg]
+    rw [smul_zero,Finsupp.zero_apply,ite_eq_right]
     exact fun H => h ⟨H.1,H.2.symm ▸ b.property.1⟩
 
 theorem cone_coeff (v : V) (x : Chain K n) (b : K.Face (n+1)) :
@@ -75,7 +75,7 @@ theorem cone_coeff (v : V) (x : Chain K n) (b : K.Face (n+1)) :
   | single a c =>
     rw [cone_single]
     by_cases h : v ∈ b.val
-    · rw [dif_pos h]
+    · rw [dite_eq_left h]
       have he : insert v a.val = b.val ↔ a = erase b ⟨v,h⟩ := by
         constructor
         · intro H
@@ -91,10 +91,10 @@ theorem cone_coeff (v : V) (x : Chain K n) (b : K.Face (n+1)) :
           exact Finset.insert_erase h
       by_cases H : a = erase b ⟨v,h⟩
       · have hv : v ∉ a.val := by rw [H]; change v ∉ b.val.erase v; simp
-        rw [if_pos ⟨hv,he.mpr H⟩, Finsupp.single_apply, if_pos H]
+        rw [ite_eq_left ⟨hv,he.mpr H⟩, Finsupp.single_apply, ite_eq_left H]
       · simp [he,H]
-    · rw [dif_neg h]
-      rw [if_neg]
+    · rw [dite_eq_right h]
+      rw [ite_eq_right]
       exact fun H => h (H.2 ▸ Finset.mem_insert_self _ _)
 
 theorem cone_supported (v : V) {s : Finset V} (hv : v ∈ s) {x : Chain K n}
@@ -102,7 +102,7 @@ theorem cone_supported (v : V) {s : Finset V} (hv : v ∈ s) {x : Chain K n}
   intro b hb
   rw [cone_coeff] at hb
   by_cases h : v ∈ b.val
-  · rw [dif_pos h] at hb
+  · rw [dite_eq_left h] at hb
     have H := hx _ hb
     change b.val.erase v ⊆ s at H
     rw [← Finset.insert_erase h]
@@ -121,12 +121,12 @@ theorem cone_empty (s : Finset V) (hs : K.face s) (v : V) (hv : v ∈ s) (x : Ch
     have hf : K.face (insert v a.val) := K.down hs (Finset.insert_subset hv (by simp [ha]))
     rw [cone,extend_single]
     unfold coneBase
-    rw [dif_pos ⟨hn,hf⟩]
+    rw [dite_eq_left ⟨hn,hf⟩]
     simp only [basis,Finsupp.smul_single,smul_eq_mul,mul_one]
     ext b
     have hb : b.val = ∅ := Finset.card_eq_zero.mp b.property.2
     have H : a = b := Subtype.ext (ha.trans hb.symm)
-    rw [d_coeff,Finsupp.single_apply,if_pos H,if_pos (by simp [hb])]
+    rw [d_coeff,Finsupp.single_apply,ite_eq_left H,ite_eq_left (by simp [hb])]
 
 private theorem cone_identity_single (s : Finset V) (v : V)
     (hs : ∀ u, K.face u → u ⊆ s → K.face (insert v u))
@@ -140,9 +140,9 @@ private theorem cone_identity_single (s : Finset V) (v : V)
   unfold coneBase
   have hsame : a.val = b.val ↔ a = b := ⟨fun H => Subtype.ext H,congrArg Subtype.val⟩
   by_cases hva : v ∈ a.val
-  · rw [dif_neg (fun H => H.1 hva),smul_zero,map_zero,Finsupp.zero_apply,zero_add]
+  · rw [dite_eq_right (fun H => H.1 hva),smul_zero,map_zero,Finsupp.zero_apply,zero_add]
     by_cases hvb : v ∈ b.val
-    · rw [dif_pos hvb]
+    · rw [dite_eq_left hvb]
       have hsub : (erase b ⟨v,hvb⟩).val ⊆ a.val ↔ a=b := by
         change b.val.erase v ⊆ a.val ↔ a=b
         constructor
@@ -155,13 +155,13 @@ private theorem cone_identity_single (s : Finset V) (v : V)
           exact Finset.erase_subset _ _
       simp only [hsub]
     · have hn : a ≠ b := fun H => hvb (H ▸ hva)
-      rw [dif_neg hvb,if_neg hn]
+      rw [dite_eq_right hvb,ite_eq_right hn]
   · have hf := hs a.val a.property.1 ha
-    rw [dif_pos ⟨hva,hf⟩]
+    rw [dite_eq_left ⟨hva,hf⟩]
     simp only [basis,Finsupp.smul_single,smul_eq_mul,mul_one,d_coeff]
     by_cases hvb : v ∈ b.val
     · have hn : a ≠ b := fun H => hva (H.symm ▸ hvb)
-      rw [dif_pos hvb,if_neg hn]
+      rw [dite_eq_left hvb,ite_eq_right hn]
       have hsub : b.val ⊆ insert v a.val ↔ (erase b ⟨v,hvb⟩).val ⊆ a.val := by
         change b.val ⊆ insert v a.val ↔ b.val.erase v ⊆ a.val
         constructor
@@ -178,7 +178,7 @@ private theorem cone_identity_single (s : Finset V) (v : V)
       split
       · rw [← two_mul,show (2:Bit)=0 by decide,zero_mul]
       · exact zero_add 0
-    · rw [dif_neg hvb,add_zero]
+    · rw [dite_eq_right hvb,add_zero]
       have hsub : b.val ⊆ insert v a.val ↔ a=b := by
         constructor
         · intro H

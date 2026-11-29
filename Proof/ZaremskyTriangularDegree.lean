@@ -89,7 +89,7 @@ theorem degree_poly {r n : Nat} (q : Poly r n) :
       ((if encodeBool (v 0) then q.eval (bitsWord (tail n v)) else 0 : Int):Bit) =
         (p.eval (bitsWord (tail n v)):Bit)+v 0*(q.eval (bitsWord (tail n v)):Bit)
     have hc : ∀ b : Bit, b=0 ∨ b=1 := by decide
-    rcases hc (v 0) with hz|hz <;> simp [hz,encodeBool,show (1:Bit)≠0 by decide]
+    rcases hc (v 0) with hz|hz <;> simp [hz,encodeBool]
 
 /-- The odd Walsh mask at any still-relevant normalized denominator
 has an invariant degree bound, not only a coordinatewise difference bound. -/

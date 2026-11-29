@@ -40,7 +40,7 @@ theorem from_quadratic (C : Chart F (8*128) 32 2) (hq : QuadraticPolar.hasPolar 
     change walsh (physical A) l.val≤walsh F l.val
     rw [raw_indicator A 1024 (by rw [←Nat.card_eq_fintype_card,hc]; decide)]
     by_cases hl : l∈points A
-    · rw [if_pos hl]
+    · rw [ite_eq_left hl]
       obtain ⟨v,hv⟩ := QuadraticMaskSpectrum.encode_surj l
       rw [←hv] at hl ⊢
       obtain ⟨y,hy,hby⟩ := (mem_flat C B a v).mp hl
@@ -50,7 +50,7 @@ theorem from_quadratic (C : Chart F (8*128) 32 2) (hq : QuadraticPolar.hasPolar 
       change mask F (8*128) (C.b+C.incl y)=1
       rw [C.eval]
       exact (ha y).mpr h
-    · rw [if_neg hl]
+    · rw [ite_eq_right hl]
       exact hpos w hw
   exact ⟨{H:=B.ker,A:=A,card:=hc,dominates:=hdom}⟩
 

@@ -40,7 +40,7 @@ theorem bias_sixteen_impossible (F : Word→Int) (C : Chart F (8*256) 16 2)
     map_add' := fun x y=>by funext a; simp
     map_smul' := fun c x=>by funext a; simp }
   let H := LinearMap.ker Q
-  letI : Fintype H := Fintype.ofFinite H
+  let : Fintype H := Fintype.ofFinite H
   have hS (x : V) : encode x∈support C ↔ Q x=0 := by
     rw [CarrierSixteen.support_iff C B hB (encode x)]
     constructor
@@ -73,14 +73,14 @@ theorem bias_sixteen_impossible (F : Word→Int) (C : Chart F (8*256) 16 2)
       if Q x=0 then J C (encode x).val=4096 ∨ J C (encode x).val= -4096
       else J C (encode x).val=0 := by
     by_cases h : Q x=0
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have hh := walsh_square C ⟨B,hB⟩ (encode x)
-      rw [if_pos ((hS _).mpr h),hb] at hh
+      rw [ite_eq_left ((hS _).mpr h),hb] at hh
       have he : (walsh (P C) (encode x).val-16)*(walsh (P C) (encode x).val+16)=0 := by
         linear_combination hh
       unfold J
       rcases mul_eq_zero.mp he with hh|hh <;> omega
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact J_off C ⟨B,hB⟩ (encode x) (fun hh=>h ((hS _).mp hh))
   have hm : residual F=12 := by
     have hr := L0 C h0
@@ -100,9 +100,9 @@ theorem bias_sixteen_impossible (F : Word→Int) (C : Chart F (8*256) 16 2)
     apply scalar_even _ _ _ (hVal x)
     have h := hJ x
     by_cases hh : Q x=0
-    · rw [if_pos hh] at h
+    · rw [ite_eq_left hh] at h
       exact Or.inr h
-    · rw [if_neg hh] at h
+    · rw [ite_eq_right hh] at h
       exact Or.inl h
   have hParity (x : V) : w (encode x).val%2 =
       (((12-2*(z x:Int))/4)+(if Q x=0 then 1 else 0))%2 := by
@@ -110,9 +110,9 @@ theorem bias_sixteen_impossible (F : Word→Int) (C : Chart F (8*256) 16 2)
     have h := hJ x
     rw [←hp]
     by_cases hh : Q x=0
-    · rw [if_pos hh] at h ⊢
+    · rw [ite_eq_left hh] at h ⊢
       exact scalar_parity_on _ _ _ (hVal x) h
-    · rw [if_neg hh] at h ⊢
+    · rw [ite_eq_right hh] at h ⊢
       exact scalar_parity_zero _ _ _ (hVal x) h
   let g : H→ₗ[Bit] ↥(LinearMap.ker (charge F)) := {
     toFun := fun t=>⟨read F 0 t.val,even_charge F _ (hEven t.val)⟩

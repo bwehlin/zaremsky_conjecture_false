@@ -103,7 +103,7 @@ theorem Law.positive_swap (L : Law) (hfive : L.FifthBound)
     rw [show Fintype.card I = ((Finset.univ : Finset Col).erase i |>.erase j).card from
        (Fintype.card_subtype (fun k : Col => k≠i ∧ k≠j)).trans (congrArg Finset.card (by
         ext t
-        simp [and_left_comm, and_comm]))]
+        simp [and_comm]))]
     rw [Finset.card_erase_of_mem (by simp [hij.symm]),Finset.card_erase_of_mem (Finset.mem_univ i),
       Finset.card_univ,Fintype.card_fin]
   let C := Option (Fin 12)

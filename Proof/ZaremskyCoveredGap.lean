@@ -10,7 +10,7 @@ theorem Law.cover_gap (L : Law) :
   classical
   rw [Nat.card_eq_fintype_card]
   by_contra hn
-  push_neg at hn
+  push Not at hn
   let C := {i // L.covered i}
   let U := {i // ¬ L.covered i}
   let c : Int := Fintype.card C
@@ -74,7 +74,7 @@ theorem Law.cover_gap (L : Law) :
       intro he
       exact i.property ⟨j,hij',by omega⟩
     have hb := hsplit (fun r => L.y r i*L.y r j)
-    simp only [hd,L.first,one_mul,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one] at hb
+    simp only [hd,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one] at hb
     change _+c=_ at hb
     simpa only [x,neg_mul_neg] using (show (∑ r : R, L.y r i*L.y r j)≤p-3 by omega)
   have ht (i j k : U) (hij : i≠j) (hik : i≠k) (hjk : j≠k) :
@@ -82,7 +82,7 @@ theorem Law.cover_gap (L : Law) :
     have hb := hsplit (fun r => L.y r i*L.y r j*L.y r k)
     rw [L.triple i j k (fun e => hij (Subtype.ext e))
       (fun e => hik (Subtype.ext e)) (fun e => hjk (Subtype.ext e))] at hb
-    simp only [hd,one_mul,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one] at hb
+    simp only [hd,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one] at hb
     change _+c=0 at hb
     change (∑ r : R, (-L.y r i)*(-L.y r j)*(-L.y r k))=_
     simp only [neg_mul_neg]
@@ -99,7 +99,7 @@ theorem Law.cover_gap (L : Law) :
       rw [he] at hb
       change 1-(-L.y r u) ≤ 0 at hb
       rcases L.sign r u with h|h <;> omega
-    haveI : Nonempty C := Fintype.card_pos_iff.mp (by omega)
+    have : Nonempty C := Fintype.card_pos_iff.mp (by omega)
     let a : C := Classical.arbitrary C
     have hneg (f : Col → Int) :
         (∑ i : C, (if (i:Col)=(a:Col) then -f i else f i)) = (∑ i : C, f i)-2*f a := by
@@ -108,8 +108,8 @@ theorem Law.cover_gap (L : Law) :
           (if (i:Col)=(a:Col) then -f i else f i)) = ∑ i ∈ (Finset.univ : Finset C).erase a, f i := by
         apply Finset.sum_congr rfl
         intro i hi
-        exact if_neg (fun h => (Finset.mem_erase.mp hi).1 (Subtype.ext h))
-      rw [he,if_pos rfl]
+        exact ite_eq_right (fun h => (Finset.mem_erase.mp hi).1 (Subtype.ext h))
+      rw [he,ite_eq_left rfl]
       have hh : (∑ i ∈ (Finset.univ : Finset C).erase a, f i) + f a = (∑ i : C, f i) := Finset.sum_erase_add (Finset.univ : Finset C) (fun i => f i) (Finset.mem_univ a)
       omega
     have hremoved : (∑ i : C, L.y (g i) a)=c-2 := by
@@ -118,8 +118,8 @@ theorem Law.cover_gap (L : Law) :
           apply Finset.sum_congr rfl
           intro i _
           by_cases he : (i:Col)=(a:Col)
-          · rw [←he,if_pos rfl,(hg i).1]
-          · exact ((hg i).2 a (Ne.symm he)).trans (if_neg he).symm
+          · rw [←he,ite_eq_left rfl,(hg i).1]
+          · exact ((hg i).2 a (Ne.symm he)).trans (ite_eq_right he).symm
         _ = _ := by
           rw [hneg (fun _ => 1)]
           simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one,c]

@@ -82,7 +82,7 @@ theorem scalar_gram_le_positive [DecidableEq I]
   classical
   have hxpos (x : I → ℚ) (hx : x ≠ 0) : 0 < signedForm Y w x := by
     rw [signedForm_gram]
-    simp only [hgram, mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    simp only [hgram, mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     rcases Function.ne_iff.mp hx with ⟨i,hi⟩
     have hp : 0 < x i * x i * d := mul_pos (mul_self_pos.mpr hi) hd
     exact Finset.sum_pos' (fun j _ => mul_nonneg (mul_self_nonneg _) hd.le)
@@ -155,7 +155,7 @@ theorem sixteen_scalar_gram [DecidableEq I] (Y : R → I → Int) (w : R → Int
   classical
   let weight : R → ℚ := fun r => w r
   let C : R → I → ℚ := fun r i => Y r i
-  letI : Fintype {r : R // 0 < weight r} := Fintype.ofFinite _
+  let : Fintype {r : R // 0 < weight r} := Fintype.ofFinite _
   have hsign' (r : R) : w r = 2 * (if 0 < weight r then (1 : Int) else 0) - 1 := by
     rcases hsign r with h | h <;> simp [weight, h, show ¬ (1 : ℚ) < 0 by decide]
   have hx : 2 * (Fintype.card {r : R // 0 < weight r} : Int) - 16 = 4 := by
@@ -164,7 +164,7 @@ theorem sixteen_scalar_gram [DecidableEq I] (Y : R → I → Int) (w : R → Int
       Finset.sum_const, Finset.card_univ, hcard, nsmul_eq_mul, mul_one]
     rw [Fintype.card_subtype]
     congr 2
-    simp [Finset.sum_filter]
+    simp
   have hcap : Fintype.card {r : R // 0 < weight r} = 10 := by omega
   rw [← hcap]
   apply scalar_gram_le_positive C weight 4 (by decide)

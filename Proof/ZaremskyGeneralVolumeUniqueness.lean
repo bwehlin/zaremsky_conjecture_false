@@ -73,7 +73,7 @@ private theorem row_index (hn : 1≤n) (x : Cube n) :
     conv_lhs => rw [show n=(n-1)+1 by omega]
     rw [pow_succ,Nat.mul_comm]
   rw [hc,cardCube,hpow] at hm
-  rw [if_neg h]
+  rw [ite_eq_right h]
   exact Nat.eq_of_mul_eq_mul_left (by decide : 0<2) hm
 
 private theorem index_mono (A B : AddSubgroup W) (h : A≤B) : B.index≤A.index :=
@@ -119,7 +119,7 @@ theorem joint_of_equal (hn : 2≤n) (A B C D : W →+ Cube n) (hc : Function.Sur
   have h := index_mono X.ker Y.ker hle
   rw [AddSubgroup.index_ker X,AddSubgroup.index_ker Y,AddMonoidHom.range_eq_top.mpr hc,
     AddSubgroup.card_top] at h
-  haveI : Fintype X.range := Fintype.ofFinite _
+  have : Fintype X.range := Fintype.ofFinite _
   have hinj : Function.Injective (X.range.subtype) := Subtype.val_injective
   have hc' := (Fintype.bijective_iff_injective_and_card (f:=X.range.subtype)).mpr ⟨hinj,by
     have hn := Nat.card_le_card_of_injective X.range.subtype hinj

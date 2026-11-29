@@ -61,15 +61,15 @@ private theorem Law.gram_simplify (L : Law) (v : Vec) (j : Col) :
     have he (r : Row) : L.qrow r j*(L.qrow r i*v i)=(L.qrow r j*L.qrow r i)*v i := by ring
     rw [entry]
     simp only [he,←Finset.sum_mul]
-    by_cases hi : j=i <;> simp only [hi,if_true,if_false,sub_zero] <;> ring
+    by_cases hi : j=i <;> simp only [hi,ite_true,ite_false,sub_zero] <;> ring
   simp_rw [Law.gram_apply,h]
   simp only [Finset.sum_sub_distrib,div_eq_mul_inv,←Finset.sum_mul]
   rw [Finset.sum_comm]
   simp only [←Finset.mul_sum,←form_apply]
   have ht : (∑ i : Col, if j=i then v i else 0)=v j := by
     rw [Finset.sum_eq_single j]
-    · exact if_pos rfl
-    · exact fun i _ hi => if_neg (Ne.symm hi)
+    · exact ite_eq_left rfl
+    · exact fun i _ hi => ite_eq_right (Ne.symm hi)
     · simp
   rw [ht]
 

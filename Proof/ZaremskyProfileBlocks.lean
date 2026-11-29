@@ -80,8 +80,8 @@ theorem recovery_upper (L : Link M mode mu) (d : D) (hd : d≠0) (hm : 0<mu d) :
       unfold extra
       rw [←L.zero,←multiplicity_positive,←multiplicity_repeated,L.count,L.count]
     by_cases h : extra M.v (L.e d)
-    · simp only [extraBit,zeroExtra,if_pos h,if_pos (hh.mp h)]
-    · simp only [extraBit,zeroExtra,if_neg h,if_neg (fun h'=>h (hh.mpr h'))]
+    · simp only [extraBit,zeroExtra,ite_eq_left h,ite_eq_left (hh.mp h)]
+    · simp only [extraBit,zeroExtra,ite_eq_right h,ite_eq_right (fun h'=>h (hh.mpr h'))]
   rw [he] at H
   omega
 

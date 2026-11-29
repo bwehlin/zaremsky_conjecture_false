@@ -81,7 +81,7 @@ theorem joint_not_surj_shared (F G : W →+ Trip)
     (h : ¬ Function.Surjective (F.prod G)) :
     ∃ ℓ : W →+ Bit, ℓ≠0 ∧ (∀ x∈F.ker, ℓ x=0) ∧ (∀ x∈G.ker, ℓ x=0) := by
   classical
-  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
+  let : Fact (Nat.Prime 2) := ⟨by decide⟩
   let M := F.prod G
   let R : Submodule Bit Six := CubicCoordinates.linearize M.range
   have hR : R≠⊤ := by
@@ -155,7 +155,7 @@ theorem triple_shared (a b c d e f i j k : W →+ Bit)
       simp only [F,G,H,← volume_cross,h]
     rw [hfx,hgx] at hRi
     have hn : ((1,0,0):Trip)≠0 := by decide
-    simp only [hn,false_and,if_false,or_self] at hRi
+    simp only [hn,false_and,ite_false,or_self] at hRi
     rw [← he,hRi] at hSi
     omega
   obtain ⟨ℓ,hℓ,h₁,h₂⟩ := joint_not_surj_shared F G hF hG hn

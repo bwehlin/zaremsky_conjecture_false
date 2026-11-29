@@ -32,7 +32,7 @@ private theorem dot_zero (u : Trip) : (∀ v, dot u v=0) ↔ u=0 := by
     have h1 := h (1,0,0)
     have h2 := h (0,1,0)
     have h3 := h (0,0,1)
-    simp only [dot,Prod.fst,Prod.snd,mul_zero,mul_one,add_zero,zero_add] at h1 h2 h3
+    simp only [dot,mul_zero,mul_one,add_zero,zero_add] at h1 h2 h3
     exact Prod.ext h1 (Prod.ext h2 h3)
   · rintro rfl v
     change 0*v.1+0*v.2.1+0*v.2.2=0
@@ -96,20 +96,20 @@ private theorem card_trip : Nat.card Trip = 8 := by
 private theorem cross_ker_card (u : Trip) :
     Nat.card (cross u).ker = if u=0 then 8 else 2 := by
   classical
-  letI : Fintype (cross u).ker := Fintype.ofFinite _
+  let : Fintype (cross u).ker := Fintype.ofFinite _
   rw [Nat.card_eq_fintype_card,Fintype.card_subtype]
   have hh (v : Trip) : v ∈ (cross u).ker ↔ u=0 ∨ v=0 ∨ v=u := cross_zero u v
   by_cases h : u=0
   · have H : (Finset.univ.filter (fun v => v ∈ (cross u).ker)) = Finset.univ := by
       ext v
       rw [Finset.mem_filter,hh]
-      simp only [Finset.mem_univ,true_and,h,true_or,false_or]
-    rw [if_pos h,H,Finset.card_univ,← Nat.card_eq_fintype_card,card_trip]
+      simp only [Finset.mem_univ,true_and,h,true_or]
+    rw [ite_eq_left h,H,Finset.card_univ,← Nat.card_eq_fintype_card,card_trip]
   · have H : (Finset.univ.filter (fun v => v ∈ (cross u).ker)) = {0,u} := by
       ext v
       rw [Finset.mem_filter,hh]
-      simp only [Finset.mem_univ,true_and,h,true_or,false_or,Finset.mem_insert,Finset.mem_singleton]
-    rw [if_neg h,H,Finset.card_pair (Ne.symm h)]
+      simp only [Finset.mem_univ,true_and,h,false_or,Finset.mem_insert,Finset.mem_singleton]
+    rw [ite_eq_right h,H,Finset.card_pair (Ne.symm h)]
 
 variable {W : Type*} [AddCommGroup W]
 
@@ -165,7 +165,7 @@ theorem contraction_index (F G : W →+ Trip)
       rw [AddMonoidHom.ker_prodMap]
       exact (Nat.card_congr (AddSubgroup.prodEquiv _ _).toEquiv).trans (Nat.card_prod _ _)
     rw [hc,hcart,cross_ker_card,cross_ker_card] at h
-    by_cases hf : F x=0 <;> by_cases hg : G x=0 <;> simp only [hf,hg,if_true,if_false,true_and,false_and,true_or,false_or,or_true,or_false] at h ⊢ <;> omega
+    by_cases hf : F x=0 <;> by_cases hg : G x=0 <;> simp only [hf,hg,ite_true,ite_false,true_and,false_and,or_true,or_false] at h ⊢ <;> omega
 
 theorem single_contraction_index (F : W →+ Trip) (hs : Function.Surjective F) (x : W) :
     ∃ R : AddSubgroup W,
@@ -196,7 +196,7 @@ theorem single_contraction_index (F : W →+ Trip) (hs : Function.Surjective F) 
     have h := C.ker.card_mul_index
     have hc : Nat.card C.ker = if F x=0 then 8 else 2 := cross_ker_card _
     rw [hc,card_trip] at h
-    by_cases he : F x=0 <;> simp only [he,if_true,if_false] at h <;> omega
+    by_cases he : F x=0 <;> simp only [he,ite_true,ite_false] at h <;> omega
 
 #print axioms contraction_index
 #print axioms single_contraction_index

@@ -56,7 +56,7 @@ theorem minimal_impossible (C : Chart F) (h0 : F FlatRemoval.origin=6)
     change walsh (physical (fiber M β)) l.val ≤ walsh F l.val
     rw [raw_indicator _ 32 (by rw [← Nat.card_eq_fintype_card,hcard]; decide)]
     by_cases he : l ∈ points (fiber M β)
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       obtain ⟨v,hv⟩ := QuadraticMaskSpectrum.encode_surj l
       obtain ⟨⟨x,s⟩,hx⟩ := C.E.surjective (v-C.b)
       have hV : v=C.b+C.E (x,s) := by rw [hx,add_comm,sub_add_cancel]
@@ -71,7 +71,7 @@ theorem minimal_impossible (C : Chart F) (h0 : F FlatRemoval.origin=6)
       have ho := (ZMod.intCast_eq_intCast_iff' _ 1 2).mp hM
       have hp := hpos l.val l.property
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       exact hpos _ ha
   have h := RecoveryCandidate.dominated_flat_small (fiber M β) F h0 hpar hcap hdom
   rw [← Nat.card_eq_fintype_card,hcard] at h
