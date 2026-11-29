@@ -1,0 +1,229 @@
+Verification on pinned Lean 4.19.0 and Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+The 142 byte-identical modules with unchanged dependencies were taken from the preceding clean source replay.
+All 127 affected and new modules were recompiled from the included sources.
+The main file was also checked using the Lake project with the pinned local Mathlib checkout.
+
+Reuse 142 byte-identical modules whose dependencies are unchanged. Recheck 127
+ZaremskySimplicialComplex OK
+ZaremskySimplicialBoundary OK
+ZaremskyFlagSmith OK
+ZaremskyOrbitSmith OK
+ZaremskyBoxSmith OK
+ZaremskyFacePush OK
+ZaremskyFiniteSupportChains OK
+ZaremskyLatticeChains OK
+ZaremskyChainCone OK
+ZaremskyChainCarrier OK
+ZaremskyChainLift OK
+ZaremskySubdivisionChains OK
+ZaremskyIteratedContiguity OK
+ZaremskyRealization OK
+ZaremskyBarycentricMesh OK
+ZaremskyFiniteContraction OK
+ZaremskyWeakRealization OK
+ZaremskyGeometricCounterexample OK
+ZaremskyRemainingDenominators OK
+ZaremskyExcludeEight OK
+ZaremskyIntermediateMasks OK
+ZaremskyGeneralSliceSurplus OK
+ZaremskyGeneralWeightGap OK
+ZaremskyGeneralMaskCoordinates OK
+ZaremskyPureTop OK
+ZaremskyVolumeRankOne OK
+ZaremskyGeneralVolumeUniqueness OK
+ZaremskyGeneralPlane OK
+ZaremskyStrictMaskClassification OK
+ZaremskyMaskChart OK
+ZaremskyMaskFlatExclusion OK
+ZaremskyMaskReduction OK
+ZaremskyGeneralCarrierSpectrum OK
+ZaremskyGeneralCarrierRemainder OK
+ZaremskyDisjointCorrection OK
+ZaremskyExtendedBoundaryCorrection OK
+ZaremskyBoundaryCorrection OK
+ZaremskyGeneralQuadraticCase OK
+ZaremskyHyperplaneCorrection OK
+ZaremskyExcludeSevenSix OK
+ZaremskyFullCarrierPeriod OK
+ZaremskyCarrierThirtyTwoFull OK
+ZaremskyCarrierThirtyTwo OK
+ZaremskyThirtyTwoReduction OK
+ZaremskySixOutsideEdges OK
+ZaremskyOutsideDirections OK
+ZaremskyFlatOutsideRecovery OK
+ZaremskyFlatOutsideGraph OK
+ZaremskyFlatDirectionOccupancy OK
+ZaremskyFlatRankBound OK
+ZaremskyExcludeFive OK
+ZaremskyCarrierSixteen OK
+ZaremskyExcludeFour OK
+ZaremskyEighthMask OK
+ZaremskyCubicOrthogonal OK
+ZaremskyEighthLowShapes OK
+ZaremskyOddProjection OK
+ZaremskyProjectionRanks OK
+ZaremskyPunctureFour OK
+ZaremskyProjectionBudget OK
+ZaremskyAffineEvaluationRank OK
+ZaremskyProjectionChart OK
+ZaremskyOrthogonalCharts OK
+ZaremskyProjectionSplitting OK
+ZaremskyBinaryDegreeDuality OK
+ZaremskyMaskProjection OK
+ZaremskyShortTwoFlats OK
+ZaremskyShortMaskBase OK
+ZaremskyShortMaskRanks OK
+ZaremskyThirtyTwoMaskRank OK
+ZaremskyProjectionFlat OK
+ZaremskyEighthShortWeights OK
+ZaremskyEighthPhysical OK
+ZaremskyCenterMoments OK
+ZaremskyCenterObstructions OK
+ZaremskyShortMaskSharp OK
+ZaremskyLongMaskRanks OK
+ZaremskySidonProjection OK
+ZaremskyWalshDual OK
+ZaremskyFortyTwoMaskRank OK
+ZaremskyEighthAnnihilator OK
+ZaremskyFinishMaskRanks OK
+ZaremskyActiveSupport OK
+ZaremskyEvenShell OK
+ZaremskyEighthEqualPairs OK
+ZaremskyNoSaturation OK
+ZaremskyEighthGoodPair OK
+ZaremskyOutsideTriple OK
+ZaremskyEighthSignLaw OK
+ZaremskyEighthCondense OK
+ZaremskyOutsideRows OK
+ZaremskyOutsideBounds OK
+ZaremskyEighthMiddleExclusion OK
+ZaremskyEighthCoveredScalars OK
+ZaremskyEighthCoveredMoments OK
+ZaremskyEighthCoveredGap OK
+ZaremskyTwoChecks OK
+ZaremskyEvenPairSpan OK
+ZaremskyActivePairCoverage OK
+ZaremskyEighthManyGood OK
+ZaremskyEighthFinalCases OK
+ZaremskyEighthRankSix OK
+ZaremskyEighthResidual OK
+ZaremskyEighthRankFourCorrection OK
+ZaremskyLastObstruction OK
+ZaremskyTernarySamples OK
+ZaremskyTernaryModel OK
+ZaremskyTernaryGramRank OK
+ZaremskyTernarySupport OK
+ZaremskyFlatTypeCounts OK
+ZaremskyTernaryBlocks OK
+ZaremskyFlatTypeIncidence OK
+ZaremskyFlatTypeRange OK
+ZaremskyFlatExtras OK
+ZaremskyFlatCoordinates OK
+ZaremskyTernaryRankBridge OK
+ZaremskyFlatProfile OK
+ZaremskyFlatPropagation OK
+ZaremskyProfileSound OK
+ZaremskyProfileBlocks OK
+ZaremskyProfileNormalize OK
+ZaremskyProfileContradictionCore OK
+ZaremskyProfileCheck OK
+ZaremskyProfileContradiction OK
+ZaremskyUnconditional OK
+ZaremskyConjectureFalse OK
+Zaremsky OK
+All imports verified
+'Zaremsky.VRComplex_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lake axiom audit and definitional equality check for the two type names:
+'Zaremsky.VRComplex_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Statement interface audit: all checks passed.
+'Zaremsky.VRComplex_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Zaremsky.SimplicialComplex (V : Type) : Type
+number of parameters: 1
+fields:
+  Zaremsky.SimplicialComplex.face : Finset V → Prop
+  Zaremsky.SimplicialComplex.empty : self.face ∅
+  Zaremsky.SimplicialComplex.down : ∀ {s t : Finset V}, self.face t → s ⊆ t → self.face s
+constructor:
+  Zaremsky.SimplicialComplex.mk {V : Type} (face : Finset V → Prop) (empty : face ∅)
+    (down : ∀ {s t : Finset V}, face t → s ⊆ t → face s) : SimplicialComplex V
+def Zaremsky.Simplicial.FiniteSupport.chartSet : {V : Type} → Finset V → Set (V → ℝ) :=
+fun {V} s => {p | (∀ (v : V), 0 ≤ p v) ∧ ∑ v ∈ s, p v = 1 ∧ ∀ v ∉ s, p v = 0}
+structure Zaremsky.Simplicial.FiniteSupport.WeakRealization {V : Type} (K : Simplicial.Complex V) : Type
+number of parameters: 2
+fields:
+  Zaremsky.Simplicial.FiniteSupport.WeakRealization.val : V → ℝ
+  Zaremsky.Simplicial.FiniteSupport.WeakRealization.exists_chart : ∃ s, self.val ∈ chartSet ↑s
+constructor:
+  Zaremsky.Simplicial.FiniteSupport.WeakRealization.mk {V : Type} {K : Simplicial.Complex V} (val : V → ℝ)
+    (exists_chart : ∃ s, val ∈ chartSet ↑s) : WeakRealization K
+def Zaremsky.Simplicial.FiniteSupport.chartMap : {V : Type} →
+  {K : Simplicial.Complex V} → (s : { s // K.face s }) → Chart ↑s → WeakRealization K :=
+fun {V} {K} s p => { val := ↑p, exists_chart := ⋯ }
+def Zaremsky.Simplicial.FiniteSupport.instTopologicalSpaceWeakRealization : {V : Type} →
+  {K : Simplicial.Complex V} → TopologicalSpace (WeakRealization K) :=
+fun {V} {K} => ⨆ s, TopologicalSpace.coinduced (chartMap s) inferInstance
+class ContractibleSpace.{u_1} (X : Type u_1) [TopologicalSpace X] : Prop
+number of parameters: 2
+fields:
+  ContractibleSpace.hequiv_unit' : Nonempty (ContinuousMap.HomotopyEquiv X Unit)
+constructor:
+  ContractibleSpace.mk.{u_1} {X : Type u_1} [TopologicalSpace X]
+    (hequiv_unit' : Nonempty (ContinuousMap.HomotopyEquiv X Unit)) : ContractibleSpace X
+
+Direct-realization extension: the earlier proof modules were reused unchanged.
+The two new modules, public theorem and interface audit were checked on Lean 4.19.0.
+The final theorem and interface audit were also checked through the Lake project
+using the pinned Mathlib checkout.
+
+Zaremsky.DirectRealization.cubeCoordinates {V : Type} (A : Finset V) : Cube A ≃ₜ ({ x // x ∈ A } → ↑(Set.Icc 0 1))
+Zaremsky.DirectRealization.homeomorph {V : Type} (K : SimplicialComplex V) :
+  Space K ≃ₜ Simplicial.FiniteSupport.WeakRealization K
+Zaremsky.DirectRealization.homeomorph_val {V : Type} (K : SimplicialComplex V) (t : Space K) :
+  ((homeomorph K) t).val = (↑t).val
+structure Zaremsky.SimplicialComplex (V : Type) : Type
+number of parameters: 1
+fields:
+  Zaremsky.SimplicialComplex.face : Finset V → Prop
+  Zaremsky.SimplicialComplex.empty : self.face ∅
+  Zaremsky.SimplicialComplex.down : ∀ {s t : Finset V}, self.face t → s ⊆ t → self.face s
+constructor:
+  Zaremsky.SimplicialComplex.mk {V : Type} (face : Finset V → Prop) (empty : face ∅)
+    (down : ∀ {s t : Finset V}, face t → s ⊆ t → face s) : SimplicialComplex V
+def Zaremsky.DirectRealization.Cube : {V : Type} → Finset V → Type :=
+fun {V} A => { t // (∀ (v : V), t v ∈ Set.Icc 0 1) ∧ ∀ v ∉ A, t v = 0 }
+structure Zaremsky.DirectRealization.FiniteCube (V : Type) : Type
+number of parameters: 1
+fields:
+  Zaremsky.DirectRealization.FiniteCube.val : V → ℝ
+  Zaremsky.DirectRealization.FiniteCube.bounded : ∀ (v : V), self.val v ∈ Set.Icc 0 1
+  Zaremsky.DirectRealization.FiniteCube.finiteSupport : ∃ A, ∀ v ∉ A, self.val v = 0
+constructor:
+  Zaremsky.DirectRealization.FiniteCube.mk {V : Type} (val : V → ℝ) (bounded : ∀ (v : V), val v ∈ Set.Icc 0 1)
+    (finiteSupport : ∃ A, ∀ v ∉ A, val v = 0) : FiniteCube V
+def Zaremsky.DirectRealization.cubeInclusion : {V : Type} → (A : Finset V) → Cube A → FiniteCube V :=
+fun {V} A t => { val := ↑t, bounded := ⋯, finiteSupport := ⋯ }
+def Zaremsky.DirectRealization.instTopologicalSpaceFiniteCube : {V : Type} → TopologicalSpace (FiniteCube V) :=
+fun {V} => ⨆ A, TopologicalSpace.coinduced (cubeInclusion A) inferInstance
+@[reducible] def Zaremsky.DirectRealization.Space : {V : Type} → SimplicialComplex V → Type :=
+fun {V} K => { t // ∃ s, K.face s ∧ (∀ (v : V), v ∈ s ↔ 0 < t.val v) ∧ ∑ v ∈ s, t.val v = 1 }
+class ContractibleSpace.{u_1} (X : Type u_1) [TopologicalSpace X] : Prop
+number of parameters: 2
+fields:
+  ContractibleSpace.hequiv_unit' : Nonempty (ContinuousMap.HomotopyEquiv X Unit)
+constructor:
+  ContractibleSpace.mk.{u_1} {X : Type u_1} [TopologicalSpace X]
+    (hequiv_unit' : Nonempty (ContinuousMap.HomotopyEquiv X Unit)) : ContractibleSpace X
+theorem Zaremsky.VRComplex_counterexample : ¬ContractibleSpace (Space (VRComplex 15943 18462)) :=
+fun h =>
+  manhattanRips_15943_18462_not_contractible
+    ((Homeomorph.contractibleSpace_iff (homeomorph (manhattanRips 15943 18462))).mp h)
+'Zaremsky.VRComplex_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Top-level source layout: moved the two live definition modules to the root
+without changing their contents or any proof module. Recompiled both from their
+new paths and checked Zaremsky.lean and StatementAudit.lean through Lake with
+the pinned Mathlib checkout.
+
+'Zaremsky.VRComplex_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
