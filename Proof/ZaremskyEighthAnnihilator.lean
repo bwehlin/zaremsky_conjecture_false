@@ -20,6 +20,8 @@ def read (F : Word→Int) (a : V) : V→ₗ[Bit] (Slots F→Bit) where
   map_add' x y := by funext i; simp
   map_smul' b x := by funext i; simp
 
+-- `;` would fail: some `<;>` branches close early, which the linter misses.
+set_option linter.unusedTactic false in
 theorem read_weight (F : Word→Int) (a x : V) :
     QuadraticWeight.weight (read F a x)=disagreement F (encode a) (encode x) := by
   classical

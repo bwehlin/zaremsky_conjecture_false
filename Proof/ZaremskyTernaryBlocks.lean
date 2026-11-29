@@ -20,6 +20,8 @@ def offW (M : Model G R) (i : Index) (r : R) : T := M.Y r i
 def size (M : Model G R) (i : Index) (a : G) : Nat :=
   (Finset.univ.filter (fun j : Off i=>M.v j.val=a)).card
 
+-- `;` would fail: some `<;>` branches close early, which the linter misses.
+set_option linter.unusedTactic false in
 theorem gram_apply (M : Model G R) (i : Index) (hi : M.v i≠0) (l : Off i→T) (j : Off i) :
     gram (offY M i) (offW M i) l j =
       l j + M.t i*M.t j.val * ∑ k : Off i, if M.v k.val=M.v j.val+M.v i then M.t k.val*l k else 0 := by

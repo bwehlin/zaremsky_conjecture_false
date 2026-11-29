@@ -1,6 +1,8 @@
 name = "zaremsky_certificate"
 version = "1.0.0"
 defaultTargets = ["Zaremsky"]
+# Plain (non-`module`) files importing Mathlib: silence the module-system nudge.
+allowNonModules = true
 
 [[require]]
 name = "mathlib"
