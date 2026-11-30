@@ -6,3 +6,17 @@ has nonzero reduced mod-2 homology (some cycle is not a boundary). -/
 theorem Zaremsky.VRComplex_nonzero_reduced_homology :
     ∃ n, ∃ x : Zaremsky.VRChain 15943 18462 n, Zaremsky.IsCycle x ∧ ¬ Zaremsky.IsBoundary x := by
   sorry
+
+/-- Binary padding: for every radius `18462 ≤ r ≤ d + 2519` (so `d ≥ 15943`), the
+closed Vietoris–Rips complex of (ℤ^d, ℓ¹) at radius r has nonzero reduced mod-2
+homology. -/
+theorem Zaremsky.VRComplex_nonzero_reduced_homology_padded {d r : ℕ}
+    (hr : 18462 ≤ r) (hrd : r ≤ d + 2519) :
+    ∃ n, ∃ x : Zaremsky.VRChain d r n, Zaremsky.IsCycle x ∧ ¬ Zaremsky.IsBoundary x := by
+  sorry
+
+/-- Radius equal to dimension: for every d ≥ 18462 the closed Vietoris–Rips
+complex of (ℤ^d, ℓ¹) at radius d has nonzero reduced mod-2 homology. -/
+theorem Zaremsky.VRComplex_nonzero_reduced_homology_diagonal {d : ℕ} (hd : 18462 ≤ d) :
+    ∃ n, ∃ x : Zaremsky.VRChain d d n, Zaremsky.IsCycle x ∧ ¬ Zaremsky.IsBoundary x := by
+  sorry

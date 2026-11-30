@@ -338,7 +338,7 @@ theorem cornerBit_invariant (g : Move) (p : Vertex) :
   unfold cornerBit
   simp [he]
 
-private theorem lift_admissible (p : BoxPoint) (b : Q → Bool) (hp : admissible p) :
+theorem lift_admissible (p : BoxPoint) (b : Q → Bool) (hp : admissible p) :
     admissible (profile (lift p b)) := by
   intro g hg
   have he : distance₂ (profile (lift p b)) (profile (lift p b)) g = distance₂ p p g := by
@@ -354,7 +354,7 @@ private theorem lift_admissible (p : BoxPoint) (b : Q → Bool) (hp : admissible
   rw [he]
   exact hp g hg
 
-private theorem lift_corner (p : BoxPoint) (b : Q → Bool) : corner (profile (lift p b)) ↔ corner p := by
+theorem lift_corner (p : BoxPoint) (b : Q → Bool) : corner (profile (lift p b)) ↔ corner p := by
   constructor <;> intro h x hx hi
   · have he := h x hx hi
     rwa [lift_pos p b (⟨x,hx,hi⟩ : I)] at he

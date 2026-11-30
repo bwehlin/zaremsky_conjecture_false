@@ -2,7 +2,9 @@
   "challenge_module": "ZaremskyChallenge",
   "solution_module": "Zaremsky",
   "theorem_names": [
-    "Zaremsky.VRComplex_nonzero_reduced_homology"
+    "Zaremsky.VRComplex_nonzero_reduced_homology",
+    "Zaremsky.VRComplex_nonzero_reduced_homology_padded",
+    "Zaremsky.VRComplex_nonzero_reduced_homology_diagonal"
   ],
   "permitted_axioms": [
     "propext",
