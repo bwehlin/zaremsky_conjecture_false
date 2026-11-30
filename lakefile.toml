@@ -283,6 +283,7 @@ roots = [
   "ZaremskyUnconditional",
   "ZaremskyConjectureFalse",
   "ZaremskyPadding",
+  "ZaremskyLowDegree",
 ]
 
 [[lean_lib]]

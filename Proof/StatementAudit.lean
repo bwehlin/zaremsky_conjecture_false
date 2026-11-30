@@ -45,3 +45,8 @@ example {d r n : ℕ} (x : VRChain d r n) :
 #print Zaremsky.IsBoundary
 #print Zaremsky.VRComplex_nonzero_reduced_homology
 #print axioms Zaremsky.VRComplex_nonzero_reduced_homology
+
+-- A nonbounding cycle at radius r >= 1 has at least two vertices per simplex,
+-- so it lives in reduced degree >= 1, not in H_0 (proved, not assumed).
+#check @Zaremsky.LowDegree.two_le_of_nonbounding
+#print axioms Zaremsky.LowDegree.two_le_of_nonbounding
